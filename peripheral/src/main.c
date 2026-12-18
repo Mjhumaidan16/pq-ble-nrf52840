@@ -1,8 +1,16 @@
 /*
- * pqble peripheral - Step 6 transport test.
- * Sends a 1216-byte dummy message by Notify once the central subscribes,
- * receives a 1120-byte dummy message by Write Without Response, and checks both
- * against the deterministic pattern in pqble_proto.h.
+ * pqble peripheral (responder) - Step 8/9: X-Wing handshake over GATT.
+ *
+ * Per handshake (see common/pqble_hs.h for the message flow and key schedule):
+ *   START -> fresh X-Wing key pair -> PK (Notify) -> CT -> decapsulate ->
+ *   CONFIRM_P (Notify) -> CONFIRM_C -> verify -> OK.
+ * Every wait has a timeout; any error sends ABORT, wipes all key material and
+ * returns to waiting for START. Static buffers only.
+ *
+ * Output (after each handshake, never during it):
+ *   [P] HS run=<n> OK fp=<16 hex>   or   [P] HS run=<n> FAIL <reason>
+ *   CSV_P,<run>,<ok>,<abort>,<mtu>,<frag>,<keygen_cyc>,<decaps_cyc>,<kdf_cyc>,
+ *         <verify_cyc>,<rng_cyc>,<ct_rx_us>,<ct_frags>,<e2e_us>,<pk_frags>
  */
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
@@ -10,51 +18,40 @@
 #include <zephyr/bluetooth/conn.h>
 #include <zephyr/bluetooth/gatt.h>
 #include <zephyr/bluetooth/uuid.h>
+#include <zephyr/bluetooth/crypto.h>
 #include <errno.h>
+#include <string.h>
+#include <zephyr/sys/byteorder.h>
 
 #include "pqble_proto.h"
+#include "pqble_link.h"
+#include "pqble_hs.h"
+#include "pqble_instr.h"
+#include "xwing.h"
 
 static struct bt_uuid_128 svc_uuid = BT_UUID_INIT_128(PQBLE_UUID_SVC_VAL);
 static struct bt_uuid_128 tx_uuid = BT_UUID_INIT_128(PQBLE_UUID_TX_VAL);
 static struct bt_uuid_128 rx_uuid = BT_UUID_INIT_128(PQBLE_UUID_RX_VAL);
 
 static struct bt_conn *cur_conn;
-static K_SEM_DEFINE(sem_subscribed, 0, 1);
-static K_SEM_DEFINE(sem_rx_done, 0, 1);
+static volatile bool subscribed;
 
 /* Static buffers only */
-static uint8_t tx_msg[PQBLE_MAX_MSG_LEN];
 static uint8_t frag[247];
-static struct pqble_rx rx_state;
-static volatile int rx_result;
-static int64_t rx_t0, rx_t1;
-static uint32_t rx_frags;
+static struct xwing_dk dk;   /* expanded ephemeral decapsulation key + pk */
+static uint8_t seed[XWING_SEED_LEN];
+static struct pqble_hs hs;
 
 static void ccc_changed(const struct bt_gatt_attr *attr, uint16_t value)
 {
+	subscribed = (value & BT_GATT_CCC_NOTIFY) != 0;
 	printk("[P] CCC 0x%04x\n", value);
-	if (value & BT_GATT_CCC_NOTIFY) {
-		k_sem_give(&sem_subscribed);
-	}
 }
 
 static ssize_t rx_write(struct bt_conn *conn, const struct bt_gatt_attr *attr, const void *buf,
 			uint16_t len, uint16_t offset, uint8_t flags)
 {
-	if (rx_frags == 0) {
-		rx_t0 = k_uptime_get();
-	}
-	rx_frags++;
-	int r = pqble_rx_feed(&rx_state, buf, len);
-
-	if (r == PQBLE_RX_DONE) {
-		rx_t1 = k_uptime_get();
-		rx_result = r;
-		k_sem_give(&sem_rx_done);
-	} else if (r < 0) {
-		rx_result = r;
-		k_sem_give(&sem_rx_done);
-	}
+	pqble_link_feed(buf, len);
 	return len;
 }
 
@@ -73,14 +70,14 @@ static const struct bt_data sd[] = {
 	BT_DATA(BT_DATA_NAME_COMPLETE, CONFIG_BT_DEVICE_NAME, sizeof(CONFIG_BT_DEVICE_NAME) - 1),
 };
 
-static void log_link(const char *who, struct bt_conn *conn)
+static void log_link(struct bt_conn *conn)
 {
 	struct bt_conn_info info;
 
 	if (bt_conn_get_info(conn, &info) == 0) {
-		printk("[%s] LINK frag=%u att_mtu=%u ll_tx=%u/%uus ll_rx=%u/%uus phy_tx=%u phy_rx=%u "
+		printk("[P] LINK frag=%u att_mtu=%u ll_tx=%u/%uus ll_rx=%u/%uus phy_tx=%u phy_rx=%u "
 		       "interval_us=%u\n",
-		       who, pqble_frag_size(bt_gatt_get_mtu(conn), CONFIG_PQBLE_FRAG_SIZE),
+		       pqble_frag_size(bt_gatt_get_mtu(conn), CONFIG_PQBLE_FRAG_SIZE),
 		       bt_gatt_get_mtu(conn), info.le.data_len->tx_max_len,
 		       info.le.data_len->tx_max_time, info.le.data_len->rx_max_len,
 		       info.le.data_len->rx_max_time, info.le.phy->tx_phy, info.le.phy->rx_phy,
@@ -95,6 +92,7 @@ static void connected(struct bt_conn *conn, uint8_t err)
 		return;
 	}
 	cur_conn = bt_conn_ref(conn);
+	pqble_link_reset();
 	printk("[P] connected, pin PHY %s err %d\n", IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? "2M" : "1M",
 	       pqble_pin_phy(conn));
 }
@@ -102,15 +100,22 @@ static void connected(struct bt_conn *conn, uint8_t err)
 static void disconnected(struct bt_conn *conn, uint8_t reason)
 {
 	printk("[P] disconnected reason 0x%02x\n", reason);
+	subscribed = false;
 	if (cur_conn) {
 		bt_conn_unref(cur_conn);
 		cur_conn = NULL;
 	}
+	k_sem_give(&link_sem); /* wake the handshake thread */
 }
 
 static void le_data_len_updated(struct bt_conn *conn, struct bt_conn_le_data_len_info *info)
 {
 	printk("[P] DLE updated tx=%u rx=%u\n", info->tx_max_len, info->rx_max_len);
+}
+
+static void le_phy_updated(struct bt_conn *conn, struct bt_conn_le_phy_info *param)
+{
+	printk("[P] PHY updated tx=%u rx=%u\n", param->tx_phy, param->rx_phy);
 }
 
 static void adv_restart(struct k_work *w)
@@ -124,11 +129,6 @@ static K_WORK_DEFINE(adv_work, adv_restart);
 static void recycled(void)
 {
 	k_work_submit(&adv_work);
-}
-
-static void le_phy_updated(struct bt_conn *conn, struct bt_conn_le_phy_info *param)
-{
-	printk("[P] PHY updated tx=%u rx=%u\n", param->tx_phy, param->rx_phy);
 }
 
 BT_CONN_CB_DEFINE(conn_cb) = {
@@ -150,45 +150,199 @@ static int send_message(struct bt_conn *conn, uint8_t type, const uint8_t *msg, 
 
 	while (off < total) {
 		uint16_t n = MIN(chunk, total - off);
+		int err;
 
 		pqble_put_hdr(frag, type, seq, total);
 		memcpy(&frag[PQBLE_FRAG_HDR_LEN], &msg[off], n);
-		int err;
-
 		do {
 			err = bt_gatt_notify(conn, attr, frag, n + PQBLE_FRAG_HDR_LEN);
 			if (err == -ENOMEM || err == -EAGAIN || err == -ENOBUFS) {
 				k_sleep(K_MSEC(1));
 			}
-		} while (err == -ENOMEM || err == -EAGAIN || err == -ENOBUFS);
+		} while ((err == -ENOMEM || err == -EAGAIN || err == -ENOBUFS) && cur_conn);
 		if (err) {
 			return err;
 		}
 		off += n;
 		seq++;
 	}
-	*nfrags = seq;
+	if (nfrags) {
+		*nfrags = seq;
+	}
 	return 0;
 }
 
-static int verify_dummy(uint8_t type, const uint8_t *m, uint16_t n)
+static void send_abort(uint8_t reason)
 {
-	for (uint16_t i = 0; i < n; i++) {
-		if (m[i] != pqble_dummy_byte(type, i)) {
-			return -(int)i - 1;
-		}
+	if (cur_conn && subscribed) {
+		(void)send_message(cur_conn, PQBLE_MSG_ABORT, &reason, 1, NULL);
+	}
+}
+
+static const char *abort_str(int a)
+{
+	switch (a) {
+	case PQBLE_ABORT_TIMEOUT: return "timeout";
+	case PQBLE_ABORT_FRAMING: return "framing";
+	case PQBLE_ABORT_UNEXPECTED: return "unexpected message";
+	case PQBLE_ABORT_PK_INVALID: return "pk invalid";
+	case PQBLE_ABORT_CONFIRM: return "confirmation mismatch";
+	case 0x80 + PQBLE_ABORT_TIMEOUT: return "peer abort: timeout";
+	case 0x80 + PQBLE_ABORT_FRAMING: return "peer abort: framing";
+	case 0x80 + PQBLE_ABORT_UNEXPECTED: return "peer abort: unexpected";
+	case 0x80 + PQBLE_ABORT_PK_INVALID: return "peer abort: pk invalid";
+	case 0x80 + PQBLE_ABORT_CONFIRM: return "peer abort: confirmation";
+	default: return "internal";
+	}
+}
+
+/* Waits for a message of the given type and exact length. 0 or an abort code
+ * (0x80 + reason if the peer aborted).
+ */
+static int expect(uint8_t type, uint16_t len)
+{
+	int r = pqble_link_wait(K_MSEC(PQBLE_HS_TIMEOUT_MS));
+
+	if (!cur_conn) {
+		return PQBLE_ABORT_INTERNAL;
+	}
+	if (r == -EAGAIN) {
+		return PQBLE_ABORT_TIMEOUT;
+	}
+	if (r != PQBLE_RX_DONE) {
+		return PQBLE_ABORT_FRAMING;
+	}
+	if (link_rx.type == PQBLE_MSG_ABORT) {
+		return 0x80 + (link_rx.total ? link_rx.buf[0] : 0);
+	}
+	if (link_rx.type != type || link_rx.total != len) {
+		return PQBLE_ABORT_UNEXPECTED;
 	}
 	return 0;
+}
+
+struct p_stats {
+	uint32_t run;
+	uint32_t keygen, decaps, kdf, verify, rng;
+	uint32_t ct_rx_us, ct_frags, pk_frags, e2e_us;
+};
+
+static void handshake(void)
+{
+	struct p_stats s = {0};
+	uint32_t w0, c0;
+	int abort = 0;
+
+	/* START is already in link_rx */
+	w0 = pqble_wall();
+	pqble_mark(PQBLE_PIN_HS, 1);
+	if (link_rx.type != PQBLE_MSG_START || link_rx.total != PQBLE_START_LEN) {
+		abort = PQBLE_ABORT_UNEXPECTED;
+		pqble_link_release();
+		goto out;
+	}
+	s.run = sys_get_le32(link_rx.buf);
+	pqble_hs_start(&hs);
+	pqble_hs_absorb(&hs, PQBLE_MSG_START, link_rx.buf, PQBLE_START_LEN);
+	pqble_link_release();
+
+	c0 = pqble_cyc();
+	bt_rand(seed, sizeof(seed));
+	s.rng = pqble_cyc() - c0;
+
+	pqble_mark(PQBLE_PIN_CRYPTO, 1);
+	c0 = pqble_cyc();
+	xwing_expand(&dk, seed); /* KeyGen: sk_M, sk_X, pk = pk_M || pk_X */
+	s.keygen = pqble_cyc() - c0;
+	pqble_mark(PQBLE_PIN_CRYPTO, 0);
+	xwing_wipe(seed, sizeof(seed));
+	if (CONFIG_PQBLE_FAULT == 2) {
+		dk.pk[0] = 0xff; /* first ML-KEM coefficient becomes 0xfff >= q */
+		dk.pk[1] |= 0x0f;
+	}
+	pqble_hs_absorb(&hs, PQBLE_MSG_PK, dk.pk, XWING_PK_LEN);
+
+	if (send_message(cur_conn, PQBLE_MSG_PK, dk.pk, XWING_PK_LEN, &s.pk_frags)) {
+		abort = PQBLE_ABORT_INTERNAL;
+		goto out;
+	}
+
+	abort = expect(PQBLE_MSG_CT, XWING_CT_LEN);
+	if (abort) {
+		pqble_link_release();
+		goto out;
+	}
+	s.ct_rx_us = pqble_wall_us(link_t_first, link_t_last);
+	s.ct_frags = link_frags;
+	pqble_hs_absorb(&hs, PQBLE_MSG_CT, link_rx.buf, XWING_CT_LEN);
+
+	pqble_mark(PQBLE_PIN_CRYPTO, 1);
+	c0 = pqble_cyc();
+	xwing_decaps_dk(hs.ss, link_rx.buf, &dk);
+	s.decaps = pqble_cyc() - c0;
+	pqble_link_release();
+	c0 = pqble_cyc();
+	pqble_hs_derive(&hs);
+	s.kdf = pqble_cyc() - c0;
+	pqble_mark(PQBLE_PIN_CRYPTO, 0);
+	xwing_wipe(&dk, sizeof(dk));
+
+	if (send_message(cur_conn, PQBLE_MSG_CONFIRM_P, hs.tag_p, PQBLE_CONFIRM_LEN, NULL)) {
+		abort = PQBLE_ABORT_INTERNAL;
+		goto out;
+	}
+
+	abort = expect(PQBLE_MSG_CONFIRM_C, PQBLE_CONFIRM_LEN);
+	if (!abort) {
+		c0 = pqble_cyc();
+		if (pqble_hs_tag_eq(link_rx.buf, hs.tag_c) != 0) {
+			abort = PQBLE_ABORT_CONFIRM;
+		}
+		s.verify = pqble_cyc() - c0;
+	}
+	pqble_link_release();
+
+out:
+	s.e2e_us = pqble_wall_us(w0, pqble_wall());
+	pqble_mark(PQBLE_PIN_HS, 0);
+	pqble_mark(PQBLE_PIN_CRYPTO, 0);
+	if (abort && abort < 0x80) {
+		send_abort((uint8_t)abort);
+	}
+	uint16_t mtu = cur_conn ? bt_gatt_get_mtu(cur_conn) : 0;
+
+	if (!abort) {
+		printk("[P] HS run=%u OK fp=", s.run);
+		for (int i = 0; i < PQBLE_HS_FP_LEN; i++) {
+			printk("%02x", hs.fp[i]);
+		}
+		printk("\n");
+	} else {
+		printk("[P] HS run=%u FAIL %s\n", s.run, abort_str(abort));
+	}
+	printk("CSV_P,%u,%d,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n", s.run, abort == 0, abort, mtu,
+	       pqble_frag_size(mtu ? mtu : 23, CONFIG_PQBLE_FRAG_SIZE), s.keygen, s.decaps, s.kdf,
+	       s.verify, s.rng, s.ct_rx_us, s.ct_frags, s.e2e_us, s.pk_frags);
+	pqble_hs_wipe(&hs);
+	xwing_wipe(&dk, sizeof(dk));
+	if (s.run == 0 && cur_conn) {
+		log_link(cur_conn);
+	}
+	if (s.run == 0 || (s.run + 1) % 10 == 0) {
+		pqble_stack_report("[P]");
+	}
 }
 
 int main(void)
 {
 	int err;
 
-	printk("[P] pqble peripheral, Step 6 transport test: frag_cfg=%d\n", CONFIG_PQBLE_FRAG_SIZE);
-	for (size_t i = 0; i < PQBLE_XWING_PK_LEN; i++) {
-		tx_msg[i] = pqble_dummy_byte(PQBLE_MSG_DUMMY_P2C, i);
-	}
+	pqble_instr_init();
+	printk("[P] pqble peripheral, X-Wing handshake (draft-11): frag_cfg=%d fault=%d phy=%s\n",
+	       CONFIG_PQBLE_FRAG_SIZE, CONFIG_PQBLE_FAULT,
+	       IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? "2M" : "1M");
+	printk("CSV_P,run,ok,abort,att_mtu,frag,keygen_cyc,decaps_cyc,kdf_cyc,verify_cyc,rng_cyc,"
+	       "ct_rx_us,ct_frags,e2e_us,pk_frags\n");
 
 	err = bt_enable(NULL);
 	if (err) {
@@ -198,42 +352,25 @@ int main(void)
 	k_work_submit(&adv_work);
 
 	for (;;) {
-		k_sem_take(&sem_subscribed, K_FOREVER);
-		if (!cur_conn) {
+		int r = pqble_link_wait(K_FOREVER);
+
+		if (!cur_conn || r == -EAGAIN) {
+			/* disconnect, or semaphore reset on a new connection */
+			pqble_link_release();
 			continue;
 		}
-		pqble_rx_reset(&rx_state);
-		rx_frags = 0;
-		log_link("P", cur_conn);
-
-		uint32_t nfr = 0;
-		int64_t t0 = k_uptime_get();
-
-		err = send_message(cur_conn, PQBLE_MSG_DUMMY_P2C, tx_msg, PQBLE_XWING_PK_LEN, &nfr);
-		int64_t t1 = k_uptime_get();
-
-		printk("[P] TX P2C len=%u frags=%u fnv=0x%08x queue_ms=%lld err=%d\n",
-		       PQBLE_XWING_PK_LEN, nfr, pqble_fnv1a(tx_msg, PQBLE_XWING_PK_LEN), t1 - t0,
-		       err);
-
-		if (k_sem_take(&sem_rx_done, K_SECONDS(30)) != 0) {
-			printk("[P] RESULT FAIL: no C2P message within 30 s\n");
+		if (r != PQBLE_RX_DONE) {
+			printk("[P] framing error %d while idle\n", r);
+			pqble_link_reset();
+			send_abort(PQBLE_ABORT_FRAMING);
 			continue;
 		}
-		if (rx_result != PQBLE_RX_DONE) {
-			printk("[P] RESULT FAIL: reassembly error %d after %u frags\n", rx_result,
-			       rx_frags);
+		if (link_rx.type != PQBLE_MSG_START) {
+			/* stray message after an abort, or a peer ABORT: ignore */
+			pqble_link_release();
 			continue;
 		}
-		int v = verify_dummy(rx_state.type, rx_state.buf, rx_state.total);
-		bool ok = rx_state.type == PQBLE_MSG_DUMMY_C2P &&
-			  rx_state.total == PQBLE_XWING_CT_LEN && v == 0;
-
-		printk("[P] RX C2P type=0x%02x len=%u frags=%u fnv=0x%08x rx_ms=%lld\n",
-		       rx_state.type, rx_state.total, rx_frags,
-		       pqble_fnv1a(rx_state.buf, rx_state.total), rx_t1 - rx_t0);
-		printk("[P] RESULT %s\n", ok ? "OK" : "FAIL: content mismatch");
-		log_link("P", cur_conn);
+		handshake();
 	}
 	return 0;
 }

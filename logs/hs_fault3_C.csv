@@ -1,0 +1,4 @@
+cfg,run,ok,abort,att_mtu,frag,ll_tx,ll_rx,phy,interval_us,encaps_cyc,kdf_cyc,verify_cyc,rng_cyc,pk_wait_us,pk_rx_us,pk_frags,ct_frags,ct_queue_us,confirm_wait_us,e2e_us,p_run,p_ok,p_abort,p_att_mtu,p_frag,p_keygen_cyc,p_decaps_cyc,p_kdf_cyc,p_verify_cyc,p_rng_cyc,p_ct_rx_us,p_ct_frags,p_e2e_us,p_pk_frags
+C,0,0,131,247,244,251,251,1,50000,5332217,439284,0,15472,162353,10528,6,5,1281,90362,349884,0,0,3,247,244,3352792,0,0,0,17410,0,0,261108,6
+C,1,0,131,247,244,251,251,1,50000,5332067,439284,0,15472,160217,10528,6,5,1251,90332,347747,1,0,3,247,244,3352677,0,0,0,17410,0,0,261108,6
+C,2,0,131,247,244,251,251,1,50000,5331998,439284,0,15472,162017,10528,6,5,1251,90393,349578,2,0,3,247,244,3352767,0,0,0,17410,0,0,261138,6

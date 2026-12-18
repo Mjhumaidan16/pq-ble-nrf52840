@@ -1,5 +1,9 @@
 menu "pqble test configuration"
 
+config PQBLE_CFG_NAME
+	string "Configuration label printed in logs and CSV"
+	default "-"
+
 config PQBLE_MTU_EXCHANGE
 	bool "Central requests ATT MTU exchange (to BT_L2CAP_TX_MTU = 247); off keeps ATT MTU 23"
 	default y
@@ -28,7 +32,21 @@ config PQBLE_CONN_INTERVAL
 	  40 = 50 ms, matching the setup of Liu et al. (SenSys '26).
 
 config PQBLE_RUNS
-	int "Number of repeated transfers per connection (central)"
+	int "Number of handshakes per connection (central)"
 	default 1
+
+config PQBLE_RUN_GAP_MS
+	int "Idle time between handshakes (central), ms"
+	default 300
+
+config PQBLE_FAULT
+	int "Malformed-input injection (0 = none)"
+	default 0
+	range 0 4
+	help
+	  1: central flips one bit of CT before sending (expect confirmation mismatch)
+	  2: peripheral sends a PK whose first ML-KEM coefficient is >= q (expect pk invalid)
+	  3: central sends CT with total_len 1119 (expect unexpected message)
+	  4: central skips fragment seq 1 of CT (expect framing error)
 
 endmenu

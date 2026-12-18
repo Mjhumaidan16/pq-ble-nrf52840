@@ -3,7 +3,7 @@ param(
     [string]$PSerial = "1050207830", [string]$CSerial = "1050221870",
     [string]$Nrfutil, [int]$Seconds = 20,
     [string]$SendToC = "", [string]$SendToP = "", [int]$SendAfter = 8,
-    [string]$OutFile = ""
+    [string]$OutFile = "", [string]$StopPattern = "", [int]$StopDelayMs = 1500
 )
 # Opens both consoles at 115200 8N1, resets peripheral then central, optionally types a line
 # into each console after $SendAfter seconds, and records everything with timestamps.
@@ -33,9 +33,14 @@ Start-Sleep -Milliseconds 500
 $r2 = cmd /c "`"$Nrfutil`" device reset --serial-number $CSerial 2>&1"
 $sent = $false
 $end = $t0.AddSeconds($Seconds)
+$stopAt = $null
 while ((Get-Date) -lt $end) {
     Drain ([ref]$pb) $p "P|"
     Drain ([ref]$cb) $c "C|"
+    if ($StopPattern -and -not $stopAt -and ($log | Where-Object { $_ -match $StopPattern } | Select-Object -First 1)) {
+        $stopAt = (Get-Date).AddMilliseconds($StopDelayMs)
+    }
+    if ($stopAt -and (Get-Date) -gt $stopAt) { break }
     if (-not $sent -and ((Get-Date) - $t0).TotalSeconds -ge $SendAfter) {
         if ($SendToC) { $log.Add(("{0,7:N3} >>C typed: {1}" -f ((Get-Date) - $t0).TotalSeconds, $SendToC)); $c.Write($SendToC + "`r`n") }
         Start-Sleep -Milliseconds 1500

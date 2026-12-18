@@ -47,10 +47,24 @@ enum pqble_msg_type {
 	PQBLE_MSG_CT = 0x02,        /* C -> P: X-Wing ciphertext (1120 B)             */
 	PQBLE_MSG_CONFIRM_C = 0x03, /* C -> P: key confirmation over transcript       */
 	PQBLE_MSG_CONFIRM_P = 0x04, /* P -> C: key confirmation over transcript       */
+	PQBLE_MSG_START = 0x05,     /* C -> P: start a handshake, 4 B run id (LE)     */
 	PQBLE_MSG_DUMMY_P2C = 0x10, /* Step 6 transport test, 1216 B                  */
 	PQBLE_MSG_DUMMY_C2P = 0x11, /* Step 6 transport test, 1120 B                  */
-	PQBLE_MSG_ABORT = 0x7f,
+	PQBLE_MSG_ABORT = 0x7f,     /* either way: 1 B reason (PQBLE_ABORT_*)         */
 };
+
+#define PQBLE_START_LEN 4
+
+enum pqble_abort_reason {
+	PQBLE_ABORT_TIMEOUT = 1,   /* expected message did not arrive in time      */
+	PQBLE_ABORT_FRAMING = 2,   /* reassembly error (seq/len/type/overflow)     */
+	PQBLE_ABORT_UNEXPECTED = 3,/* wrong message type or length for this state  */
+	PQBLE_ABORT_PK_INVALID = 4,/* encapsulation key failed the FIPS 203 check  */
+	PQBLE_ABORT_CONFIRM = 5,   /* key confirmation tag mismatch                */
+	PQBLE_ABORT_INTERNAL = 6,
+};
+
+#define PQBLE_HS_TIMEOUT_MS 10000
 
 #ifdef BT_CONN_LE_PHY_PARAM_1M
 /* Pin the PHY for this connection on both TX and RX (see CONFIG_PQBLE_PHY_2M). */
