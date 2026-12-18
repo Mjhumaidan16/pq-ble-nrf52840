@@ -14,6 +14,13 @@ config PQBLE_FRAG_SIZE
 	help
 	  The value actually used is min(PQBLE_FRAG_SIZE, ATT_MTU - 3), logged at run time.
 
+config PQBLE_PHY_2M
+	bool "Use the 2M PHY (both sides request it after connecting); off pins 1M"
+	default n
+	help
+	  Both sides call bt_conn_le_phy_update() right after connecting, so the
+	  controller cannot switch PHY on its own.
+
 config PQBLE_CONN_INTERVAL
 	int "Connection interval in 1.25 ms units (central)"
 	default 40

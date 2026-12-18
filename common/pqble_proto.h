@@ -52,6 +52,25 @@ enum pqble_msg_type {
 	PQBLE_MSG_ABORT = 0x7f,
 };
 
+#ifdef BT_CONN_LE_PHY_PARAM_1M
+/* Pin the PHY for this connection on both TX and RX (see CONFIG_PQBLE_PHY_2M). */
+static inline int pqble_pin_phy(struct bt_conn *conn)
+{
+	static const struct bt_conn_le_phy_param p1m = {
+		.options = BT_CONN_LE_PHY_OPT_NONE,
+		.pref_tx_phy = BT_GAP_LE_PHY_1M,
+		.pref_rx_phy = BT_GAP_LE_PHY_1M,
+	};
+	static const struct bt_conn_le_phy_param p2m = {
+		.options = BT_CONN_LE_PHY_OPT_NONE,
+		.pref_tx_phy = BT_GAP_LE_PHY_2M,
+		.pref_rx_phy = BT_GAP_LE_PHY_2M,
+	};
+
+	return bt_conn_le_phy_update(conn, IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? &p2m : &p1m);
+}
+#endif
+
 /* Bytes per GATT value actually used: min(configured fragment size, ATT_MTU - 3). */
 static inline uint16_t pqble_frag_size(uint16_t att_mtu, uint16_t configured)
 {

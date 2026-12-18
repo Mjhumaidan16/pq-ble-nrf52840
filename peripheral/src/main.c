@@ -95,7 +95,8 @@ static void connected(struct bt_conn *conn, uint8_t err)
 		return;
 	}
 	cur_conn = bt_conn_ref(conn);
-	printk("[P] connected\n");
+	printk("[P] connected, pin PHY %s err %d\n", IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? "2M" : "1M",
+	       pqble_pin_phy(conn));
 }
 
 static void disconnected(struct bt_conn *conn, uint8_t reason)
@@ -125,11 +126,17 @@ static void recycled(void)
 	k_work_submit(&adv_work);
 }
 
+static void le_phy_updated(struct bt_conn *conn, struct bt_conn_le_phy_info *param)
+{
+	printk("[P] PHY updated tx=%u rx=%u\n", param->tx_phy, param->rx_phy);
+}
+
 BT_CONN_CB_DEFINE(conn_cb) = {
 	.connected = connected,
 	.disconnected = disconnected,
 	.recycled = recycled,
 	.le_data_len_updated = le_data_len_updated,
+	.le_phy_updated = le_phy_updated,
 };
 
 static int send_message(struct bt_conn *conn, uint8_t type, const uint8_t *msg, uint16_t total,

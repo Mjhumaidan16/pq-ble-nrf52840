@@ -93,7 +93,8 @@ static void connected(struct bt_conn *conn, uint8_t err)
 		bt_le_scan_start(BT_LE_SCAN_ACTIVE, scan_cb);
 		return;
 	}
-	printk("[C] connected\n");
+	printk("[C] connected, pin PHY %s err %d\n", IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? "2M" : "1M",
+	       pqble_pin_phy(conn));
 	k_sem_give(&sem_connected);
 }
 
@@ -112,10 +113,16 @@ static void le_data_len_updated(struct bt_conn *conn, struct bt_conn_le_data_len
 	k_sem_give(&sem_dle);
 }
 
+static void le_phy_updated(struct bt_conn *conn, struct bt_conn_le_phy_info *param)
+{
+	printk("[C] PHY updated tx=%u rx=%u\n", param->tx_phy, param->rx_phy);
+}
+
 BT_CONN_CB_DEFINE(conn_cb) = {
 	.connected = connected,
 	.disconnected = disconnected,
 	.le_data_len_updated = le_data_len_updated,
+	.le_phy_updated = le_phy_updated,
 };
 
 static void log_link(struct bt_conn *conn)
