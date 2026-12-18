@@ -1,0 +1,15 @@
+﻿Vendored third-party code (copied unmodified except where noted)
+
+PQClean  https://github.com/PQClean/PQClean
+  commit 0586a824fc0d49df0b6b6e9179d8d15d06d0974f (2026-08-04)
+  crypto_kem/ml-kem-768/clean/*  -> pqclean/mlkem768/   (unmodified)
+  common/fips202.{c,h}           -> pqclean/common/     (patched: no heap, see fips202_noheap.patch,
+                                                         produced by tools/patch_fips202_noheap.py)
+Monocypher  https://github.com/LoupVaillant/Monocypher
+  tag 4.0.3, commit ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f
+  src/monocypher.{c,h}           -> monocypher/          (unmodified; only crypto_x25519* used)
+X-Wing draft  draft-connolly-cfrg-xwing-kem-11 (2026-09-23)
+  https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.txt -> xwing_draft/
+  Appendix C test vectors -> xwing_test/src/xwing_vectors.h (tools/xwing_vectors.py)
+
+  pqclean/common/compat.h  (unmodified, same commit; needed by mlkem768/verify.c)

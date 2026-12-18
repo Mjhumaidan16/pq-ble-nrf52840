@@ -1,3 +1,5 @@
 ﻿build/
 **/build/
 *.pyc
+third_party/pqclean_src/
+third_party/monocypher_src/
