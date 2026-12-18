@@ -79,12 +79,12 @@ static void log_link(const char *who, struct bt_conn *conn)
 
 	if (bt_conn_get_info(conn, &info) == 0) {
 		printk("[%s] LINK frag=%u att_mtu=%u ll_tx=%u/%uus ll_rx=%u/%uus phy_tx=%u phy_rx=%u "
-		       "interval=%u(x1.25ms)\n",
+		       "interval_us=%u\n",
 		       who, pqble_frag_size(bt_gatt_get_mtu(conn), CONFIG_PQBLE_FRAG_SIZE),
 		       bt_gatt_get_mtu(conn), info.le.data_len->tx_max_len,
 		       info.le.data_len->tx_max_time, info.le.data_len->rx_max_len,
 		       info.le.data_len->rx_max_time, info.le.phy->tx_phy, info.le.phy->rx_phy,
-		       info.le.interval);
+		       info.le.interval_us);
 	}
 }
 
