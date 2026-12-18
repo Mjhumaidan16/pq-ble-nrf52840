@@ -1,0 +1,249 @@
+﻿######## cfg A
+build peripheral A OK  FLASH:      152052 B         1 MB     14.50% | RAM:       65128 B       256 KB     24.84%
+flash peripheral -> 1050207830 OK
+build central A OK  FLASH:      161780 B         1 MB     15.43% | RAM:       62888 B       256 KB     23.99%
+flash central -> 1050221870 OK
+cfg A fault 0 : central rows 30, ok 30 ; peripheral rows 30, ok 30
+raw: C:\Users\mjhum\Downloads\Reserach\pqble\logs\hs_cfgA.txt
+csv: C:\Users\mjhum\Downloads\Reserach\pqble\logs\hs_cfgA.csv
+  5.978 P| [P] disconnected reason 0x08
+  7.110 C| [C] LINK cfg=A frag=20 att_mtu=23 ll_tx=27 ll_rx=27 phy=1 interval_us=50000
+  7.142 C| [C] STACK,thread,size_bytes,max_used_bytes
+  7.142 C| [C] STACK,BT RX WQ,1024,616
+  7.142 C| [C] STACK,bt_tx_processor,768,500
+  7.142 C| [C] STACK,sysworkq,2048,288
+  7.142 C| [C] STACK,MPSL Work,1024,352
+  7.142 C| [C] STACK,logging,768,496
+  7.142 C| [C] STACK,idle,320,64
+  7.142 C| [C] STACK,main,20480,13992
+  7.167 P| [P] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
+  7.167 P| [P] STACK,thread,size_bytes,max_used_bytes
+  7.210 P| [P] STACK,BT RX WQ,1024,576
+  7.210 P| [P] STACK,bt_tx_processor,768,356
+  7.210 P| [P] STACK,sysworkq,2048,456
+  7.212 P| [P] STACK,MPSL Work,1024,360
+  7.212 P| [P] STACK,logging,768,496
+  7.213 P| [P] STACK,idle,320,64
+  7.213 P| [P] STACK,main,20480,15056
+ 13.941 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 13.941 P| [P] STACK,BT RX WQ,1024,576
+ 13.941 P| [P] STACK,bt_tx_processor,768,356
+ 13.941 P| [P] STACK,sysworkq,2048,456
+ 13.941 P| [P] STACK,MPSL Work,1024,360
+ 13.941 P| [P] STACK,logging,768,496
+ 13.941 P| [P] STACK,idle,320,64
+ 13.941 P| [P] STACK,main,20480,15056
+ 21.411 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 21.435 P| [P] STACK,BT RX WQ,1024,576
+ 21.435 P| [P] STACK,bt_tx_processor,768,356
+ 21.435 P| [P] STACK,sysworkq,2048,456
+ 21.435 P| [P] STACK,MPSL Work,1024,360
+ 21.435 P| [P] STACK,logging,768,496
+ 21.435 P| [P] STACK,idle,320,64
+ 21.435 P| [P] STACK,main,20480,15056
+ 28.943 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 28.943 P| [P] STACK,BT RX WQ,1024,576
+ 28.943 P| [P] STACK,bt_tx_processor,768,356
+ 28.944 P| [P] STACK,sysworkq,2048,456
+ 28.944 P| [P] STACK,MPSL Work,1024,360
+ 28.944 P| [P] STACK,logging,768,496
+ 28.944 P| [P] STACK,idle,320,64
+ 28.944 P| [P] STACK,main,20480,15056
+ 29.166 C| [C] LINK cfg=A frag=20 att_mtu=23 ll_tx=27 ll_rx=27 phy=1 interval_us=50000
+ 29.166 C| [C] STACK,thread,size_bytes,max_used_bytes
+ 29.166 C| [C] STACK,BT RX WQ,1024,616
+ 29.166 C| [C] STACK,bt_tx_processor,768,500
+ 29.166 C| [C] STACK,sysworkq,2048,288
+ 29.166 C| [C] STACK,MPSL Work,1024,352
+ 29.201 C| [C] STACK,logging,768,496
+ 29.201 C| [C] STACK,idle,320,64
+ 29.201 C| [C] STACK,main,20480,13992
+ 29.201 C| [C] SUMMARY cfg=A runs=30 ok=30
+
+######## cfg B
+build peripheral B OK  FLASH:      152052 B         1 MB     14.50% | RAM:       65128 B       256 KB     24.84%
+flash peripheral -> 1050207830 OK
+build central B OK  FLASH:      162076 B         1 MB     15.46% | RAM:       62952 B       256 KB     24.01%
+flash central -> 1050221870 OK
+cfg B fault 0 : central rows 30, ok 30 ; peripheral rows 30, ok 30
+raw: C:\Users\mjhum\Downloads\Reserach\pqble\logs\hs_cfgB.txt
+csv: C:\Users\mjhum\Downloads\Reserach\pqble\logs\hs_cfgB.csv
+  5.950 P| [P] disconnected reason 0x08
+  6.853 C| [C] LINK cfg=B frag=244 att_mtu=247 ll_tx=27 ll_rx=27 phy=1 interval_us=50000
+  6.881 C| [C] STACK,thread,size_bytes,max_used_bytes
+  6.881 C| [C] STACK,BT RX WQ,1024,616
+  6.881 C| [C] STACK,bt_tx_processor,768,500
+  6.881 C| [C] STACK,sysworkq,2048,288
+  6.881 C| [C] STACK,MPSL Work,1024,352
+  6.881 C| [C] STACK,logging,768,496
+  6.881 C| [C] STACK,idle,320,64
+  6.881 C| [C] STACK,main,20480,14024
+  6.913 P| [P] LINK frag=244 att_mtu=247 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
+  6.913 P| [P] STACK,thread,size_bytes,max_used_bytes
+  6.913 P| [P] STACK,BT RX WQ,1024,560
+  6.913 P| [P] STACK,bt_tx_processor,768,356
+  6.913 P| [P] STACK,sysworkq,2048,456
+  6.953 P| [P] STACK,MPSL Work,1024,360
+  6.953 P| [P] STACK,logging,768,496
+  6.953 P| [P] STACK,idle,320,64
+  6.953 P| [P] STACK,main,20480,15088
+ 13.650 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 13.650 P| [P] STACK,BT RX WQ,1024,560
+ 13.684 P| [P] STACK,bt_tx_processor,768,356
+ 13.684 P| [P] STACK,sysworkq,2048,456
+ 13.684 P| [P] STACK,MPSL Work,1024,360
+ 13.684 P| [P] STACK,logging,768,496
+ 13.684 P| [P] STACK,idle,320,64
+ 13.684 P| [P] STACK,main,20480,15088
+ 21.146 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 21.182 P| [P] STACK,BT RX WQ,1024,560
+ 21.182 P| [P] STACK,bt_tx_processor,768,356
+ 21.182 P| [P] STACK,sysworkq,2048,456
+ 21.182 P| [P] STACK,MPSL Work,1024,360
+ 21.182 P| [P] STACK,logging,768,496
+ 21.182 P| [P] STACK,idle,320,64
+ 21.182 P| [P] STACK,main,20480,15088
+ 28.660 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 28.660 P| [P] STACK,BT RX WQ,1024,560
+ 28.660 P| [P] STACK,bt_tx_processor,768,356
+ 28.660 P| [P] STACK,sysworkq,2048,456
+ 28.660 P| [P] STACK,MPSL Work,1024,360
+ 28.661 P| [P] STACK,logging,768,496
+ 28.661 P| [P] STACK,idle,320,64
+ 28.696 P| [P] STACK,main,20480,15088
+ 28.896 C| [C] LINK cfg=B frag=244 att_mtu=247 ll_tx=27 ll_rx=27 phy=1 interval_us=50000
+ 28.896 C| [C] STACK,thread,size_bytes,max_used_bytes
+ 28.896 C| [C] STACK,BT RX WQ,1024,616
+ 28.929 C| [C] STACK,bt_tx_processor,768,500
+ 28.929 C| [C] STACK,sysworkq,2048,288
+ 28.929 C| [C] STACK,MPSL Work,1024,352
+ 28.929 C| [C] STACK,logging,768,496
+ 28.929 C| [C] STACK,idle,320,64
+ 28.929 C| [C] STACK,main,20480,14024
+ 28.929 C| [C] SUMMARY cfg=B runs=30 ok=30
+
+######## cfg C
+build peripheral C OK  FLASH:      152052 B         1 MB     14.50% | RAM:       65128 B       256 KB     24.84%
+flash peripheral -> 1050207830 OK
+build central C OK  FLASH:      162256 B         1 MB     15.47% | RAM:       62952 B       256 KB     24.01%
+flash central -> 1050221870 OK
+cfg C fault 0 : central rows 30, ok 30 ; peripheral rows 30, ok 30
+raw: C:\Users\mjhum\Downloads\Reserach\pqble\logs\hs_cfgC.txt
+csv: C:\Users\mjhum\Downloads\Reserach\pqble\logs\hs_cfgC.csv
+  5.951 P| [P] disconnected reason 0x08
+  7.028 C| [C] LINK cfg=C frag=244 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+  7.029 C| [C] STACK,thread,size_bytes,max_used_bytes
+  7.029 C| [C] STACK,BT RX WQ,1024,616
+  7.029 C| [C] STACK,bt_tx_processor,768,500
+  7.029 C| [C] STACK,sysworkq,2048,304
+  7.029 C| [C] STACK,MPSL Work,1024,352
+  7.029 C| [C] STACK,logging,768,496
+  7.029 C| [C] STACK,idle,320,64
+  7.029 C| [C] STACK,main,20480,13992
+  7.085 P| [P] LINK frag=244 att_mtu=247 ll_tx=251/2120us ll_rx=251/2120us phy_tx=1 phy_rx=1 interval_us=50000
+  7.085 P| [P] STACK,thread,size_bytes,max_used_bytes
+  7.085 P| [P] STACK,BT RX WQ,1024,576
+  7.085 P| [P] STACK,bt_tx_processor,768,356
+  7.085 P| [P] STACK,sysworkq,2048,456
+  7.085 P| [P] STACK,MPSL Work,1024,360
+  7.085 P| [P] STACK,logging,768,496
+  7.085 P| [P] STACK,idle,320,64
+  7.085 P| [P] STACK,main,20480,15056
+ 13.350 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 13.350 P| [P] STACK,BT RX WQ,1024,576
+ 13.394 P| [P] STACK,bt_tx_processor,768,356
+ 13.396 P| [P] STACK,sysworkq,2048,456
+ 13.396 P| [P] STACK,MPSL Work,1024,360
+ 13.396 P| [P] STACK,logging,768,496
+ 13.397 P| [P] STACK,idle,320,64
+ 13.397 P| [P] STACK,main,20480,15056
+ 20.362 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 20.362 P| [P] STACK,BT RX WQ,1024,576
+ 20.362 P| [P] STACK,bt_tx_processor,768,356
+ 20.362 P| [P] STACK,sysworkq,2048,456
+ 20.362 P| [P] STACK,MPSL Work,1024,360
+ 20.362 P| [P] STACK,logging,768,496
+ 20.362 P| [P] STACK,idle,320,64
+ 20.386 P| [P] STACK,main,20480,15056
+ 27.352 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 27.352 P| [P] STACK,BT RX WQ,1024,576
+ 27.385 P| [P] STACK,bt_tx_processor,768,356
+ 27.385 P| [P] STACK,sysworkq,2048,456
+ 27.385 P| [P] STACK,MPSL Work,1024,360
+ 27.385 P| [P] STACK,logging,768,496
+ 27.385 P| [P] STACK,idle,320,64
+ 27.385 P| [P] STACK,main,20480,15056
+ 27.592 C| [C] LINK cfg=C frag=244 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+ 27.623 C| [C] STACK,thread,size_bytes,max_used_bytes
+ 27.623 C| [C] STACK,BT RX WQ,1024,616
+ 27.623 C| [C] STACK,bt_tx_processor,768,500
+ 27.623 C| [C] STACK,sysworkq,2048,304
+ 27.623 C| [C] STACK,MPSL Work,1024,352
+ 27.623 C| [C] STACK,logging,768,496
+ 27.623 C| [C] STACK,idle,320,64
+ 27.623 C| [C] STACK,main,20480,13992
+ 27.623 C| [C] SUMMARY cfg=C runs=30 ok=30
+
+######## cfg D
+build peripheral D OK  FLASH:      152052 B         1 MB     14.50% | RAM:       65128 B       256 KB     24.84%
+flash peripheral -> 1050207830 OK
+build central D OK  FLASH:      162260 B         1 MB     15.47% | RAM:       62952 B       256 KB     24.01%
+flash central -> 1050221870 OK
+cfg D fault 0 : central rows 30, ok 30 ; peripheral rows 30, ok 30
+raw: C:\Users\mjhum\Downloads\Reserach\pqble\logs\hs_cfgD.txt
+csv: C:\Users\mjhum\Downloads\Reserach\pqble\logs\hs_cfgD.csv
+  5.993 P| [P] disconnected reason 0x08
+  7.027 C| [C] LINK cfg=D frag=100 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+  7.060 C| [C] STACK,thread,size_bytes,max_used_bytes
+  7.060 C| [C] STACK,BT RX WQ,1024,616
+  7.060 C| [C] STACK,bt_tx_processor,768,500
+  7.060 C| [C] STACK,sysworkq,2048,304
+  7.060 C| [C] STACK,MPSL Work,1024,352
+  7.060 C| [C] STACK,logging,768,496
+  7.060 C| [C] STACK,idle,320,64
+  7.060 C| [C] STACK,main,20480,13992
+  7.094 P| [P] LINK frag=100 att_mtu=247 ll_tx=251/2120us ll_rx=251/2120us phy_tx=1 phy_rx=1 interval_us=50000
+  7.094 P| [P] STACK,thread,size_bytes,max_used_bytes
+  7.094 P| [P] STACK,BT RX WQ,1024,576
+  7.094 P| [P] STACK,bt_tx_processor,768,356
+  7.094 P| [P] STACK,sysworkq,2048,456
+  7.094 P| [P] STACK,MPSL Work,1024,360
+  7.127 P| [P] STACK,logging,768,496
+  7.127 P| [P] STACK,idle,320,64
+  7.127 P| [P] STACK,main,20480,15056
+ 13.391 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 13.391 P| [P] STACK,BT RX WQ,1024,576
+ 13.391 P| [P] STACK,bt_tx_processor,768,356
+ 13.391 P| [P] STACK,sysworkq,2048,456
+ 13.391 P| [P] STACK,MPSL Work,1024,360
+ 13.391 P| [P] STACK,logging,768,496
+ 13.391 P| [P] STACK,idle,320,64
+ 13.391 P| [P] STACK,main,20480,15056
+ 20.390 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 20.390 P| [P] STACK,BT RX WQ,1024,576
+ 20.390 P| [P] STACK,bt_tx_processor,768,356
+ 20.390 P| [P] STACK,sysworkq,2048,456
+ 20.390 P| [P] STACK,MPSL Work,1024,360
+ 20.390 P| [P] STACK,logging,768,496
+ 20.390 P| [P] STACK,idle,320,64
+ 20.390 P| [P] STACK,main,20480,15056
+ 27.403 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 27.403 P| [P] STACK,BT RX WQ,1024,576
+ 27.403 P| [P] STACK,bt_tx_processor,768,356
+ 27.403 P| [P] STACK,sysworkq,2048,456
+ 27.403 P| [P] STACK,MPSL Work,1024,360
+ 27.403 P| [P] STACK,logging,768,496
+ 27.403 P| [P] STACK,idle,320,64
+ 27.403 P| [P] STACK,main,20480,15056
+ 27.636 C| [C] LINK cfg=D frag=100 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+ 27.636 C| [C] STACK,thread,size_bytes,max_used_bytes
+ 27.636 C| [C] STACK,BT RX WQ,1024,616
+ 27.636 C| [C] STACK,bt_tx_processor,768,500
+ 27.636 C| [C] STACK,sysworkq,2048,304
+ 27.636 C| [C] STACK,MPSL Work,1024,352
+ 27.636 C| [C] STACK,logging,768,496
+ 27.636 C| [C] STACK,idle,320,64
+ 27.672 C| [C] STACK,main,20480,13992
+ 27.672 C| [C] SUMMARY cfg=D runs=30 ok=30
+
+######## cfg L

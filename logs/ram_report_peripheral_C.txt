@@ -1,0 +1,343 @@
+[0/1] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\mjhum\Downloads\Reserach\pqble\build\hs_peripheral_C\peripheral && C:\ncs\toolchains\5f5ef0cea0\opt\bin\python.exe C:/ncs/v3.4.3/zephyr/scripts/footprint/size_report -k C:/Users/mjhum/Downloads/Reserach/pqble/build/hs_peripheral_C/peripheral/zephyr/zephyr.elf -z C:/ncs/v3.4.3/zephyr -o C:/Users/mjhum/Downloads/Reserach/pqble/build/hs_peripheral_C/peripheral --workspace=C:/ncs/v3.4.3 -d 99 --json ram.json ram"
+Path                                                                                             Size       %  Address    Section    
+==========================================================================================================================================
+Root                                                                                            65114 100.00%  - 
+├── (hidden)                                                                                     8922  13.70%  - 
+├── (no paths)                                                                                   1117   1.72%  - 
+│   ├── CCAsymCryptoMutex                                                                           4   0.01%  0x20000434 datas
+│   ├── CCHMacDrbgGlobalCtxMutex                                                                    4   0.01%  0x20000420 datas
+│   ├── CCPowerMutex                                                                                4   0.01%  0x2000042c datas
+│   ├── CCRndCryptoMutex                                                                            4   0.01%  0x20000430 datas
+│   ├── CCSymCryptoMutex                                                                            4   0.01%  0x20000438 datas
+│   ├── CCTRDrbgGlobalCtxMutex                                                                      4   0.01%  0x20000424 datas
+│   ├── __compound_literal.10                                                                      16   0.02%  0x2000043c datas
+│   ├── __compound_literal.12                                                                       8   0.01%  0x20000218 datas
+│   ├── __compound_literal.2                                                                        8   0.01%  0x20000200 datas
+│   ├── __compound_literal.4                                                                       24   0.04%  0x200001e8 datas
+│   ├── __compound_literal.4                                                                        8   0.01%  0x20000228 datas
+│   ├── __compound_literal.4                                                                        8   0.01%  0x20000378 datas
+│   ├── __compound_literal.6                                                                        8   0.01%  0x200001e0 datas
+│   ├── __compound_literal.8                                                                        1   0.00%  0x2000044c datas
+│   ├── __compound_literal.8                                                                        8   0.01%  0x20000220 datas
+│   ├── aes_state                                                                                 192   0.29%  0x20004630 bss
+│   ├── ctr_drbg_global_ctx_mutex                                                                   8   0.01%  0x200003e8 datas
+│   ├── ctr_drbg_global_ctx_mutex_int                                                               4   0.01%  0x2000459c bss
+│   ├── dma_state                                                                                  96   0.15%  0x20004740 bss
+│   ├── g_entropy_tests                                                                            20   0.03%  0x20003ab0 bss
+│   ├── g_entropy_tests_config                                                                     12   0.02%  0x20000410 datas
+│   ├── g_lfsr                                                                                     32   0.05%  0x20003ac8 bss
+│   ├── g_remap_regions                                                                            80   0.12%  0x200046f0 bss
+│   ├── g_trng_ctx                                                                                 16   0.02%  0x200045b0 bss
+│   ├── global_entropy_buffer                                                                      24   0.04%  0x20004580 bss
+│   ├── hmac_drbg_global_ctx_mutex                                                                  8   0.01%  0x200003e0 datas
+│   ├── hmac_drbg_global_ctx_mutex_int                                                              4   0.01%  0x20004598 bss
+│   ├── invalid_aes_256_bit_key                                                                     4   0.01%  0x2000041c datas
+│   ├── nrf_cc3xx_platform_ctr_drbg_global_ctx                                                    320   0.49%  0x20004440 bss
+│   ├── nrf_cc3xx_platform_initialized                                                              4   0.01%  0x2000443c bss
+│   ├── nrf_cc3xx_platform_rng_initialized                                                          4   0.01%  0x20004438 bss
+│   ├── pCCRndCryptoMutex                                                                           4   0.01%  0x20000428 datas
+│   ├── p_ctr_drbg_global_ctx_mutex                                                                 4   0.01%  0x200003dc datas
+│   ├── p_hmac_drbg_global_ctx_mutex                                                                4   0.01%  0x200003d8 datas
+│   ├── platform_abort_apis                                                                         8   0.01%  0x200003ac datas
+│   ├── platform_mutex_apis                                                                        16   0.02%  0x200003c8 datas
+│   ├── platform_mutexes                                                                           20   0.03%  0x200003b4 datas
+│   ├── random_seed_buffer                                                                        104   0.16%  0x200045c4 bss
+│   ├── random_seed_filled                                                                          4   0.01%  0x200045c0 bss
+│   ├── sym_7LBMAA24CEDVERJKWG7WPIWVTH77M4INOWT5F3I                                                 4   0.01%  0x20000ff0 bss
+│   ├── sym_HNGMT5WXUZEPGIYV5R25JUTTXYGTBKOTZQ4VH6Q                                                 4   0.01%  0x20000ff4 bss
+│   └── use_count                                                                                   4   0.01%  0x2000462c bss
+├── /                                                                                               0   0.00%  - 
+│   └── C:\                                                                                      5664   8.70%  - 
+│       └── Users                                                                                5664   8.70%  - 
+│           └── mjhum                                                                            5664   8.70%  - 
+│               └── Downloads                                                                    5664   8.70%  - 
+│                   └── Reserach                                                                 5664   8.70%  - 
+│                       └── pqble                                                                5664   8.70%  - 
+│                           ├── common                                                           1257   1.93%  - 
+│                           │   └── pqble_link.h                                                 1257   1.93%  - 
+│                           │       ├── link_frags                                                  4   0.01%  0x20003af4 bss
+│                           │       ├── link_ready                                                  1   0.00%  0x20005bd4 bss
+│                           │       ├── link_rx                                                  1224   1.88%  0x200047a0 bss
+│                           │       ├── link_sem                                                   16   0.02%  0x20000584 k_sem_area
+│                           │       ├── link_status                                                 4   0.01%  0x20003af8 bss
+│                           │       ├── link_t_first                                                4   0.01%  0x20003af0 bss
+│                           │       └── link_t_last                                                 4   0.01%  0x20003aec bss
+│                           └── peripheral                                                       4407   6.77%  - 
+│                               └── src                                                          4407   6.77%  - 
+│                                   └── main.c                                                   4407   6.77%  - 
+│                                       ├── adv_work                                               16   0.02%  0x200001d0 datas
+│                                       ├── cur_conn                                                4   0.01%  0x20003ae8 bss
+│                                       ├── dk                                                   3648   5.60%  0x20004c9c bss
+│                                       ├── frag                                                  247   0.38%  0x20005adc bss
+│                                       ├── hs                                                    408   0.63%  0x200012c0 bss
+│                                       ├── rx_uuid                                                17   0.03%  0x2000044d datas
+│                                       ├── seed                                                   32   0.05%  0x20004c7c bss
+│                                       ├── subscribed                                              1   0.00%  0x20005bd3 bss
+│                                       ├── svc_uuid                                               17   0.03%  0x2000046f datas
+│                                       └── tx_uuid                                                17   0.03%  0x2000045e datas
+├── WORKSPACE                                                                                    9951  15.28%  - 
+│   ├── modules                                                                                    12   0.02%  - 
+│   │   └── hal                                                                                    12   0.02%  - 
+│   │       └── nordic                                                                             12   0.02%  - 
+│   │           └── nrfx                                                                           12   0.02%  - 
+│   │               ├── bsp                                                                         4   0.01%  - 
+│   │               │   └── stable                                                                  4   0.01%  - 
+│   │               │       └── mdk                                                                 4   0.01%  - 
+│   │               │           └── system_nrf52.c                                                  4   0.01%  - 
+│   │               │               └── SystemCoreClock                                             4   0.01%  0x20000398 datas
+│   │               ├── drivers                                                                     4   0.01%  - 
+│   │               │   └── src                                                                     4   0.01%  - 
+│   │               │       └── nrfx_gpiote.c                                                       4   0.01%  - 
+│   │               │           └── available_channels_mask                                         4   0.01%  0x2000039c datas
+│   │               └── helpers                                                                     4   0.01%  - 
+│   │                   └── nrfx_gppi_ppi.c                                                         4   0.01%  - 
+│   │                       └── p_gppi                                                              4   0.01%  0x200043f8 bss
+│   ├── nrf                                                                                      8519  13.08%  - 
+│   │   ├── drivers                                                                                 6   0.01%  - 
+│   │   │   ├── entropy                                                                             2   0.00%  - 
+│   │   │   │   └── entropy_cc3xx.c                                                                 2   0.00%  - 
+│   │   │   │       └── __devstate_dts_ord_80                                                       2   0.00%  0x20000484 device_states
+│   │   │   └── mpsl                                                                                4   0.01%  - 
+│   │   │       └── clock_control                                                                   4   0.01%  - 
+│   │   │           └── nrfx_clock_mpsl.c                                                           4   0.01%  - 
+│   │   │               └── event_handler                                                           4   0.01%  0x200043f4 bss
+│   │   ├── lib                                                                                    20   0.03%  - 
+│   │   │   └── multithreading_lock                                                                20   0.03%  - 
+│   │   │       └── multithreading_lock.c                                                          20   0.03%  - 
+│   │   │           └── mpsl_lock                                                                  20   0.03%  0x20000534 k_mutex_area
+│   │   └── subsys                                                                               8493  13.04%  - 
+│   │       ├── bluetooth                                                                        7181  11.03%  - 
+│   │       │   └── controller                                                                   7181  11.03%  - 
+│   │       │       ├── hci_driver.c                                                             7105  10.91%  - 
+│   │       │       │   ├── __devstate_dts_ord_138                                                  2   0.00%  0x2000048c device_states
+│   │       │       │   ├── data_0                                                                  4   0.01%  0x200043cc bss
+│   │       │       │   ├── receive_work                                                           16   0.02%  0x200043d0 bss
+│   │       │       │   ├── rx_hci_msg                                                            257   0.39%  0x20005c5e bss
+│   │       │       │   └── sdc_mempool                                                          6826  10.48%  0x20001c30 bss
+│   │       │       └── hci_internal.c                                                             76   0.12%  - 
+│   │       │           ├── cmd_complete_or_status                                                 72   0.11%  0x20005d5f bss
+│   │       │           └── user_cmd_handler                                                        4   0.01%  0x200043e0 bss
+│   │       └── mpsl                                                                             1312   2.01%  - 
+│   │           └── init                                                                         1312   2.01%  - 
+│   │               └── mpsl_init.c                                                              1312   2.01%  - 
+│   │                   ├── mpsl_low_prio_work                                                     16   0.02%  0x200043e4 bss
+│   │                   ├── mpsl_work_q                                                           208   0.32%  0x200036e0 bss
+│   │                   └── mpsl_work_stack                                                      1088   1.67%  0x20006880 noinit
+│   └── nrfxlib                                                                                  1420   2.18%  - 
+│       └── crypto                                                                               1420   2.18%  - 
+│           └── nrf_cc310_platform                                                               1420   2.18%  - 
+│               └── src                                                                          1420   2.18%  - 
+│                   └── nrf_cc3xx_platform_mutex_zephyr.c                                        1420   2.18%  - 
+│                       ├── asym_mutex                                                              8   0.01%  0x20000240 datas
+│                       ├── asym_mutex_int                                                         20   0.03%  0x20000520 k_mutex_area
+│                       ├── mutex_slab                                                             28   0.04%  0x2000403c bss
+│                       ├── mutex_slab_buffer                                                    1280   1.97%  0x20003b3c bss
+│                       ├── power_mutex                                                             8   0.01%  0x20000230 datas
+│                       ├── power_mutex_int                                                        20   0.03%  0x20000548 k_mutex_area
+│                       ├── rng_mutex                                                               8   0.01%  0x20000238 datas
+│                       ├── rng_mutex_int                                                          20   0.03%  0x2000055c k_mutex_area
+│                       ├── sym_mutex                                                               8   0.01%  0x20000248 datas
+│                       └── sym_mutex_int                                                          20   0.03%  0x20000570 k_mutex_area
+└── ZEPHYR_BASE                                                                                 45124  69.30%  - 
+    ├── arch                                                                                       17   0.03%  - 
+    │   └── arm                                                                                    17   0.03%  - 
+    │       └── core                                                                               17   0.03%  - 
+    │           ├── mpu                                                                            13   0.02%  - 
+    │           │   ├── arm_core_mpu.c                                                             12   0.02%  - 
+    │           │   │   └── dynamic_regions.0                                                      12   0.02%  0x2000405c bss
+    │           │   └── arm_mpu.c                                                                   1   0.00%  - 
+    │           │       └── static_regions_num                                                      1   0.00%  0x20005bd8 bss
+    │           └── tls.c                                                                           4   0.01%  - 
+    │               └── z_arm_tls_ptr                                                               4   0.01%  0x20004058 bss
+    ├── drivers                                                                                   264   0.41%  - 
+    │   ├── clock_control                                                                         106   0.16%  - 
+    │   │   └── clock_control_nrf.c                                                               106   0.16%  - 
+    │   │       ├── __devstate_dts_ord_78                                                           2   0.00%  0x20000480 device_states
+    │   │       ├── cli.1                                                                          16   0.02%  0x200042f0 bss
+    │   │       ├── data                                                                           80   0.12%  0x20004304 bss
+    │   │       ├── hfclk_users                                                                     4   0.01%  0x20004354 bss
+    │   │       └── on.2                                                                            4   0.01%  0x20004300 bss
+    │   ├── entropy                                                                                70   0.11%  - 
+    │   │   └── entropy_nrf5.c                                                                     70   0.11%  - 
+    │   │       ├── __devstate_dts_ord_101                                                          2   0.00%  0x20000482 device_states
+    │   │       └── entropy_nrf5_data                                                              68   0.10%  0x20004358 bss
+    │   ├── gpio                                                                                   28   0.04%  - 
+    │   │   └── gpio_nrfx.c                                                                        28   0.04%  - 
+    │   │       ├── __devstate_dts_ord_108                                                          2   0.00%  0x20000486 device_states
+    │   │       ├── __devstate_dts_ord_11                                                           2   0.00%  0x20000488 device_states
+    │   │       ├── gpio_nrfx_p0_data                                                              12   0.02%  0x200043a8 bss
+    │   │       └── gpio_nrfx_p1_data                                                              12   0.02%  0x2000439c bss
+    │   ├── serial                                                                                 16   0.02%  - 
+    │   │   └── uart_nrfx_uarte.c                                                                  16   0.02%  - 
+    │   │       ├── __devstate_dts_ord_116                                                          2   0.00%  0x2000048a device_states
+    │   │       ├── uarte0_poll_in_byte                                                             1   0.00%  0x20005c5c bss
+    │   │       ├── uarte0_poll_out_byte                                                            1   0.00%  0x20005c5d bss
+    │   │       └── uarte_0_data                                                                   12   0.02%  0x200043b4 bss
+    │   └── timer                                                                                  44   0.07%  - 
+    │       └── nrf_rtc_timer.c                                                                    44   0.07%  - 
+    │           ├── anchor                                                                          8   0.01%  0x20001c28 bss
+    │           ├── cc_data                                                                        16   0.02%  0x20001c10 bss
+    │           ├── force_isr_mask                                                                  4   0.01%  0x200043c0 bss
+    │           ├── int_mask                                                                        4   0.01%  0x200043c4 bss
+    │           ├── last_count                                                                      8   0.01%  0x20001c20 bss
+    │           └── overflow_cnt                                                                    4   0.01%  0x200043c8 bss
+    ├── kernel                                                                                  25995  39.92%  - 
+    │   ├── init.c                                                                              23429  35.98%  - 
+    │   │   ├── _kernel                                                                            36   0.06%  0x200043fc bss
+    │   │   ├── z_idle_stacks                                                                     384   0.59%  0x20007500 noinit
+    │   │   ├── z_idle_threads                                                                    176   0.27%  0x200037b0 bss
+    │   │   ├── z_interrupt_stacks                                                               2112   3.24%  0x20006cc0 noinit
+    │   │   ├── z_main_stack                                                                    20544  31.55%  0x20007680 noinit
+    │   │   ├── z_main_thread                                                                     176   0.27%  0x20003860 bss
+    │   │   └── z_sys_post_kernel                                                                   1   0.00%  0x20005da7 bss
+    │   ├── sched.c                                                                               176   0.27%  - 
+    │   │   └── _thread_dummy                                                                     176   0.27%  0x200039e0 bss
+    │   ├── system_work_q.c                                                                      2320   3.56%  - 
+    │   │   ├── k_sys_work_q                                                                      208   0.32%  0x20003910 bss
+    │   │   └── sys_work_q_stack                                                                 2112   3.24%  0x2000c6c0 noinit
+    │   ├── timeout.c                                                                              24   0.04%  - 
+    │   │   ├── announce_remaining                                                                  4   0.01%  0x20004434 bss
+    │   │   ├── curr_tick                                                                           8   0.01%  0x20003aa8 bss
+    │   │   ├── inflight_timeout                                                                    4   0.01%  0x20004430 bss
+    │   │   └── timeout_list                                                                        8   0.01%  0x200003a4 datas
+    │   ├── timer.c                                                                                 1   0.00%  - 
+    │   │   └── cc3xx_engine_in_use                                                                 1   0.00%  0x20005da9 bss
+    │   ├── timeslicing.c                                                                          37   0.06%  - 
+    │   │   ├── pending_current                                                                     4   0.01%  0x20004428 bss
+    │   │   ├── slice_expired                                                                       1   0.00%  0x20005da8 bss
+    │   │   ├── slice_max_prio                                                                      4   0.01%  0x2000442c bss
+    │   │   ├── slice_ticks                                                                         4   0.01%  0x200003a0 datas
+    │   │   └── slice_timeouts                                                                     24   0.04%  0x20003a90 bss
+    │   └── work.c                                                                                  8   0.01%  - 
+    │       └── pending_cancels                                                                     8   0.01%  0x20004420 bss
+    ├── lib                                                                                        40   0.06%  - 
+    │   ├── libc                                                                                   32   0.05%  - 
+    │   │   ├── common                                                                             12   0.02%  - 
+    │   │   │   └── source                                                                         12   0.02%  - 
+    │   │   │       └── stdlib                                                                     12   0.02%  - 
+    │   │   │           └── malloc.c                                                               12   0.02%  - 
+    │   │   │               └── z_malloc_heap                                                      12   0.02%  0x2000406c bss
+    │   │   └── picolibc                                                                           20   0.03%  - 
+    │   │       └── stdio.c                                                                        20   0.03%  - 
+    │   │           ├── __stdout                                                                   16   0.02%  0x20000250 datas
+    │   │           └── _stdout_hook                                                                4   0.01%  0x20004068 bss
+    │   ├── os                                                                                      4   0.01%  - 
+    │   │   └── printk.c                                                                            4   0.01%  - 
+    │   │       └── _char_out                                                                       4   0.01%  0x20000208 datas
+    │   └── utils                                                                                   4   0.01%  - 
+    │       └── last_section_id.c                                                                   4   0.01%  - 
+    │           └── last_id                                                                         4   0.01%  0x000251f0 .last_section
+    ├── soc                                                                                       152   0.23%  - 
+    │   └── nordic                                                                                152   0.23%  - 
+    │       └── common                                                                            152   0.23%  - 
+    │           ├── gpiote_nrfx.c                                                                 144   0.22%  - 
+    │           │   └── g_nrfx_gpiote1073766400U                                                  144   0.22%  0x20000260 datas
+    │           └── gppi_init.c                                                                     8   0.01%  - 
+    │               └── gppi_instance.0                                                             8   0.01%  0x20004078 bss
+    └── subsys                                                                                  18656  28.65%  - 
+        ├── bluetooth                                                                           16405  25.19%  - 
+        │   ├── common                                                                            129   0.20%  - 
+        │   │   └── bt_str.c                                                                      129   0.20%  - 
+        │   │       └── str.1                                                                     129   0.20%  0x20005bd9 bss
+        │   └── host                                                                            16276  25.00%  - 
+        │       ├── att.c                                                                        3784   5.81%  - 
+        │       │   ├── _k_mem_slab_buf_att_slab                                                   36   0.06%  0x2000fda4 noinit
+        │       │   ├── _k_mem_slab_buf_chan_slab                                                 160   0.25%  0x2000cf00 noinit
+        │       │   ├── _k_mem_slab_buf_req_slab                                                  160   0.25%  0x2000fdc8 noinit
+        │       │   ├── _net_buf_att_pool                                                         400   0.61%  0x2000fc14 noinit
+        │       │   ├── att_handle_rsp_thread                                                       4   0.01%  0x20004270 bss
+        │       │   ├── att_pool                                                                   36   0.06%  0x200005e8 net_buf_pool_area
+        │       │   ├── att_slab                                                                   28   0.04%  0x200004cc k_mem_slab_area
+        │       │   ├── att_tx_destroy_work                                                        16   0.02%  0x20000368 datas
+        │       │   ├── cancel                                                                     16   0.02%  0x20004274 bss
+        │       │   ├── chan_slab                                                                  28   0.04%  0x200004e8 k_mem_slab_area
+        │       │   ├── net_buf_data_att_pool                                                    2580   3.96%  0x2000f200 noinit
+        │       │   ├── ops.0                                                                      40   0.06%  0x20000340 datas
+        │       │   ├── req_slab                                                                   28   0.04%  0x20000504 k_mem_slab_area
+        │       │   ├── tx_destroy_queue                                                            8   0.01%  0x20004178 bss
+        │       │   ├── tx_meta_data_storage                                                      240   0.37%  0x20004180 bss
+        │       │   └── z_tls_current                                                               4   0.01%  0x00000000 tbss
+        │       ├── buf.c                                                                        5716   8.78%  - 
+        │       │   ├── _net_buf_discardable_pool                                                  72   0.11%  0x2000e424 noinit
+        │       │   ├── _net_buf_hci_rx_pool                                                      504   0.77%  0x2000e1a0 noinit
+        │       │   ├── _net_buf_sync_evt_pool                                                     24   0.04%  0x2000e570 noinit
+        │       │   ├── buf_rx_freed_cb                                                             4   0.01%  0x20004080 bss
+        │       │   ├── discardable_pool                                                           36   0.06%  0x2000060c net_buf_pool_area
+        │       │   ├── hci_rx_pool                                                                36   0.06%  0x20000678 net_buf_pool_area
+        │       │   ├── net_buf_data_discardable_pool                                             138   0.21%  0x2000e398 noinit
+        │       │   ├── net_buf_data_hci_rx_pool                                                 4608   7.08%  0x2000cfa0 noinit
+        │       │   ├── net_buf_data_sync_evt_pool                                                258   0.40%  0x2000e46c noinit
+        │       │   └── sync_evt_pool                                                              36   0.06%  0x2000069c net_buf_pool_area
+        │       ├── conn.c                                                                       3504   5.38%  - 
+        │       │   ├── _net_buf_acl_tx_pool                                                      400   0.61%  0x2000f070 noinit
+        │       │   ├── _net_buf_fragments                                                         40   0.06%  0x2000e648 noinit
+        │       │   ├── acl_conns                                                                 208   0.32%  0x20001ae8 bss
+        │       │   ├── acl_tx_pool                                                                36   0.06%  0x200005c4 net_buf_pool_area
+        │       │   ├── conn_cbs                                                                    8   0.01%  0x20004128 bss
+        │       │   ├── conn_tx                                                                   120   0.18%  0x200040b0 bss
+        │       │   ├── frag_md_pool                                                               16   0.02%  0x200040a0 bss
+        │       │   ├── fragments                                                                  36   0.06%  0x20000630 net_buf_pool_area
+        │       │   ├── free_tx                                                                    16   0.02%  0x200005b4 k_fifo_area
+        │       │   ├── net_buf_data_acl_tx_pool                                                 2560   3.93%  0x2000e670 noinit
+        │       │   ├── pending_recycled_events                                                    16   0.02%  0x200005a4 k_sem_area
+        │       │   ├── procedures_on_connect                                                      16   0.02%  0x20000310 datas
+        │       │   ├── recycled_work                                                              16   0.02%  0x20000320 datas
+        │       │   └── tx_failure_work                                                            16   0.02%  0x20000330 datas
+        │       ├── gatt.c                                                                        166   0.25%  - 
+        │       │   ├── callback_list                                                               8   0.01%  0x200042a0 bss
+        │       │   ├── gatt_flags                                                                  4   0.01%  0x2000429c bss
+        │       │   ├── gatt_sc                                                                    88   0.14%  0x20001bb8 bss
+        │       │   ├── last_static_handle                                                          2   0.00%  0x20004c7a bss
+        │       │   ├── sc_ccc                                                                     24   0.04%  0x20000380 datas
+        │       │   ├── sc_cfg                                                                     12   0.02%  0x20004c6e bss
+        │       │   ├── sc_range                                                                    4   0.01%  0x20004c6a bss
+        │       │   └── sc_restore_params                                                          24   0.04%  0x20004284 bss
+        │       ├── hci_core.c                                                                   2961   4.55%  - 
+        │       │   ├── _net_buf_hci_cmd_pool                                                      48   0.07%  0x2000e618 noinit
+        │       │   ├── bt_dev                                                                    336   0.52%  0x20000080 datas
+        │       │   ├── bt_tx_processor_stack                                                     832   1.28%  0x20006100 noinit
+        │       │   ├── bt_tx_processor_workq                                                     208   0.32%  0x20001948 bss
+        │       │   ├── bt_workq                                                                  208   0.32%  0x20001a18 bss
+        │       │   ├── cmd_data                                                                   24   0.04%  0x20004084 bss
+        │       │   ├── disconnected_handles                                                        2   0.00%  0x20004c68 bss
+        │       │   ├── disconnected_handles_reason                                                 1   0.00%  0x20005c5a bss
+        │       │   ├── hci_cmd_pool                                                               36   0.06%  0x20000654 net_buf_pool_area
+        │       │   ├── net_buf_data_hci_cmd_pool                                                 142   0.22%  0x2000e588 noinit
+        │       │   ├── ready_cb                                                                    4   0.01%  0x2000409c bss
+        │       │   ├── rx_thread_stack                                                          1088   1.67%  0x20006440 noinit
+        │       │   ├── rx_work                                                                    16   0.02%  0x20000300 datas
+        │       │   └── tx_work                                                                    16   0.02%  0x200002f0 datas
+        │       ├── l2cap.c                                                                        73   0.11%  - 
+        │       │   ├── bt_l2cap_pool                                                              72   0.11%  0x20004130 bss
+        │       │   └── ident.1                                                                     1   0.00%  0x20005c5b bss
+        │       └── smp_null.c                                                                     72   0.11%  - 
+        │           └── bt_smp_pool                                                                72   0.11%  0x200042a8 bss
+        └── logging                                                                              2251   3.46%  - 
+            ├── backends                                                                           45   0.07%  - 
+            │   └── log_backend_uart.c                                                             45   0.07%  - 
+            │       ├── backend_cb_log_backend_uart                                                 8   0.01%  0x20000210 datas
+            │       ├── lbu_buffer                                                                  1   0.00%  0x20005bd7 bss
+            │       ├── lbu_data                                                                   24   0.04%  0x20003b18 bss
+            │       └── lbu_output_control_block                                                   12   0.02%  0x20003b30 bss
+            ├── log_core.c                                                                       2198   3.38%  - 
+            │   ├── backend_attached                                                                1   0.00%  0x20005bd5 bss
+            │   ├── buf32                                                                        1024   1.57%  0x20001508 bss
+            │   ├── buffered_cnt                                                                    4   0.01%  0x20003b08 bss
+            │   ├── curr_log_buffer                                                                 4   0.01%  0x20003afc bss
+            │   ├── dropped_cnt                                                                     4   0.01%  0x20003b04 bss
+            │   ├── initialized                                                                     4   0.01%  0x20003b0c bss
+            │   ├── last_failure_report                                                             8   0.01%  0x20001908 bss
+            │   ├── log_buffer                                                                     56   0.09%  0x20000490 log_mpsc_pbuf_area
+            │   ├── log_msg_ptr                                                                     4   0.01%  0x200004c8 log_msg_ptr_area
+            │   ├── log_process_thread_sem                                                         16   0.02%  0x20000594 k_sem_area
+            │   ├── log_process_thread_timer                                                       56   0.09%  0x20001910 bss
+            │   ├── logging_stack                                                                 832   1.28%  0x20005dc0 noinit
+            │   ├── logging_thread                                                                176   0.27%  0x20001458 bss
+            │   ├── panic_mode                                                                      1   0.00%  0x20005bd6 bss
+            │   ├── proc_tid                                                                        4   0.01%  0x20003b00 bss
+            │   └── timestamp_func                                                                  4   0.01%  0x2000020c datas
+            └── log_output.c                                                                        8   0.01%  - 
+                ├── freq                                                                            4   0.01%  0x20003b14 bss
+                └── timestamp_div                                                                   4   0.01%  0x20003b10 bss
+==========================================================================================================================================
+                                                                                                65114

@@ -1,0 +1,236 @@
+﻿P=COM6 (SN 1050207830)  C=COM8 (SN 1050221870)  115200 8N1  start 2026-12-18T21:52:38
+reset P: 
+reset C: 
+  1.124 P| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+  1.124 P| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+  1.124 P| [P] pqble peripheral, X-Wing handshake (draft-11): frag_cfg=20 fault=0 phy=1M
+  1.124 P| CSV_P,run,ok,abort,att_mtu,frag,keygen_cyc,decaps_cyc,kdf_cyc,verify_cyc,rng_cyc,ct_rx_us,ct_frags,e2e_us,pk_frags
+  1.124 P| [00:00:00.003,112] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+  1.124 P|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+  1.124 P|                                             92 79 f5 35                                      |.y.5             [0m
+  1.124 P| [00:00:00.005,493] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+  1.124 P| [00:00:00.005,523] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+  1.124 P| [00:00:00.005,554] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+  1.124 P| [00:00:00.006,408] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+  1.124 P| [00:00:00.006,500] [0m<inf> bt_hci_core: Identity: E6:80:16:29:37:9A (random)[0m
+  1.124 P| [00:00:00.006,530] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+  1.124 P| [00:00:00.006,561] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+  1.124 P| [P] advertising (err 0)
+  1.124 P| [P] connected, pin PHY 1M err 0
+  1.135 C| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+  1.135 C| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+  1.135 C| [C] pqble central, X-Wing handshake (draft-11): cfg=A mtu_exchange=0 dle=0 frag_cfg=20 interval=40 phy=1M runs=30 fault=0
+  1.135 C| CSV_C,cfg,run,ok,abort,att_mtu,frag,ll_tx,ll_rx,phy,interval_us,encaps_cyc,kdf_cyc,verify_cyc,rng_cyc,pk_wait_us,pk_rx_us,pk_frags,ct_frags,ct_queue_us,confirm_wait_us,e2e_us
+  1.135 C| [00:00:00.003,204] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+  1.135 C|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+  1.135 C|                                             92 79 f5 35                                      |.y.5             [0m
+  1.135 C| [00:00:00.005,371] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+  1.135 C| [00:00:00.005,401] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+  1.135 C| [00:00:00.005,432] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+  1.135 C| [00:00:00.006,256] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+  1.135 C| [00:00:00.006,347] [0m<inf> bt_hci_core: Identity: D6:26:86:BE:CF:7B (random)[0m
+  1.135 C| [00:00:00.006,408] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+  1.135 C| [00:00:00.006,439] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+  1.135 C| [C] scanning (err 0)
+  1.702 C| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+  1.702 C| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+  1.702 C| [C] pqble central, X-Wing handshake (draft-11): cfg=A mtu_exchange=0 dle=0 frag_cfg=20 interval=40 phy=1M runs=30 fault=0
+  1.735 C| CSV_C,cfg,run,ok,abort,att_mtu,frag,ll_tx,ll_rx,phy,interval_us,encaps_cyc,kdf_cyc,verify_cyc,rng_cyc,pk_wait_us,pk_rx_us,pk_frags,ct_frags,ct_queue_us,confirm_wait_us,e2e_us
+  1.735 C| [00:00:00.003,234] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+  1.735 C|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+  1.765 C|                                             92 79 f5 35                                      |.y.5             [0m
+  1.765 C| [00:00:00.005,401] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+  1.765 C| [00:00:00.005,401] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+  1.765 C| [00:00:00.005,432] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+  1.801 C| [00:00:00.006,286] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+  1.801 C| [00:00:00.006,378] [0m<inf> bt_hci_core: Identity: D6:26:86:BE:CF:7B (random)[0m
+  1.801 C| [00:00:00.006,408] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+  1.801 C| [00:00:00.006,439] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+  1.801 C| [C] scanning (err 0)
+  5.978 P| [P] disconnected reason 0x08
+  5.978 P| [P] advertising (err 0)
+  5.978 P| [P] connected, pin PHY 1M err 0
+  5.978 P| [P] PHY updated tx=1 rx=1
+  6.033 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -22
+  6.033 C| [C] connected
+  6.033 C| [00:00:03.373,321] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+  6.033 C| [00:00:03.573,730] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+  6.033 C| [C] PHY updated tx=1 rx=1
+  6.033 C| [C] PHY updated tx=1 rx=1
+  6.033 C| [C] pin PHY 1M err 0
+  6.068 C| [C] discovered svc 0x000c-0x0011 tx 0x000e rx 0x0011
+  7.109 P| [P] CCC 0x0001
+  7.110 C| [C] subscribed err 0
+  7.110 C| [C] LINK cfg=A frag=20 att_mtu=23 ll_tx=27 ll_rx=27 phy=1 interval_us=50000
+  7.110 C| [C] HS run=0 OK fp=eb6fd0f4e9319a20
+  7.142 C| CSV_C,A,0,1,0,23,20,27,27,1,50000,5372833,794963,374,14777,201324,51391,76,70,42236,105010,451080
+  7.142 C| [C] STACK,thread,size_bytes,max_used_bytes
+  7.142 C| [C] STACK,BT RX WQ,1024,616
+  7.142 C| [C] STACK,bt_tx_processor,768,500
+  7.142 C| [C] STACK,sysworkq,2048,288
+  7.142 C| [C] STACK,MPSL Work,1024,352
+  7.142 C| [C] STACK,logging,768,496
+  7.142 C| [C] STACK,idle,320,64
+  7.142 C| [C] STACK,main,20480,13992
+  7.167 P| [P] HS run=0 OK fp=eb6fd0f4e9319a20
+  7.167 P| CSV_P,0,1,0,23,20,3345173,3851581,440928,370,14983,46600,70,450744,76
+  7.167 P| [P] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
+  7.167 P| [P] STACK,thread,size_bytes,max_used_bytes
+  7.210 P| [P] STACK,BT RX WQ,1024,576
+  7.210 P| [P] STACK,bt_tx_processor,768,356
+  7.210 P| [P] STACK,sysworkq,2048,456
+  7.212 P| [P] STACK,MPSL Work,1024,360
+  7.212 P| [P] STACK,logging,768,496
+  7.213 P| [P] STACK,idle,320,64
+  7.213 P| [P] STACK,main,20480,15056
+  7.865 C| [C] HS run=1 OK fp=a02a3608568665b0
+  7.865 C| CSV_C,A,1,1,0,23,20,27,27,1,50000,5372239,794171,374,14777,197753,51391,76,70,42236,105041,447509
+  7.899 P| [P] HS run=1 OK fp=a02a3608568665b0
+  7.933 P| CSV_P,1,1,0,23,20,3345424,3851302,440928,370,14983,46600,70,450744,76
+  9.561 P| [P] HS run=2 OK fp=9df234a712396a6c
+  9.562 P| CSV_P,2,1,0,23,20,3345465,3851647,440928,370,14983,46600,70,450744,76
+  9.562 P| [P] HS run=3 OK fp=97d5376d1918b332
+  9.563 P| CSV_P,3,1,0,23,20,3345643,3851653,440928,370,14983,46600,70,450744,76
+  9.564 C| [C] HS run=2 OK fp=9df234a712396a6c
+  9.564 C| CSV_C,A,2,1,0,23,20,27,27,1,50000,5372731,794208,374,14777,199615,51391,76,70,42236,105010,449371
+  9.564 C| [C] HS run=3 OK fp=97d5376d1918b332
+  9.565 C| CSV_C,A,3,1,0,23,20,27,27,1,50000,5372697,794235,374,14777,199615,51391,76,70,42205,105010,449401
+ 10.111 C| [C] HS run=4 OK fp=21540996749bff0a
+ 10.111 C| CSV_C,A,4,1,0,23,20,27,27,1,50000,5393363,794249,374,14777,199615,51391,76,70,41931,105010,449371
+ 10.181 P| [P] HS run=4 OK fp=21540996749bff0a
+ 10.181 P| CSV_P,4,1,0,23,20,3365403,3873719,440928,370,14983,46600,70,450744,76
+ 10.866 C| [C] HS run=5 OK fp=830489c3018a4f66
+ 10.866 C| CSV_C,A,5,1,0,23,20,27,27,1,50000,5372387,793907,374,14777,199615,51391,76,70,42236,105041,449371
+ 10.899 P| [P] HS run=5 OK fp=830489c3018a4f66
+ 10.932 P| CSV_P,5,1,0,23,20,3345463,3851312,440928,370,14983,46600,70,450744,76
+ 11.602 C| [C] HS run=6 OK fp=0b7e08c8f726d2c3
+ 11.634 C| CSV_C,A,6,1,0,23,20,27,27,1,50000,5371682,794210,374,14777,199584,51391,76,70,42266,105010,449371
+ 11.665 P| [P] HS run=6 OK fp=0b7e08c8f726d2c3
+ 11.665 P| CSV_P,6,1,0,23,20,3344598,3850663,440928,370,14983,46600,70,450744,76
+ 12.367 C| [C] HS run=7 OK fp=1f51ab8bea5a4cf7
+ 12.367 C| CSV_C,A,7,1,0,23,20,27,27,1,50000,5372045,794194,374,14777,199615,51391,76,70,42175,105041,449371
+ 12.400 P| [P] HS run=7 OK fp=1f51ab8bea5a4cf7
+ 12.436 P| CSV_P,7,1,0,23,20,3344880,3851092,440928,370,14983,46569,70,450744,76
+ 13.109 C| [C] HS run=8 OK fp=49a5a1bd63870826
+ 13.109 C| CSV_C,A,8,1,0,23,20,27,27,1,50000,5373120,793900,374,14777,199615,51391,76,70,42205,105041,449401
+ 13.177 P| [P] HS run=8 OK fp=49a5a1bd63870826
+ 13.177 P| CSV_P,8,1,0,23,20,3346171,3851925,440928,370,14983,46569,70,450744,76
+ 13.878 C| [C] HS run=9 OK fp=8ffe2231c2f29a44
+ 13.878 C| CSV_C,A,9,1,0,23,20,27,27,1,50000,5372709,794568,374,14777,199615,51391,76,70,42144,105041,449371
+ 13.902 P| [P] HS run=9 OK fp=8ffe2231c2f29a44
+ 13.941 P| CSV_P,9,1,0,23,20,3345623,3851529,440928,370,14983,46569,70,450744,76
+ 13.941 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 13.941 P| [P] STACK,BT RX WQ,1024,576
+ 13.941 P| [P] STACK,bt_tx_processor,768,356
+ 13.941 P| [P] STACK,sysworkq,2048,456
+ 13.941 P| [P] STACK,MPSL Work,1024,360
+ 13.941 P| [P] STACK,logging,768,496
+ 13.941 P| [P] STACK,idle,320,64
+ 13.941 P| [P] STACK,main,20480,15056
+ 14.599 C| [C] HS run=10 OK fp=65e79a1be8b05ce8
+ 14.624 C| CSV_C,A,10,1,0,23,20,27,27,1,50000,5372592,794212,374,14777,199584,51391,76,70,42205,105010,449371
+ 14.661 P| [P] HS run=10 OK fp=65e79a1be8b05ce8
+ 14.661 P| CSV_P,10,1,0,23,20,3345512,3851503,440928,370,14983,46600,70,450744,76
+ 15.365 C| [C] HS run=11 OK fp=6de9921b9e3ee9fd
+ 15.365 C| CSV_C,A,11,1,0,23,20,27,27,1,50000,5372974,794199,374,14777,199615,51391,76,70,42205,105010,449401
+ 15.401 P| [P] HS run=11 OK fp=6de9921b9e3ee9fd
+ 15.422 P| CSV_P,11,1,0,23,20,3345389,3851852,440928,370,14983,46569,70,450775,76
+ 16.110 C| [C] HS run=12 OK fp=83b492182459277b
+ 16.110 C| CSV_C,A,12,1,0,23,20,27,27,1,50000,5372884,794208,374,14777,199615,51391,76,70,42236,105010,449401
+ 16.201 P| [P] HS run=12 OK fp=83b492182459277b
+ 16.201 P| CSV_P,12,1,0,23,20,3345871,3851753,440928,370,14983,46569,70,450775,76
+ 16.866 C| [C] HS run=13 OK fp=d6516a0b73daa254
+ 16.866 C| CSV_C,A,13,1,0,23,20,27,27,1,50000,5372294,794201,374,14777,199615,51391,76,70,42266,105041,449371
+ 16.918 P| [P] HS run=13 OK fp=d6516a0b73daa254
+ 16.918 P| CSV_P,13,1,0,23,20,3345341,3851240,440928,370,14983,46569,70,450775,76
+ 17.606 C| [C] HS run=14 OK fp=ea9eddefe24c7d05
+ 17.606 C| CSV_C,A,14,1,0,23,20,27,27,1,50000,5372514,794249,374,14777,199615,51391,76,70,42297,105010,449401
+ 17.677 P| [P] HS run=14 OK fp=ea9eddefe24c7d05
+ 17.677 P| CSV_P,14,1,0,23,20,3345466,3851419,440928,370,14983,46569,70,450775,76
+ 18.364 C| [C] HS run=15 OK fp=8a5aa6c24c76e1d6
+ 18.364 C| CSV_C,A,15,1,0,23,20,27,27,1,50000,5372256,794250,374,14777,199615,51391,76,70,42327,105010,449401
+ 18.398 P| [P] HS run=15 OK fp=8a5aa6c24c76e1d6
+ 18.428 P| CSV_P,15,1,0,23,20,3345127,3851148,440928,370,14983,46569,70,450775,76
+ 19.099 C| [C] HS run=16 OK fp=c3057d0329288a54
+ 19.132 C| CSV_C,A,16,1,0,23,20,27,27,1,50000,5372313,794191,374,14777,199615,51391,76,70,42297,105010,449371
+ 19.182 P| [P] HS run=16 OK fp=c3057d0329288a54
+ 19.182 P| CSV_P,16,1,0,23,20,3345071,3851252,440928,370,14983,46569,70,450775,76
+ 19.876 C| [C] HS run=17 OK fp=0a5138b04afcc613
+ 19.876 C| CSV_C,A,17,1,0,23,20,27,27,1,50000,5372360,794198,374,14777,199615,51391,76,70,42327,105010,449371
+ 19.909 P| [P] HS run=17 OK fp=0a5138b04afcc613
+ 19.909 P| CSV_P,17,1,0,23,20,3344838,3851014,440928,370,14983,46569,70,450775,76
+ 20.610 C| [C] HS run=18 OK fp=ae87f4bd7852eda4
+ 20.610 C| CSV_C,A,18,1,0,23,20,27,27,1,50000,5372726,793887,374,14777,199615,51391,76,70,42327,105041,449371
+ 20.678 P| [P] HS run=18 OK fp=ae87f4bd7852eda4
+ 20.678 P| CSV_P,18,1,0,23,20,3345136,3851568,440928,370,14983,46569,70,450775,76
+ 21.377 C| [C] HS run=19 OK fp=bf0a8484845a74ea
+ 21.377 C| CSV_C,A,19,1,0,23,20,27,27,1,50000,5372657,794196,374,14777,199615,51391,76,70,42388,105010,449371
+ 21.411 P| [P] HS run=19 OK fp=bf0a8484845a74ea
+ 21.411 P| CSV_P,19,1,0,23,20,3345762,3851494,440928,370,14983,46569,70,450775,76
+ 21.411 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 21.435 P| [P] STACK,BT RX WQ,1024,576
+ 21.435 P| [P] STACK,bt_tx_processor,768,356
+ 21.435 P| [P] STACK,sysworkq,2048,456
+ 21.435 P| [P] STACK,MPSL Work,1024,360
+ 21.435 P| [P] STACK,logging,768,496
+ 21.435 P| [P] STACK,idle,320,64
+ 21.435 P| [P] STACK,main,20480,15056
+ 22.102 C| [C] HS run=20 OK fp=323059fbd4cd5116
+ 22.141 C| CSV_C,A,20,1,0,23,20,27,27,1,50000,5373080,793886,374,14777,199615,51391,76,70,42388,105041,449371
+ 22.178 P| [P] HS run=20 OK fp=323059fbd4cd5116
+ 22.178 P| CSV_P,20,1,0,23,20,3345377,3851932,440928,370,14983,46600,70,450775,76
+ 22.864 C| [C] HS run=21 OK fp=1a61ebddb5ce93f9
+ 22.864 C| CSV_C,A,21,1,0,23,20,27,27,1,50000,5372374,794621,374,14777,199615,51391,76,70,42297,105010,449371
+ 22.904 P| [P] HS run=21 OK fp=1a61ebddb5ce93f9
+ 22.904 P| CSV_P,21,1,0,23,20,3345479,3851308,440928,370,14983,46600,70,450775,76
+ 23.599 C| [C] HS run=22 OK fp=1042b81a892d5ad2
+ 23.633 C| CSV_C,A,22,1,0,23,20,27,27,1,50000,5372625,794195,374,14777,199615,51391,76,70,42327,105041,449401
+ 23.666 P| [P] HS run=22 OK fp=1042b81a892d5ad2
+ 23.666 P| CSV_P,22,1,0,23,20,3345020,3851389,440928,370,14983,46569,70,450775,76
+ 24.366 C| [C] HS run=23 OK fp=7681b1cea0aa97c7
+ 24.366 C| CSV_C,A,23,1,0,23,20,27,27,1,50000,5372856,793907,374,14777,199615,51391,76,70,42419,105041,449371
+ 24.400 P| [P] HS run=23 OK fp=7681b1cea0aa97c7
+ 24.424 P| CSV_P,23,1,0,23,20,3345237,3851762,440928,370,14983,46600,70,450775,76
+ 25.110 C| [C] HS run=24 OK fp=aa75a405b35d5cec
+ 25.110 C| CSV_C,A,24,1,0,23,20,27,27,1,50000,5372444,794249,374,14777,199615,51391,76,70,42419,105010,449371
+ 25.179 P| [P] HS run=24 OK fp=aa75a405b35d5cec
+ 25.179 P| CSV_P,24,1,0,23,20,3345457,3851404,440928,370,14983,46600,70,450775,76
+ 25.868 C| [C] HS run=25 OK fp=15decb279f7886a4
+ 25.868 C| CSV_C,A,25,1,0,23,20,27,27,1,50000,5373167,794199,374,14777,199615,51391,76,70,42327,105041,449371
+ 25.904 P| [P] HS run=25 OK fp=15decb279f7886a4
+ 25.904 P| CSV_P,25,1,0,23,20,3345564,3851982,440928,370,14983,46569,70,450775,76
+ 26.608 C| [C] HS run=26 OK fp=3cefa8a9900e6311
+ 26.608 C| CSV_C,A,26,1,0,23,20,27,27,1,50000,5372431,793895,374,14777,199615,51391,76,70,42388,105041,449371
+ 26.676 P| [P] HS run=26 OK fp=3cefa8a9900e6311
+ 26.677 P| CSV_P,26,1,0,23,20,3345454,3851334,440928,370,14983,46600,70,450775,76
+ 27.365 C| [C] HS run=27 OK fp=7a90283ca69ffb15
+ 27.365 C| CSV_C,A,27,1,0,23,20,27,27,1,50000,5372719,794193,374,14777,199584,51391,76,70,42388,105010,449340
+ 27.397 P| [P] HS run=27 OK fp=7a90283ca69ffb15
+ 27.432 P| CSV_P,27,1,0,23,20,3345174,3851546,440928,370,14983,46600,70,450744,76
+ 28.099 C| [C] HS run=28 OK fp=da4cfc7ad5938074
+ 28.124 C| CSV_C,A,28,1,0,23,20,27,27,1,50000,5372374,794197,374,14777,199615,51391,76,70,42358,105010,449371
+ 28.167 P| [P] HS run=28 OK fp=da4cfc7ad5938074
+ 28.167 P| CSV_P,28,1,0,23,20,3344782,3851328,440928,370,14983,46600,70,450744,76
+ 28.867 C| [C] HS run=29 OK fp=a51022970bfd638c
+ 28.867 C| CSV_C,A,29,1,0,23,20,27,27,1,50000,5372675,794196,374,14777,199615,51391,76,70,42358,105010,449371
+ 28.901 P| [P] HS run=29 OK fp=a51022970bfd638c
+ 28.943 P| CSV_P,29,1,0,23,20,3345073,3851508,440928,370,14983,46600,70,450744,76
+ 28.943 P| [P] STACK,thread,size_bytes,max_used_bytes
+ 28.943 P| [P] STACK,BT RX WQ,1024,576
+ 28.943 P| [P] STACK,bt_tx_processor,768,356
+ 28.944 P| [P] STACK,sysworkq,2048,456
+ 28.944 P| [P] STACK,MPSL Work,1024,360
+ 28.944 P| [P] STACK,logging,768,496
+ 28.944 P| [P] STACK,idle,320,64
+ 28.944 P| [P] STACK,main,20480,15056
+ 29.166 C| [C] LINK cfg=A frag=20 att_mtu=23 ll_tx=27 ll_rx=27 phy=1 interval_us=50000
+ 29.166 C| [C] STACK,thread,size_bytes,max_used_bytes
+ 29.166 C| [C] STACK,BT RX WQ,1024,616
+ 29.166 C| [C] STACK,bt_tx_processor,768,500
+ 29.166 C| [C] STACK,sysworkq,2048,288
+ 29.166 C| [C] STACK,MPSL Work,1024,352
+ 29.201 C| [C] STACK,logging,768,496
+ 29.201 C| [C] STACK,idle,320,64
+ 29.201 C| [C] STACK,main,20480,13992
+ 29.201 C| [C] SUMMARY cfg=A runs=30 ok=30
+ 29.201 C| [C] ALL DONE
