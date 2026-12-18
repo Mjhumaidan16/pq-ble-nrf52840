@@ -52,6 +52,14 @@ enum pqble_msg_type {
 	PQBLE_MSG_ABORT = 0x7f,
 };
 
+/* Bytes per GATT value actually used: min(configured fragment size, ATT_MTU - 3). */
+static inline uint16_t pqble_frag_size(uint16_t att_mtu, uint16_t configured)
+{
+	uint16_t max = att_mtu - 3;
+
+	return (configured == 0 || configured > max) ? max : configured;
+}
+
 static inline void pqble_put_hdr(uint8_t *p, uint8_t type, uint8_t seq, uint16_t total)
 {
 	p[0] = type;

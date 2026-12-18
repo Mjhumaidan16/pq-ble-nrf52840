@@ -19,6 +19,18 @@ Measurement prototype for the study planned in Section VI of the accompanying pa
 Fragment header (4 B): `type(1) | seq(1) | total_len(2, LE)`, payload up to `ATT_MTU - 3 - 4` bytes.
 Static buffers only; no heap in the data path.
 
+## Test configurations (`configs/`, applied to BOTH apps)
+
+| Cfg | ATT MTU | DLE (LL payload) | Fragment (GATT value incl. 4 B header) |
+|-----|---------|------------------|----------------------------------------|
+| A   | 23      | off (27 B)       | 20 B  |
+| B   | 247     | off (27 B)       | 244 B |
+| C   | 247     | on (251 B)       | 244 B |
+| D   | 247     | on (251 B)       | 100 B (application fragment size effect) |
+
+Fixed for all: 1M PHY, 50 ms connection interval. Build with
+`west build -b nrf52840dk/nrf52840 <app> -- -DEXTRA_CONF_FILE=../configs/cfg_X.conf`.
+
 ## Layout
 
 - `common/` shared protocol header

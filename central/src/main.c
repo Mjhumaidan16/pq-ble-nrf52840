@@ -123,8 +123,9 @@ static void log_link(struct bt_conn *conn)
 	struct bt_conn_info info;
 
 	if (bt_conn_get_info(conn, &info) == 0) {
-		printk("[C] LINK att_mtu=%u ll_tx=%u/%uus ll_rx=%u/%uus phy_tx=%u phy_rx=%u "
+		printk("[C] LINK frag=%u att_mtu=%u ll_tx=%u/%uus ll_rx=%u/%uus phy_tx=%u phy_rx=%u "
 		       "interval=%u(x1.25ms)\n",
+		       pqble_frag_size(bt_gatt_get_mtu(conn), CONFIG_PQBLE_FRAG_SIZE),
 		       bt_gatt_get_mtu(conn), info.le.data_len->tx_max_len,
 		       info.le.data_len->tx_max_time, info.le.data_len->rx_max_len,
 		       info.le.data_len->rx_max_time, info.le.phy->tx_phy, info.le.phy->rx_phy,
@@ -196,7 +197,7 @@ static int send_message(struct bt_conn *conn, uint8_t type, const uint8_t *msg, 
 			uint32_t *nfrags)
 {
 	uint16_t mtu = bt_gatt_get_mtu(conn);
-	uint16_t chunk = mtu - 3 - PQBLE_FRAG_HDR_LEN;
+	uint16_t chunk = pqble_frag_size(mtu, CONFIG_PQBLE_FRAG_SIZE) - PQBLE_FRAG_HDR_LEN;
 	uint16_t off = 0;
 	uint8_t seq = 0;
 
@@ -237,9 +238,10 @@ int main(void)
 {
 	int err;
 
-	printk("[C] pqble central, Step 6 transport test: mtu_exchange=%d dle=%d interval=%d\n",
+	printk("[C] pqble central, Step 6 transport test: mtu_exchange=%d dle=%d frag_cfg=%d "
+	       "interval=%d\n",
 	       IS_ENABLED(CONFIG_PQBLE_MTU_EXCHANGE), IS_ENABLED(CONFIG_PQBLE_DLE),
-	       CONFIG_PQBLE_CONN_INTERVAL);
+	       CONFIG_PQBLE_FRAG_SIZE, CONFIG_PQBLE_CONN_INTERVAL);
 	for (size_t i = 0; i < PQBLE_XWING_CT_LEN; i++) {
 		tx_msg[i] = pqble_dummy_byte(PQBLE_MSG_DUMMY_C2P, i);
 	}

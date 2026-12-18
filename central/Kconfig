@@ -1,23 +1,2 @@
-menu "pqble central test configuration"
-
-config PQBLE_MTU_EXCHANGE
-	bool "Request ATT MTU exchange (MTU up to BT_L2CAP_TX_MTU); off keeps ATT MTU 23"
-	default y
-
-config PQBLE_DLE
-	bool "Request LL data length extension (251 B); off keeps 27 B"
-	default y
-
-config PQBLE_CONN_INTERVAL
-	int "Connection interval in 1.25 ms units"
-	default 40
-	help
-	  40 = 50 ms, matching the setup of Liu et al. (SenSys '26).
-
-config PQBLE_RUNS
-	int "Number of repeated transfers per connection"
-	default 1
-
-endmenu
-
+rsource "../common/Kconfig.pqble"
 source "Kconfig.zephyr"

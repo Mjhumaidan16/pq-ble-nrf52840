@@ -1,0 +1,27 @@
+menu "pqble test configuration"
+
+config PQBLE_MTU_EXCHANGE
+	bool "Central requests ATT MTU exchange (to BT_L2CAP_TX_MTU = 247); off keeps ATT MTU 23"
+	default y
+
+config PQBLE_DLE
+	bool "Central requests LL data length extension (251 B); off keeps 27 B"
+	default y
+
+config PQBLE_FRAG_SIZE
+	int "Application fragment size: bytes per GATT value, including the 4-byte header (0 = ATT_MTU - 3)"
+	default 0
+	help
+	  The value actually used is min(PQBLE_FRAG_SIZE, ATT_MTU - 3), logged at run time.
+
+config PQBLE_CONN_INTERVAL
+	int "Connection interval in 1.25 ms units (central)"
+	default 40
+	help
+	  40 = 50 ms, matching the setup of Liu et al. (SenSys '26).
+
+config PQBLE_RUNS
+	int "Number of repeated transfers per connection (central)"
+	default 1
+
+endmenu
