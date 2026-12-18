@@ -93,8 +93,11 @@ static void connected(struct bt_conn *conn, uint8_t err)
 		bt_le_scan_start(BT_LE_SCAN_ACTIVE, scan_cb);
 		return;
 	}
-	printk("[C] connected, pin PHY %s err %d\n", IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? "2M" : "1M",
-	       pqble_pin_phy(conn));
+	/* The peripheral requests the PHY in its connected callback; the central
+	 * requests it again from main() after setup, to avoid a simultaneous
+	 * procedure collision (HCI status 0x3A).
+	 */
+	printk("[C] connected\n");
 	k_sem_give(&sem_connected);
 }
 
@@ -284,6 +287,16 @@ int main(void)
 				k_sem_take(&sem_dle, K_SECONDS(5));
 			}
 		}
+
+		for (int i = 0; i < 5; i++) {
+			err = pqble_pin_phy(conn);
+			if (!err) {
+				break;
+			}
+			k_sleep(K_MSEC(200));
+		}
+		printk("[C] pin PHY %s err %d\n", IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? "2M" : "1M",
+		       err);
 
 		/* discover service and characteristics */
 		svc_start = svc_end = tx_handle = rx_handle = 0;

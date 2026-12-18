@@ -1,52 +1,54 @@
-﻿P=COM6 (SN 1050207830)  C=COM8 (SN 1050221870)  115200 8N1  start 2026-12-18T17:45:47
+﻿P=COM6 (SN 1050207830)  C=COM8 (SN 1050221870)  115200 8N1  start 2026-12-18T17:50:47
 reset P: 
 reset C: 
-  1.074 P| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
-  1.074 P| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
-  1.074 P| [P] pqble peripheral, Step 6 transport test: frag_cfg=20
-  1.074 P| [00:00:00.000,701] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
-  1.080 P|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
-  1.080 P|                                             92 79 f5 35                                      |.y.5             [0m
-  1.080 P| [00:00:00.003,112] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
-  1.080 P| [00:00:00.003,112] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
-  1.080 P| [00:00:00.003,143] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
-  1.080 P| [00:00:00.003,997] [0m<inf> bt_hci_core: HCI transport: SDC[0m
-  1.080 P| [00:00:00.004,089] [0m<inf> bt_hci_core: Identity: E6:80:16:29:37:9A (random)[0m
-  1.080 P| [00:00:00.004,150] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
-  1.080 P| [00:00:00.004,180] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
-  1.080 P| [P] advertising (err 0)
-  1.668 C| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
-  1.668 C| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
-  1.668 C| [C] pqble central, Step 6 transport test: mtu_exchange=0 dle=0 frag_cfg=20 interval=40
-  1.668 C| [00:00:00.000,701] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
-  1.668 C|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
-  1.699 C|                                             92 79 f5 35                                      |.y.5             [0m
-  1.699 C| [00:00:00.002,838] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
-  1.699 C| [00:00:00.002,868] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
-  1.731 C| [00:00:00.002,899] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
-  1.731 C| [00:00:00.003,723] [0m<inf> bt_hci_core: HCI transport: SDC[0m
-  1.731 C| [00:00:00.003,814] [0m<inf> bt_hci_core: Identity: D6:26:86:BE:CF:7B (random)[0m
-  1.731 C| [00:00:00.003,875] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
-  1.763 C| [00:00:00.003,906] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
-  1.763 C| [C] scanning (err 0)
-  1.763 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -22
-  1.763 C| [C] connected, pin PHY 1M err 0
-  1.763 C| [00:00:00.104,949] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
-  1.763 C| [00:00:00.104,949] [1;31m<err> bt_conn: Failed LE Set PHY (-5)[0m
-  1.795 C| [C] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
-  2.748 P| [P] connected, pin PHY 1M err 0
-  2.748 P| [P] PHY updated tx=1 rx=1
-  2.748 P| [P] CCC 0x0001
-  2.779 P| [P] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
-  2.779 P| [P] TX P2C len=1216 frags=76 fnv=0x29ff7d45 queue_ms=88 err=0
-  2.779 P| [P] RX C2P type=0x11 len=1120 frags=70 fnv=0x9d6e7485 rx_ms=46
-  2.779 P| [P] RESULT OK
-  2.779 P| [P] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
-  2.907 C| [C] PHY updated tx=1 rx=1
-  2.907 C| [C] discovered svc 0x000c-0x0011 tx 0x000e rx 0x0011
-  2.907 C| [C] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
-  2.907 C| [C] subscribe err 0
-  2.939 C| [C] RX P2C type=0x10 len=1216 frags=76 fnv=0x29ff7d45 rx_ms=52 OK
-  2.939 C| [C] TX C2P len=1120 frags=70 fnv=0x9d6e7485 queue_ms=81 err=0
-  2.939 C| [C] RESULT OK
-  2.942 C| [C] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
+  1.060 P| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+  1.060 P| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+  1.060 P| [P] pqble peripheral, Step 6 transport test: frag_cfg=20
+  1.060 P| [00:00:00.000,701] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+  1.060 P|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+  1.060 P|                                             92 79 f5 35                                      |.y.5             [0m
+  1.060 P| [00:00:00.003,112] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+  1.060 P| [00:00:00.003,112] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+  1.060 P| [00:00:00.003,143] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+  1.060 P| [00:00:00.003,997] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+  1.061 P| [00:00:00.004,089] [0m<inf> bt_hci_core: Identity: E6:80:16:29:37:9A (random)[0m
+  1.061 P| [00:00:00.004,150] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+  1.061 P| [00:00:00.004,180] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+  1.061 P| [P] advertising (err 0)
+  1.619 C| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+  1.648 C| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+  1.648 C| [C] pqble central, Step 6 transport test: mtu_exchange=0 dle=0 frag_cfg=20 interval=40
+  1.648 C| [00:00:00.000,732] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+  1.688 C|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+  1.688 C|                                             92 79 f5 35                                      |.y.5             [0m
+  1.688 C| [00:00:00.002,929] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+  1.688 C| [00:00:00.002,960] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+  1.688 C| [00:00:00.002,990] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+  1.714 C| [00:00:00.003,814] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+  1.714 C| [00:00:00.003,906] [0m<inf> bt_hci_core: Identity: D6:26:86:BE:CF:7B (random)[0m
+  1.714 C| [00:00:00.003,967] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+  1.748 C| [00:00:00.003,997] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+  1.748 C| [C] scanning (err 0)
+  1.748 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -21
+  1.748 C| [C] connected
+  1.748 C| [C] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
+  1.748 C| [00:00:00.053,100] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+  2.691 P| [P] connected, pin PHY 1M err 0
+  2.691 P| [P] PHY updated tx=1 rx=1
+  2.905 C| [00:00:00.253,479] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+  2.905 C| [C] PHY updated tx=1 rx=1
+  2.905 C| [C] pin PHY 1M err 0
+  2.905 C| [C] PHY updated tx=1 rx=1
+  2.930 C| [C] discovered svc 0x000c-0x0011 tx 0x000e rx 0x0011
+  2.930 C| [C] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
+  2.930 C| [C] subscribe err 0
+  2.930 C| [C] RX P2C type=0x10 len=1216 frags=76 fnv=0x29ff7d45 rx_ms=52 OK
+  2.930 C| [C] TX C2P len=1120 frags=70 fnv=0x9d6e7485 queue_ms=81 err=0
+  2.930 C| [C] RESULT OK
+  2.965 C| [C] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
+  3.735 P| [P] CCC 0x0001
+  3.735 P| [P] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
+  3.735 P| [P] TX P2C len=1216 frags=76 fnv=0x29ff7d45 queue_ms=88 err=0
+  3.735 P| [P] RX C2P type=0x11 len=1120 frags=70 fnv=0x9d6e7485 rx_ms=46
+  3.735 P| [P] RESULT OK
+  3.766 P| [P] LINK frag=20 att_mtu=23 ll_tx=27/328us ll_rx=27/328us phy_tx=1 phy_rx=1 interval_us=50000
