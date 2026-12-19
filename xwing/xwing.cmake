@@ -5,6 +5,8 @@ set(PQC ${PQBLE_ROOT}/third_party/pqclean)
 set(XWING_SOURCES
   ${PQBLE_ROOT}/xwing/xwing.c
   ${PQBLE_ROOT}/xwing/xwing_rng.c
+  ${PQBLE_ROOT}/xwing/xwing_x25519.c
+  ${PQBLE_ROOT}/xwing/xwing_mlkem.c
   ${PQC}/common/fips202.c
   ${PQC}/mlkem768/cbd.c
   ${PQC}/mlkem768/indcpa.c
@@ -23,3 +25,8 @@ target_include_directories(app PRIVATE
 # third-party code: keep its warnings out of the way
 set_source_files_properties(${XWING_SOURCES} PROPERTIES
   COMPILE_OPTIONS "-Wno-shadow;-Wno-double-promotion;-Wno-sign-compare")
+
+# X25519 / ML-KEM backends (xwing/Kconfig.xwing)
+if(CONFIG_XWING_X25519_OBERON OR CONFIG_XWING_MLKEM_OBERON)
+  target_link_libraries(app PRIVATE nrfxlib_crypto)
+endif()

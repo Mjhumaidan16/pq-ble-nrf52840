@@ -21,6 +21,11 @@
 #include "kem.h"
 #include "fips202.h"
 #include "monocypher.h"
+#include "xwing_x25519.h"
+#include "xwing_mlkem.h"
+#if defined(CONFIG_XWING_X25519_CC3XX)
+#include <psa/crypto.h>
+#endif
 
 #define OP_STACK_SIZE 24576
 #define BENCH_ITERS   10
@@ -91,16 +96,21 @@ static uint32_t run_op(op_fn fn, size_t *stack_used)
 static void op_empty(void)
 {
 }
+/* keygen/encaps/decaps start cold (fresh scalars, as in a new handshake); decaps with the
+ * expanded key follows keygen on the responder, so it runs with the X25519 key cached. */
 static void op_keygen(void)
 {
+	xw_x25519_flush();
 	xwing_keygen_derand(pk, &dk, cur_v->seed);
 }
 static void op_encaps(void)
 {
+	xw_x25519_flush();
 	op_ret = xwing_encaps_derand(ct, ss_enc, cur_v->pk, cur_v->eseed);
 }
 static void op_decaps(void)
 {
+	xw_x25519_flush();
 	xwing_decaps(ss_dec, cur_v->ct, cur_v->seed, &dk_scratch);
 }
 static void op_decaps_dk(void)
@@ -113,24 +123,46 @@ static void op_mlkem_keygen(void)
 
 	memcpy(coins, cur_v->seed, 32);
 	memcpy(&coins[32], cur_v->seed, 32);
-	PQCLEAN_MLKEM768_CLEAN_crypto_kem_keypair_derand(mk_pk, mk_sk, coins);
+	xw_mlkem_keypair(mk_pk, mk_sk, coins);
 }
 static void op_mlkem_encaps(void)
 {
-	PQCLEAN_MLKEM768_CLEAN_crypto_kem_enc_derand(mk_ct, mk_ss, mk_pk, cur_v->eseed);
+	xw_mlkem_enc(mk_ct, mk_ss, mk_pk, cur_v->eseed);
 }
 static void op_mlkem_decaps(void)
 {
-	PQCLEAN_MLKEM768_CLEAN_crypto_kem_dec(mk_ss, mk_ct, mk_sk);
+	xw_mlkem_dec(mk_ss, mk_ct, mk_sk);
 }
+/* cold: no cached key (every call imports); warm: same scalar as the previous call */
 static void op_x25519_base(void)
 {
-	crypto_x25519_public_key(x_out, cur_v->seed);
+	xw_x25519_flush();
+	op_ret = xw_x25519_base(x_out, cur_v->seed);
 }
 static void op_x25519(void)
 {
-	crypto_x25519(x_out, cur_v->seed, &cur_v->pk[XWING_MLKEM_PK_LEN]);
+	xw_x25519_flush();
+	op_ret = xw_x25519(x_out, cur_v->seed, &cur_v->pk[XWING_MLKEM_PK_LEN]);
 }
+static void op_x25519_warm(void)
+{
+	op_ret = xw_x25519(x_out, cur_v->seed, &cur_v->pk[XWING_MLKEM_PK_LEN]);
+}
+#if defined(CONFIG_XWING_X25519_CC3XX)
+/* PSA overhead alone: import a Montgomery key and destroy it, no agreement */
+static void op_psa_import_destroy(void)
+{
+	psa_key_attributes_t attr = PSA_KEY_ATTRIBUTES_INIT;
+	psa_key_id_t id;
+
+	psa_set_key_type(&attr, PSA_KEY_TYPE_ECC_KEY_PAIR(PSA_ECC_FAMILY_MONTGOMERY));
+	psa_set_key_bits(&attr, 255);
+	psa_set_key_usage_flags(&attr, PSA_KEY_USAGE_DERIVE);
+	psa_set_key_algorithm(&attr, PSA_ALG_ECDH);
+	op_ret = psa_import_key(&attr, cur_v->seed, 32, &id);
+	psa_destroy_key(id);
+}
+#endif
 static void op_pk_check(void)
 {
 	op_ret = xwing_mlkem_pk_check(cur_v->pk);
@@ -219,7 +251,23 @@ int main(void)
 	dwt_init();
 	k_msleep(500);
 	printk("\n=== X-Wing test vectors: draft-connolly-cfrg-xwing-kem-11 ===\n");
-	printk("ML-KEM-768: PQClean clean @0586a824 | X25519: Monocypher 4.0.3 | SHA3: PQClean fips202 (no heap)\n");
+	if (xw_x25519_init() != 0) {
+		printk("X25519 backend init FAILED\n");
+		return 0;
+	}
+#if defined(CONFIG_XWING_X25519_CC3XX)
+	{
+		extern int xw_x25519_last_status;
+		uint8_t o[32], k[32] = {1};
+		int r = xw_x25519_base(o, k);
+
+		printk("cc310 probe: ret %d psa status %d\n", r, xw_x25519_last_status);
+		printk("  slot buf %u, asym export max %u\n", (unsigned)MBEDTLS_PSA_STATIC_KEY_SLOT_BUFFER_SIZE,
+		       (unsigned)PSA_EXPORT_ASYMMETRIC_KEY_MAX_SIZE);
+	}
+#endif
+	printk("ML-KEM-768 backend: %s | X25519 backend: %s | SHA3 (X-Wing glue): PQClean fips202\n",
+	       xw_mlkem_backend(), xw_x25519_backend());
 	printk("CPU %u Hz, DWT cycle counter, op stack %u B, optimisation %s\n", CPU_HZ,
 	       OP_STACK_SIZE, IS_ENABLED(CONFIG_SPEED_OPTIMIZATIONS) ? "-O2" :
 	       IS_ENABLED(CONFIG_SIZE_OPTIMIZATIONS) ? "-Os" : "other");
@@ -290,6 +338,33 @@ int main(void)
 		all_ok &= ok;
 	}
 
+	/* X25519 backend vs Monocypher reference: 64 derived inputs, every 4th with the u top bit set */
+	{
+		static uint8_t buf[64 * 64];
+		int bad = 0;
+
+		shake256(buf, sizeof(buf), (const uint8_t *)"x25519 xcheck", 13);
+		for (int i = 0; i < 64; i++) {
+			uint8_t *k = &buf[i * 64], *u = &buf[i * 64 + 32];
+			uint8_t r1[32], r2[32], b1[32], b2[32];
+
+			if ((i & 3) == 0) {
+				u[31] |= 0x80;
+			} else {
+				u[31] &= 0x7f;
+			}
+			crypto_x25519(r1, k, u);
+			crypto_x25519_public_key(b1, k);
+			if (xw_x25519(r2, k, u) != 0 || xw_x25519_base(b2, k) != 0 ||
+			    memcmp(r1, r2, 32) != 0 || memcmp(b1, b2, 32) != 0) {
+				bad++;
+				printk("  xcheck mismatch at %d (u top bit %d)\n", i, (i & 3) == 0);
+			}
+		}
+		printk("  %-28s %s\n", "x25519 backend == monocypher", bad ? "FAIL" : "PASS");
+		all_ok &= (bad == 0);
+	}
+
 	/* benchmarks on vector 0 */
 	printk("\n-- benchmark, %d iterations each, vector 0 --\n", BENCH_ITERS);
 	printk("BENCH,op,cycles_min,cycles_avg,cycles_max,ms_avg,stack_bytes\n");
@@ -306,6 +381,10 @@ int main(void)
 		{"mlkem768_decaps", op_mlkem_decaps},
 		{"x25519_base", op_x25519_base},
 		{"x25519", op_x25519},
+		{"x25519_warm", op_x25519_warm},
+#if defined(CONFIG_XWING_X25519_CC3XX)
+		{"psa_import_destroy", op_psa_import_destroy},
+#endif
 		{"mlkem_pk_check", op_pk_check},
 		{"shake256_expand96", op_shake_expand},
 		{"sha3_256_combiner", op_combiner},

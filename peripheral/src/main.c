@@ -28,6 +28,8 @@
 #include "pqble_hs.h"
 #include "pqble_instr.h"
 #include "xwing.h"
+#include "xwing_x25519.h"
+#include "pqble_auth.h"
 
 static struct bt_uuid_128 svc_uuid = BT_UUID_INIT_128(PQBLE_UUID_SVC_VAL);
 static struct bt_uuid_128 tx_uuid = BT_UUID_INIT_128(PQBLE_UUID_TX_VAL);
@@ -38,6 +40,8 @@ static volatile bool subscribed;
 
 /* Static buffers only */
 static uint8_t frag[247];
+static uint8_t confirm_p[PQBLE_CONFIRM_P_LEN]; /* tag_P [|| sig_P] */
+static uint8_t sig_rnd[32];
 static struct xwing_dk dk;   /* expanded ephemeral decapsulation key + pk */
 static uint8_t seed[XWING_SEED_LEN];
 static struct pqble_hs hs;
@@ -187,6 +191,8 @@ static const char *abort_str(int a)
 	case PQBLE_ABORT_UNEXPECTED: return "unexpected message";
 	case PQBLE_ABORT_PK_INVALID: return "pk invalid";
 	case PQBLE_ABORT_CONFIRM: return "confirmation mismatch";
+	case PQBLE_ABORT_AUTH: return "peer signature invalid";
+	case 0x80 + PQBLE_ABORT_AUTH: return "peer abort: auth";
 	case 0x80 + PQBLE_ABORT_TIMEOUT: return "peer abort: timeout";
 	case 0x80 + PQBLE_ABORT_FRAMING: return "peer abort: framing";
 	case 0x80 + PQBLE_ABORT_UNEXPECTED: return "peer abort: unexpected";
@@ -223,7 +229,7 @@ static int expect(uint8_t type, uint16_t len)
 
 struct p_stats {
 	uint32_t run;
-	uint32_t keygen, decaps, kdf, verify, rng;
+	uint32_t keygen, decaps, kdf, verify, rng, sign, sigver;
 	uint32_t ct_rx_us, ct_frags, pk_frags, e2e_us;
 };
 
@@ -282,17 +288,47 @@ static void handshake(void)
 	s.decaps = pqble_cyc() - c0;
 	pqble_link_release();
 	c0 = pqble_cyc();
+	if (IS_ENABLED(CONFIG_PQBLE_AUTH_PSK)) {
+		pqble_auth_psk_mix(hs.ss);
+	}
 	pqble_hs_derive(&hs);
 	s.kdf = pqble_cyc() - c0;
+	xw_x25519_flush();
 	pqble_mark(PQBLE_PIN_CRYPTO, 0);
 	xwing_wipe(&dk, sizeof(dk));
 
-	if (send_message(cur_conn, PQBLE_MSG_CONFIRM_P, hs.tag_p, PQBLE_CONFIRM_LEN, NULL)) {
+	memcpy(confirm_p, hs.tag_p, PQBLE_CONFIRM_LEN);
+#if PQBLE_CONFIRM_P_LEN > PQBLE_CONFIRM_LEN
+	bt_rand(sig_rnd, sizeof(sig_rnd));
+	pqble_mark(PQBLE_PIN_CRYPTO, 1);
+	c0 = pqble_cyc();
+	int sr = pqble_auth_sign(&confirm_p[PQBLE_CONFIRM_LEN], hs.th, sig_rnd);
+
+	s.sign = pqble_cyc() - c0;
+	pqble_mark(PQBLE_PIN_CRYPTO, 0);
+	xwing_wipe(sig_rnd, sizeof(sig_rnd));
+	if (sr) {
+		abort = PQBLE_ABORT_INTERNAL;
+		goto out;
+	}
+#endif
+	if (send_message(cur_conn, PQBLE_MSG_CONFIRM_P, confirm_p, PQBLE_CONFIRM_P_LEN, NULL)) {
 		abort = PQBLE_ABORT_INTERNAL;
 		goto out;
 	}
 
-	abort = expect(PQBLE_MSG_CONFIRM_C, PQBLE_CONFIRM_LEN);
+	abort = expect(PQBLE_MSG_CONFIRM_C, PQBLE_CONFIRM_C_LEN);
+#if PQBLE_CONFIRM_C_LEN > PQBLE_CONFIRM_LEN
+	if (!abort) {
+		pqble_mark(PQBLE_PIN_CRYPTO, 1);
+		c0 = pqble_cyc();
+		if (pqble_auth_verify(&link_rx.buf[PQBLE_CONFIRM_LEN], hs.th) != 0) {
+			abort = PQBLE_ABORT_AUTH;
+		}
+		s.sigver = pqble_cyc() - c0;
+		pqble_mark(PQBLE_PIN_CRYPTO, 0);
+	}
+#endif
 	if (!abort) {
 		c0 = pqble_cyc();
 		if (pqble_hs_tag_eq(link_rx.buf, hs.tag_c) != 0) {
@@ -320,11 +356,12 @@ out:
 	} else {
 		printk("[P] HS run=%u FAIL %s\n", s.run, abort_str(abort));
 	}
-	printk("CSV_P,%u,%d,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n", s.run, abort == 0, abort, mtu,
+	printk("CSV_P,%u,%d,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n", s.run, abort == 0, abort, mtu,
 	       pqble_frag_size(mtu ? mtu : 23, CONFIG_PQBLE_FRAG_SIZE), s.keygen, s.decaps, s.kdf,
-	       s.verify, s.rng, s.ct_rx_us, s.ct_frags, s.e2e_us, s.pk_frags);
+	       s.verify, s.rng, s.ct_rx_us, s.ct_frags, s.e2e_us, s.pk_frags, s.sign, s.sigver);
 	pqble_hs_wipe(&hs);
 	xwing_wipe(&dk, sizeof(dk));
+	xw_x25519_flush();
 	if (s.run == 0 && cur_conn) {
 		log_link(cur_conn);
 	}
@@ -338,6 +375,16 @@ int main(void)
 	int err;
 
 	pqble_instr_init();
+	if (xw_x25519_init() != 0) {
+		printk("X25519 backend init failed\n");
+		return 0;
+	}
+	printk("X25519 backend: %s\n", xw_x25519_backend());
+	if (pqble_auth_init(PQBLE_ROLE_P) != 0) {
+		printk("auth init failed\n");
+		return 0;
+	}
+	printk("auth: %s\n", pqble_auth_mode());
 	printk("[P] pqble peripheral, X-Wing handshake (draft-11): frag_cfg=%d fault=%d phy=%s\n",
 	       CONFIG_PQBLE_FRAG_SIZE, CONFIG_PQBLE_FAULT,
 	       IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? "2M" : "1M");

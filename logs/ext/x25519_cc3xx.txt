@@ -1,0 +1,71 @@
+﻿*** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+*** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+
+=== X-Wing test vectors: draft-connolly-cfrg-xwing-kem-11 ===
+cc310 probe: ret 0 psa status 0
+  slot buf 65, asym export max 65
+ML-KEM-768: PQClean clean @0586a824 | X25519 backend: cc310 | SHA3: PQClean fips202 (no heap)
+CPU 64000000 Hz, DWT cycle counter, op stack 24576 B, optimisation -Os
+baseline stack (empty op thread): 216 B
+
+-- vector 0 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = d2df0522128f09dd...
+  cycles keygen 3051633 encaps 4035513 decaps 5882415
+  stack  keygen 10360 encaps 13552 decaps 14656 B
+VECTOR 0: PASS
+
+-- vector 1 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = f2e86241c64d60f6...
+  cycles keygen 3050812 encaps 4034637 decaps 5880884
+  stack  keygen 10360 encaps 13552 decaps 14656 B
+VECTOR 1: PASS
+
+-- vector 2 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = 953f7f4e8c5b5049...
+  cycles keygen 3051228 encaps 4035001 decaps 5882285
+  stack  keygen 10360 encaps 13552 decaps 14656 B
+VECTOR 2: PASS
+
+-- negative tests --
+  encaps rejects pk_M coef>=q  PASS
+  tampered ct_M -> other ss    PASS
+  tampered ct_X -> other ss    PASS
+  x25519 backend == monocypher PASS
+
+-- benchmark, 10 iterations each, vector 0 --
+BENCH,op,cycles_min,cycles_avg,cycles_max,ms_avg,stack_bytes
+BENCH,xwing_keygen,3049579,3051200,3051892,47.675,10360
+BENCH,xwing_encaps,4034915,4035296,4035786,63.051,13552
+BENCH,xwing_decaps,5881502,5882632,5883196,91.916,14656
+BENCH,xwing_decaps_expanded,2807743,2807899,2808343,43.873,14608
+BENCH,mlkem768_keygen,1506553,1506555,1506562,23.539,10312
+BENCH,mlkem768_encaps,1732941,1732945,1732949,27.077,13400
+BENCH,mlkem768_decaps,2023426,2023427,2023430,31.616,14520
+BENCH,x25519_base,1511122,1511626,1511867,23.619,476
+BENCH,x25519,1509367,1509679,1510102,23.588,700
+BENCH,x25519_warm,751223,751233,751331,11.738,700
+BENCH,psa_import_destroy,756498,756498,756498,11.820,436
+BENCH,mlkem_pk_check,9381,9381,9381,0.146,0
+BENCH,shake256_expand96,26756,26756,26759,0.418,616
+BENCH,sha3_256_combiner,28466,28466,28466,0.444,680
+
+static RAM: struct xwing_dk 3648 B, pk 1216 B, ct 1120 B
+
+RESULT: ALL PASS
+=== done ===
+

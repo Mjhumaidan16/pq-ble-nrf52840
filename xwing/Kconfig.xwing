@@ -1,0 +1,27 @@
+choice XWING_X25519
+	prompt "X25519 backend for X-Wing"
+	default XWING_X25519_MONOCYPHER
+
+config XWING_X25519_MONOCYPHER
+	bool "Monocypher (portable C)"
+
+config XWING_X25519_OBERON
+	bool "nrf_oberon ocrypto (optimised software)"
+	select NRF_OBERON
+
+config XWING_X25519_CC3XX
+	bool "CryptoCell CC310 via PSA Crypto"
+	depends on HAS_HW_NRF_CC3XX
+endchoice
+
+choice XWING_MLKEM
+	prompt "ML-KEM-768 implementation for X-Wing"
+	default XWING_MLKEM_PQCLEAN
+
+config XWING_MLKEM_PQCLEAN
+	bool "PQClean clean (portable reference C)"
+
+config XWING_MLKEM_OBERON
+	bool "nrf_oberon ocrypto (Cortex-M optimised)"
+	select NRF_OBERON
+endchoice

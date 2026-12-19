@@ -1,0 +1,113 @@
+﻿*** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+*** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+
+=== X-Wing test vectors: draft-connolly-cfrg-xwing-kem-11 ===
+ML-KEM-768 backend: oberon | X25519 backend: monocypher | SHA3 (X-Wing glue): PQClean fips202
+CPU 64000000 Hz, DWT cycle counter, op stack 24576 B, optimisation -Os
+baseline stack (empty op thread): 216 B
+
+-- vector 0 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = d2df0522128f09dd...
+  cycles keygen 2474408 encaps 4304866 decaps 5039034
+  stack  keygen 2744 encaps 2792 decaps 2792 B
+VECTOR 0: PASS
+
+-- vector 1 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = f2e86241c64d60f6...
+  cycles keygen 2473950 encaps 4304397 decaps 5038170
+  stack  keygen 2744 encaps 2792 decaps 2792 B
+VECTOR 1: PASS
+
+-- vector 2 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = 953f7f4e8c5b5049...
+  cycles keygen 2474301 encaps 4304700 decaps 5038813
+  stack  keygen 2744 encaps 2792 decaps 2792 B
+VECTOR 2: PASS
+
+-- negative tests --
+  encaps rejects pk_M coef>=q  PASS
+  tampered ct_M -> other ss    PASS
+  tampered ct_X -> other ss    PASS
+*** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+*** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+
+=== X-Wing test vectors: draft-connolly-cfrg-xwing-kem-11 ===
+ML-KEM-768 backend: oberon | X25519 backend: monocypher | SHA3 (X-Wing glue): PQClean fips202
+CPU 64000000 Hz, DWT cycle counter, op stack 24576 B, optimisation -Os
+baseline stack (empty op thread): 216 B
+
+-- vector 0 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = d2df0522128f09dd...
+  cycles keygen 2474376 encaps 4304841 decaps 5039052
+  stack  keygen 2744 encaps 2792 decaps 2792 B
+VECTOR 0: PASS
+
+-- vector 1 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = f2e86241c64d60f6...
+  cycles keygen 2473949 encaps 4304405 decaps 5038195
+  stack  keygen 2744 encaps 2792 decaps 2792 B
+VECTOR 1: PASS
+
+-- vector 2 --
+  keygen: pk                   PASS
+  encaps: ct                   PASS
+  encaps: ss                   PASS
+  decaps: ss                   PASS
+  decaps (expanded key): ss    PASS
+  ss = 953f7f4e8c5b5049...
+  cycles keygen 2474280 encaps 4304684 decaps 5038769
+  stack  keygen 2744 encaps 2792 decaps 2792 B
+VECTOR 2: PASS
+
+-- negative tests --
+  encaps rejects pk_M coef>=q  PASS
+  tampered ct_M -> other ss    PASS
+  tampered ct_X -> other ss    PASS
+  x25519 backend == monocypher PASS
+
+-- benchmark, 10 iterations each, vector 0 --
+BENCH,op,cycles_min,cycles_avg,cycles_max,ms_avg,stack_bytes
+BENCH,xwing_keygen,2474367,2474378,2474397,38.662,2744
+BENCH,xwing_encaps,4304829,4304852,4304902,67.263,2792
+BENCH,xwing_decaps,5039026,5039046,5039069,78.735,2792
+BENCH,xwing_decaps_expanded,2540415,2540447,2540472,39.694,2776
+BENCH,mlkem768_keygen,640303,640305,640331,10.004,2696
+BENCH,mlkem768_encaps,663424,663426,663446,10.366,2640
+BENCH,mlkem768_decaps,709790,709790,709796,11.090,2688
+BENCH,x25519_base,1800066,1800078,1800093,28.126,568
+BENCH,x25519,1800053,1800066,1800077,28.126,568
+BENCH,x25519_warm,1800046,1800065,1800086,28.126,568
+BENCH,mlkem_pk_check,7471,7471,7471,0.116,0
+BENCH,shake256_expand96,25913,25913,25921,0.404,616
+BENCH,sha3_256_combiner,27426,27427,27437,0.428,680
+
+static RAM: struct xwing_dk 3648 B, pk 1216 B, ct 1120 B
+
+RESULT: ALL PASS
+=== done ===
+

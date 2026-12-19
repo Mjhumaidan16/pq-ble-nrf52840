@@ -49,4 +49,28 @@ config PQBLE_FAULT
 	  3: central sends CT with total_len 1119 (expect unexpected message)
 	  4: central skips fragment seq 1 of CT (expect framing error)
 
+choice PQBLE_AUTH
+	prompt "Peer authentication"
+	default PQBLE_AUTH_NONE
+	help
+	  NONE: unauthenticated X-Wing with key confirmation (the original protocol).
+	  PSK: a 32-byte pre-shared key is mixed into the key schedule; the confirmation
+	       tags then prove both sides hold it. No extra bytes on air.
+	  SIG_P: the responder signs the transcript hash with ML-DSA-44 and appends the
+	       signature (2420 B) to CONFIRM_P; the initiator verifies with a pinned key.
+	  SIG_MUTUAL: as SIG_P, and the initiator also signs and appends to CONFIRM_C.
+	  Test provisioning: both identities are derived from fixed seeds at boot.
+
+config PQBLE_AUTH_NONE
+	bool "none"
+config PQBLE_AUTH_PSK
+	bool "pre-shared key"
+config PQBLE_AUTH_SIG_P
+	bool "ML-DSA-44, responder signs"
+	select NRF_OBERON
+config PQBLE_AUTH_SIG_MUTUAL
+	bool "ML-DSA-44, both sign"
+	select NRF_OBERON
+endchoice
+
 endmenu

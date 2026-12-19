@@ -10,6 +10,19 @@ from ppk2_api.ppk2_api import PPK2_API
 
 stop_file = sys.argv[1]
 limit = float(sys.argv[2]) if len(sys.argv) > 2 else 600
+
+
+def _watchdog():
+    # get_data() can block; make sure the stop file or the time limit always ends the process
+    import threading
+    t0 = time.time()
+    while not os.path.exists(stop_file) and time.time() - t0 < limit + 5:
+        time.sleep(0.2)
+    time.sleep(1.0)
+    os._exit(0)
+
+
+__import__('threading').Thread(target=_watchdog, daemon=True).start()
 port = PPK2_API.list_devices()[0]
 p = PPK2_API(port, timeout=1, write_timeout=1, exclusive=True)
 p.get_modifiers()

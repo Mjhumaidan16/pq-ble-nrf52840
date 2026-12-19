@@ -4,4 +4,8 @@ project(pqble_peripheral)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/../xwing/xwing.cmake)
 target_include_directories(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../common)
-target_sources(app PRIVATE src/main.c ${CMAKE_CURRENT_SOURCE_DIR}/../common/pqble_hs.c)
+target_sources(app PRIVATE src/main.c ${CMAKE_CURRENT_SOURCE_DIR}/../common/pqble_hs.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/../common/pqble_auth.c)
+if(CONFIG_PQBLE_AUTH_SIG_P OR CONFIG_PQBLE_AUTH_SIG_MUTUAL)
+  target_link_libraries(app PRIVATE nrfxlib_crypto)
+endif()

@@ -40,7 +40,21 @@
 #define PQBLE_XWING_SS_LEN 32
 #define PQBLE_CONFIRM_LEN  32
 
-#define PQBLE_MAX_MSG_LEN PQBLE_XWING_PK_LEN
+/* Peer authentication (CONFIG_PQBLE_AUTH_*): ML-DSA-44 signatures appended to the confirmations */
+#define PQBLE_SIG_LEN 2420
+#if defined(CONFIG_PQBLE_AUTH_SIG_P) || defined(CONFIG_PQBLE_AUTH_SIG_MUTUAL)
+#define PQBLE_CONFIRM_P_LEN (PQBLE_CONFIRM_LEN + PQBLE_SIG_LEN)
+#else
+#define PQBLE_CONFIRM_P_LEN PQBLE_CONFIRM_LEN
+#endif
+#if defined(CONFIG_PQBLE_AUTH_SIG_MUTUAL)
+#define PQBLE_CONFIRM_C_LEN (PQBLE_CONFIRM_LEN + PQBLE_SIG_LEN)
+#else
+#define PQBLE_CONFIRM_C_LEN PQBLE_CONFIRM_LEN
+#endif
+
+#define PQBLE_MAX_MSG_LEN \
+	(PQBLE_CONFIRM_P_LEN > PQBLE_XWING_PK_LEN ? PQBLE_CONFIRM_P_LEN : PQBLE_XWING_PK_LEN)
 
 enum pqble_msg_type {
 	PQBLE_MSG_PK = 0x01,        /* P -> C: X-Wing encapsulation key (1216 B)      */
@@ -62,6 +76,7 @@ enum pqble_abort_reason {
 	PQBLE_ABORT_PK_INVALID = 4,/* encapsulation key failed the FIPS 203 check  */
 	PQBLE_ABORT_CONFIRM = 5,   /* key confirmation tag mismatch                */
 	PQBLE_ABORT_INTERNAL = 6,
+	PQBLE_ABORT_AUTH = 7,      /* peer signature did not verify                */
 };
 
 #define PQBLE_HS_TIMEOUT_MS 10000

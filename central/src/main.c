@@ -29,6 +29,8 @@
 #include "pqble_hs.h"
 #include "pqble_instr.h"
 #include "xwing.h"
+#include "xwing_x25519.h"
+#include "pqble_auth.h"
 
 static struct bt_uuid_128 svc_uuid = BT_UUID_INIT_128(PQBLE_UUID_SVC_VAL);
 static struct bt_uuid_128 tx_uuid = BT_UUID_INIT_128(PQBLE_UUID_TX_VAL);
@@ -277,6 +279,8 @@ static const char *abort_str(int a)
 	case PQBLE_ABORT_UNEXPECTED: return "unexpected message";
 	case PQBLE_ABORT_PK_INVALID: return "pk invalid";
 	case PQBLE_ABORT_CONFIRM: return "confirmation mismatch";
+	case PQBLE_ABORT_AUTH: return "peer signature invalid";
+	case 0x80 + PQBLE_ABORT_AUTH: return "peer abort: auth";
 	case 0x80 + PQBLE_ABORT_TIMEOUT: return "peer abort: timeout";
 	case 0x80 + PQBLE_ABORT_FRAMING: return "peer abort: framing";
 	case 0x80 + PQBLE_ABORT_UNEXPECTED: return "peer abort: unexpected";
@@ -309,9 +313,12 @@ static int expect(uint8_t type, uint16_t len)
 }
 
 struct c_stats {
-	uint32_t encaps, kdf, verify, rng;
+	uint32_t encaps, kdf, verify, rng, sign, sigver;
 	uint32_t pk_wait_us, pk_rx_us, pk_frags, ct_frags, ct_queue_us, confirm_wait_us, e2e_us;
 };
+
+static uint8_t confirm_c[PQBLE_CONFIRM_C_LEN]; /* tag_C [|| sig_C] */
+static uint8_t sig_rnd[32];
 
 static int handshake(struct bt_conn *conn, uint32_t run)
 {
@@ -356,6 +363,7 @@ static int handshake(struct bt_conn *conn, uint32_t run)
 	s.encaps = pqble_cyc() - c0;
 	pqble_mark(PQBLE_PIN_CRYPTO, 0);
 	xwing_wipe(eseed, sizeof(eseed));
+	xw_x25519_flush();
 	pqble_link_release();
 	if (er != XWING_OK) {
 		abort = PQBLE_ABORT_PK_INVALID;
@@ -375,13 +383,27 @@ static int handshake(struct bt_conn *conn, uint32_t run)
 
 	pqble_mark(PQBLE_PIN_CRYPTO, 1);
 	c0 = pqble_cyc();
+	if (IS_ENABLED(CONFIG_PQBLE_AUTH_PSK)) {
+		pqble_auth_psk_mix(hs.ss);
+	}
 	pqble_hs_derive(&hs);
 	s.kdf = pqble_cyc() - c0;
 	pqble_mark(PQBLE_PIN_CRYPTO, 0);
 
 	w1 = pqble_wall();
-	abort = expect(PQBLE_MSG_CONFIRM_P, PQBLE_CONFIRM_LEN);
+	abort = expect(PQBLE_MSG_CONFIRM_P, PQBLE_CONFIRM_P_LEN);
 	s.confirm_wait_us = pqble_wall_us(w1, pqble_wall());
+#if PQBLE_CONFIRM_P_LEN > PQBLE_CONFIRM_LEN
+	if (!abort) {
+		pqble_mark(PQBLE_PIN_CRYPTO, 1);
+		c0 = pqble_cyc();
+		if (pqble_auth_verify(&link_rx.buf[PQBLE_CONFIRM_LEN], hs.th) != 0) {
+			abort = PQBLE_ABORT_AUTH;
+		}
+		s.sigver = pqble_cyc() - c0;
+		pqble_mark(PQBLE_PIN_CRYPTO, 0);
+	}
+#endif
 	if (!abort) {
 		c0 = pqble_cyc();
 		if (pqble_hs_tag_eq(link_rx.buf, hs.tag_p) != 0) {
@@ -393,7 +415,22 @@ static int handshake(struct bt_conn *conn, uint32_t run)
 	if (abort) {
 		goto out;
 	}
-	if (send_message(conn, PQBLE_MSG_CONFIRM_C, hs.tag_c, PQBLE_CONFIRM_LEN, NULL)) {
+	memcpy(confirm_c, hs.tag_c, PQBLE_CONFIRM_LEN);
+#if PQBLE_CONFIRM_C_LEN > PQBLE_CONFIRM_LEN
+	bt_rand(sig_rnd, sizeof(sig_rnd));
+	pqble_mark(PQBLE_PIN_CRYPTO, 1);
+	c0 = pqble_cyc();
+	if (pqble_auth_sign(&confirm_c[PQBLE_CONFIRM_LEN], hs.th, sig_rnd) != 0) {
+		abort = PQBLE_ABORT_INTERNAL;
+	}
+	s.sign = pqble_cyc() - c0;
+	pqble_mark(PQBLE_PIN_CRYPTO, 0);
+	xwing_wipe(sig_rnd, sizeof(sig_rnd));
+	if (abort) {
+		goto out;
+	}
+#endif
+	if (send_message(conn, PQBLE_MSG_CONFIRM_C, confirm_c, PQBLE_CONFIRM_C_LEN, NULL)) {
 		abort = PQBLE_ABORT_INTERNAL;
 	}
 
@@ -413,10 +450,10 @@ out:
 	} else {
 		printk("[C] HS run=%u FAIL %s\n", run, abort_str(abort));
 	}
-	printk("CSV_C,%s,%u,%d,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",
+	printk("CSV_C,%s,%u,%d,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",
 	       CONFIG_PQBLE_CFG_NAME, run, abort == 0, abort, li.mtu, li.frag, li.ll_tx, li.ll_rx, li.phy,
 	       li.interval_us, s.encaps, s.kdf, s.verify, s.rng, s.pk_wait_us, s.pk_rx_us,
-	       s.pk_frags, s.ct_frags, s.ct_queue_us, s.confirm_wait_us, s.e2e_us);
+	       s.pk_frags, s.ct_frags, s.ct_queue_us, s.confirm_wait_us, s.e2e_us, s.sign, s.sigver);
 	pqble_hs_wipe(&hs);
 	xwing_wipe(ct, sizeof(ct));
 	return abort;
@@ -427,6 +464,16 @@ int main(void)
 	int err;
 
 	pqble_instr_init();
+	if (xw_x25519_init() != 0) {
+		printk("X25519 backend init failed\n");
+		return 0;
+	}
+	printk("X25519 backend: %s\n", xw_x25519_backend());
+	if (pqble_auth_init(PQBLE_ROLE_C) != 0) {
+		printk("auth init failed\n");
+		return 0;
+	}
+	printk("auth: %s\n", pqble_auth_mode());
 	printk("[C] pqble central, X-Wing handshake (draft-11): cfg=%s mtu_exchange=%d dle=%d "
 	       "frag_cfg=%d interval=%d phy=%s runs=%d fault=%d\n",
 	       CONFIG_PQBLE_CFG_NAME, IS_ENABLED(CONFIG_PQBLE_MTU_EXCHANGE), IS_ENABLED(CONFIG_PQBLE_DLE),

@@ -2,10 +2,13 @@
 #include "xwing.h"
 
 #include <string.h>
+#include <zephyr/kernel.h>
 
 #include "fips202.h"
 #include "kem.h"
 #include "monocypher.h"
+#include "xwing_x25519.h"
+#include "xwing_mlkem.h"
 
 static const uint8_t xwing_label[6] = {0x5c, 0x2e, 0x2f, 0x2f, 0x5e, 0x5c}; /* "\./" "/^\" */
 
@@ -14,15 +17,21 @@ void xwing_wipe(void *p, unsigned int n)
 	crypto_wipe(p, n);
 }
 
-/* X25519(k, u) with Monocypher (RFC 7748, clamps the scalar). */
+/* X25519(k, u), RFC 7748 (backend clamps the scalar). Backend: xwing_x25519.c. */
 static void x25519(uint8_t out[32], const uint8_t k[32], const uint8_t u[32])
 {
-	crypto_x25519(out, k, u);
+	if (xw_x25519(out, k, u) != 0) {
+		memset(out, 0, 32);
+		k_panic();
+	}
 }
 
 static void x25519_base(uint8_t out[32], const uint8_t k[32])
 {
-	crypto_x25519_public_key(out, k);
+	if (xw_x25519_base(out, k) != 0) {
+		memset(out, 0, 32);
+		k_panic();
+	}
 }
 
 void xwing_expand(struct xwing_dk *dk, const uint8_t seed[XWING_SEED_LEN])
@@ -34,7 +43,7 @@ void xwing_expand(struct xwing_dk *dk, const uint8_t seed[XWING_SEED_LEN])
 	/* (pk_M, sk_M) = ML-KEM-768.KeyGen_internal(d = expanded[0:32], z = expanded[32:64]);
 	 * PQClean's keypair_derand takes coins = d || z.
 	 */
-	PQCLEAN_MLKEM768_CLEAN_crypto_kem_keypair_derand(dk->pk, dk->sk_m, expanded);
+	xw_mlkem_keypair(dk->pk, dk->sk_m, expanded);
 	/* sk_X = expanded[64:96], pk_X = X25519(sk_X, base) */
 	memcpy(dk->sk_x, &expanded[64], 32);
 	x25519_base(&dk->pk[XWING_MLKEM_PK_LEN], dk->sk_x);
@@ -96,7 +105,7 @@ int xwing_encaps_derand(uint8_t ct[XWING_CT_LEN], uint8_t ss[XWING_SS_LEN],
 	}
 	x25519_base(ct_x, ek_x);
 	x25519(ss_x, ek_x, pk_x);
-	PQCLEAN_MLKEM768_CLEAN_crypto_kem_enc_derand(ct, ss_m, pk_m, eseed);
+	xw_mlkem_enc(ct, ss_m, pk_m, eseed);
 	xwing_combiner(ss, ss_m, ss_x, ct_x, pk_x);
 	xwing_wipe(ss_x, sizeof(ss_x));
 	xwing_wipe(ss_m, sizeof(ss_m));
@@ -109,7 +118,7 @@ void xwing_decaps_dk(uint8_t ss[XWING_SS_LEN], const uint8_t ct[XWING_CT_LEN],
 	const uint8_t *ct_x = &ct[XWING_MLKEM_CT_LEN];
 	uint8_t ss_m[32], ss_x[32];
 
-	PQCLEAN_MLKEM768_CLEAN_crypto_kem_dec(ss_m, ct, dk->sk_m);
+	xw_mlkem_dec(ss_m, ct, dk->sk_m);
 	x25519(ss_x, dk->sk_x, ct_x);
 	xwing_combiner(ss, ss_m, ss_x, ct_x, &dk->pk[XWING_MLKEM_PK_LEN]);
 	xwing_wipe(ss_x, sizeof(ss_x));
