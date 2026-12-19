@@ -1,0 +1,10 @@
+-- west flash: rebuilding
+[0/3] Performing build step for 'central'
+ninja: no work to do.
+[2/3] No install step for 'central'
+[3/3] Completed 'central'
+-- west flash: using runner nrfutil
+-- runners.nrfutil: reset after flashing requested
+-- runners.nrfutil: Flashing file: C:\Users\mjhum\Downloads\Reserach\pqble\build\en_central_C1\central\zephyr\zephyr.hex
+Error: No devices with requested serial number(s) or trait(s) found
+FATAL ERROR: command exited with status 1: nrfutil --json device --x-ext-mem-config-file C:/ncs/v3.4.3/zephyr/boards/nordic/nrf52840dk/support/nrf52840dk_qspi_nrfutil_config.json x-execute-batch --batch-path 'C:\Users\mjhum\Downloads\Reserach\pqble\build\en_central_C1\central\zephyr\generated_nrfutil_batch.json' --serial-number 1050221870

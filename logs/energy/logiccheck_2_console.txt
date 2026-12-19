@@ -1,0 +1,15 @@
+   2.234 C| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+   2.234 C| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+   2.234 C| [C] pqble central, X-Wing handshake (draft-11): cfg=C mtu_exchange=1 dle=1 frag_cfg=244 interval=40 phy=1M runs=1 fault=0
+   2.234 C| CSV_C,cfg,run,ok,abort,att_mtu,frag,ll_tx,ll_rx,phy,interval_us,encaps_cyc,kdf_cyc,verify_cyc,rng_cyc,pk_wait_us,pk_rx_us,pk_frags,ct_frags,ct_queue_us,confirm_wait_us,e2e_us
+   2.234 C| [00:00:00.003,631] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+   2.323 C|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+   2.323 C|                                             92 79 f5 35                                      |.y.5             [0m
+   2.323 C| [00:00:00.005,828] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+   2.323 C| [00:00:00.005,859] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+   2.323 C| [00:00:00.005,889] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+   2.323 C| [00:00:00.006,713] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+   2.323 C| [00:00:00.006,805] [0m<inf> bt_hci_core: Identity: D6:26:86:BE:CF:7B (random)[0m
+   2.323 C| [00:00:00.006,835] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+   2.323 C| [00:00:00.006,866] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+   2.323 C| [C] scanning (err 0)

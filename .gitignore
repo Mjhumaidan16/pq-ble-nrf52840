@@ -3,3 +3,6 @@
 *.pyc
 third_party/pqclean_src/
 third_party/monocypher_src/
+tools/pylib/
+__pycache__/
+logs/energy/.stop_hold

@@ -1,0 +1,15 @@
+﻿*** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+*** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+VDD rep=0 mean_mV=2974.5 sd_mV=1.2 min_mV=2970 max_mV=2978 n=200
+VDD rep=1 mean_mV=2973.7 sd_mV=1.2 min_mV=2969 max_mV=2977 n=200
+VDD rep=2 mean_mV=2974.3 sd_mV=1.4 min_mV=2971 max_mV=2977 n=200
+VDD rep=3 mean_mV=2974.7 sd_mV=1.4 min_mV=2968 max_mV=2977 n=200
+VDD rep=4 mean_mV=2973.4 sd_mV=1.2 min_mV=2969 max_mV=2976 n=200
+VDD rep=5 mean_mV=2972.6 sd_mV=1.5 min_mV=2968 max_mV=2976 n=200
+VDD rep=6 mean_mV=2973.1 sd_mV=1.4 min_mV=2968 max_mV=2976 n=200
+VDD rep=7 mean_mV=2973.8 sd_mV=1.2 min_mV=2970 max_mV=2977 n=200
+VDD rep=8 mean_mV=2975.1 sd_mV=1.2 min_mV=2972 max_mV=2979 n=200
+VDD rep=9 mean_mV=2974.4 sd_mV=1.5 min_mV=2968 max_mV=2978 n=200
+VDD rep=10 mean_mV=2972.7 sd_mV=1.4 min_mV=2969 max_mV=2983 n=200
+VDD rep=11 mean_mV=2972.7 sd_mV=1.4 min_mV=2964 max_mV=2976 n=200
+

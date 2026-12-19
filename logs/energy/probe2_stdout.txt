@@ -1,0 +1,6 @@
+PPK2 COM9: 799744 samples = 8.00 s (wall 8.20 s, expected rate check 97517 S/s), VDD 3.0 V
+overall mean 1514.7 uA, max 17356 uA, min 0.1 uA
+logic D0 high 100.00% (1 windows), D1 high 100.00%
+handshakes 1: energy mean 36342.1 uJ sd 0.0 median 36342.1 p95 36342.1
+   {'hs': 0, 't_start_s': np.float64(0.0), 'dur_ms': np.float64(7997.44), 'crypto_ms': np.float64(7997.44), 'charge_uC': np.float64(12114.029), 'energy_uJ': np.float64(36342.086), 'crypto_energy_uJ': np.float64(36342.086), 'other_energy_uJ': np.float64(0.0), 'mean_uA': np.float64(1514.74), 'peak_uA': np.float64(17356.4), 'crypto_mean_uA': np.float64(1514.74), 'other_mean_uA': 0}
+central console: 0 OK, 0 FAIL

@@ -1,0 +1,2 @@
+hs,t_start_s,dur_ms,crypto_ms,charge_uC,energy_uJ,crypto_energy_uJ,other_energy_uJ,mean_uA,peak_uA,crypto_mean_uA,other_mean_uA
+0,0.0,3993.6,3993.6,1.208,3.623,3.623,0.0,0.3,726.1,0.3,0
