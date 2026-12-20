@@ -73,4 +73,30 @@ config PQBLE_AUTH_SIG_MUTUAL
 	select NRF_OBERON
 endchoice
 
+config PQBLE_CTRL
+	bool "Run a periodic control loop on the peripheral (industrial-node workload)"
+	help
+	  Timer-driven PID loop on a simulated plant, with a configurable CPU load per tick.
+	  Deadline misses, response times and control error are printed per handshake (CSV_L).
+
+if PQBLE_CTRL
+config PQBLE_CTRL_HZ
+	int "Control loop rate, Hz"
+	default 1000
+
+config PQBLE_CTRL_LOAD_PCT
+	int "CPU load of one control tick, percent of the period"
+	default 30
+	range 1 90
+
+choice PQBLE_CTRL_PRIO
+	prompt "Control thread priority"
+	default PQBLE_CTRL_PRIO_HIGH
+config PQBLE_CTRL_PRIO_HIGH
+	bool "above the crypto thread (correct RTOS design)"
+config PQBLE_CTRL_PRIO_EQUAL
+	bool "same as the crypto thread (cooperative / naive; add CONFIG_TIMESLICING for round robin)"
+endchoice
+endif
+
 endmenu

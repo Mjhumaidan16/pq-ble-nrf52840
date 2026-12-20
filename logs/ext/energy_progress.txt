@@ -1,0 +1,7 @@
+﻿_x_mono done
+_x_oberon done
+_x_cc310 done
+_k_oberon done
+_all_oberon done
+_auth_psk done
+_auth_sigp done

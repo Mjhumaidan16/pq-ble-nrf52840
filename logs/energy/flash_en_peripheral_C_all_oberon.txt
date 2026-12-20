@@ -1,0 +1,14 @@
+-- west flash: rebuilding
+[0/3] Performing build step for 'peripheral'
+ninja: no work to do.
+[2/3] No install step for 'peripheral'
+[3/3] Completed 'peripheral'
+-- west flash: using runner nrfutil
+-- runners.nrfutil: reset after flashing requested
+-- runners.nrfutil: Flashing file: C:\Users\mjhum\Downloads\Reserach\pqble\build\en_peripheral_C_all_oberon\peripheral\zephyr\zephyr.hex
+-- runners.nrfutil: Connecting to probe
+-- runners.nrfutil: Erasing address ranges touched by firmware
+-- runners.nrfutil: Programming image
+-- runners.nrfutil: Verifying image
+-- runners.nrfutil: Reset
+-- runners.nrfutil: Board(s) with serial number(s) 1050207830 flashed successfully.

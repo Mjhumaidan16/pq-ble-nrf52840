@@ -1,0 +1,13 @@
+﻿built C
+flashed C
+PPK2 COM9: 2192384 samples = 21.92 s (wall 22.87 s, expected rate check 95881 S/s), VDD 3.0 V
+overall mean 685.4 uA, max 17020 uA, min -0.4 uA
+logic D0 high 34.25% (30 windows), D1 high 7.33%
+idle (outside windows, last 40% of capture) mean 79.3 uA
+handshakes 30: energy mean 1255.1 uJ sd 1.2 median 1254.9 p95 1257.1
+   {'hs': 0, 't_start_s': np.float64(3.36244), 'dur_ms': np.float64(250.32), 'crypto_ms': np.float64(53.58), 'charge_uC': np.float64(418.291), 'energy_uJ': np.float64(1254.874), 'crypto_energy_uJ': np.float64(636.09), 'other_energy_uJ': np.float64(618.784), 'mean_uA': np.float64(1671.03), 'peak_uA': np.float64(16743.3), 'crypto_mean_uA': np.float64(3957.26), 'other_mean_uA': np.float64(1048.39)}
+   {'hs': 1, 't_start_s': np.float64(3.91245), 'dur_ms': np.float64(250.31), 'crypto_ms': np.float64(53.57), 'charge_uC': np.float64(418.529), 'energy_uJ': np.float64(1255.587), 'crypto_energy_uJ': np.float64(636.064), 'other_energy_uJ': np.float64(619.523), 'mean_uA': np.float64(1672.04), 'peak_uA': np.float64(16667.7), 'crypto_mean_uA': np.float64(3957.84), 'other_mean_uA': np.float64(1049.65)}
+   {'hs': 2, 't_start_s': np.float64(4.46245), 'dur_ms': np.float64(250.32), 'crypto_ms': np.float64(53.55), 'charge_uC': np.float64(418.475), 'energy_uJ': np.float64(1255.425), 'crypto_energy_uJ': np.float64(635.828), 'other_energy_uJ': np.float64(619.597), 'mean_uA': np.float64(1671.76), 'peak_uA': np.float64(16714.2), 'crypto_mean_uA': np.float64(3957.85), 'other_mean_uA': np.float64(1049.61)}
+   {'hs': 3, 't_start_s': np.float64(5.01246), 'dur_ms': np.float64(250.31), 'crypto_ms': np.float64(53.56), 'charge_uC': np.float64(418.272), 'energy_uJ': np.float64(1254.815), 'crypto_energy_uJ': np.float64(635.898), 'other_energy_uJ': np.float64(618.917), 'mean_uA': np.float64(1671.01), 'peak_uA': np.float64(16311.5), 'crypto_mean_uA': np.float64(3957.54), 'other_mean_uA': np.float64(1048.57)}
+   {'hs': 4, 't_start_s': np.float64(5.56246), 'dur_ms': np.float64(250.32), 'crypto_ms': np.float64(53.56), 'charge_uC': np.float64(418.931), 'energy_uJ': np.float64(1256.792), 'crypto_energy_uJ': np.float64(635.98), 'other_energy_uJ': np.float64(620.811), 'mean_uA': np.float64(1673.58), 'peak_uA': np.float64(16873.6), 'crypto_mean_uA': np.float64(3958.06), 'other_mean_uA': np.float64(1051.72)}
+central console: 30 OK, 0 FAIL

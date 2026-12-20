@@ -1,0 +1,71 @@
+-- west flash: rebuilding
+[0/1] Re-running CMake...
+Loading Zephyr module(s) (Zephyr base (cached)): sysbuild_default
+-- Cache files will be written to: C:/ncs/v3.4.3/zephyr/.cache
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Board: nrf52840dk, qualifiers: nrf52840
+Parsing C:/ncs/v3.4.3/zephyr/share/sysbuild/Kconfig
+Loaded configuration 'C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/zephyr/.config'
+No change to configuration in 'C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/zephyr/.config'
+No change to Kconfig header in 'C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/_sysbuild/autoconf.h'
+-- 
+   *****************************
+   * Running CMake for central *
+   *****************************
+
+Loading Zephyr default modules (Zephyr base (cached)).
+-- Application: C:/Users/mjhum/Downloads/Reserach/pqble/central
+-- CMake version: 4.2.1
+-- Cache files will be written to: C:/ncs/v3.4.3/zephyr/.cache
+-- Zephyr version: 4.4.2 (C:/ncs/v3.4.3/zephyr)
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Board: nrf52840dk, qualifiers: nrf52840
+-- Found host-tools: zephyr 1.0.1 (C:/ncs/toolchains/5f5ef0cea0/opt/zephyr-sdk)
+-- Found toolchain: zephyr 1.0.1 (C:/ncs/toolchains/5f5ef0cea0/opt/zephyr-sdk)
+-- Found BOARD.dts: C:/ncs/v3.4.3/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts
+-- Generated zephyr.dts: C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central/zephyr/zephyr.dts
+-- Generated pickled edt: C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central/zephyr/edt.pickle
+-- Generated devicetree_generated.h: C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central/zephyr/include/generated/zephyr/devicetree_generated.h
+Parsing C:/Users/mjhum/Downloads/Reserach/pqble/central/Kconfig
+Loaded configuration 'C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central/zephyr/.config'
+Merged configuration 'C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central/zephyr/.config.sysbuild'
+No change to configuration in 'C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central/zephyr/.config'
+No change to Kconfig header in 'C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central/zephyr/include/generated/zephyr/autoconf.h'
+-- Using ccache: C:/ncs/toolchains/5f5ef0cea0/opt/bin/ccache.exe
+-- Found gen_kobject_list: C:/ncs/v3.4.3/zephyr/scripts/build/gen_kobject_list.py
+-- Configuring done (11.7s)
+-- Generating done (0.7s)
+-- Build files have been written to: C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central
+-- Configuring done (16.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono
+[0/4] Performing build step for 'central'
+[1/194] Generating misc/generated/syscalls.json, misc/generated/struct_tags.json
+[2/10] Generating linker_zephyr_pre0.cmd
+[3/10] Building C object CMakeFiles/app.dir/C_/Users/mjhum/Downloads/Reserach/pqble/common/pqble_auth.c.obj
+[4/10] Building C object CMakeFiles/app.dir/src/main.c.obj
+C:/Users/mjhum/Downloads/Reserach/pqble/central/src/main.c:321:16: warning: 'sig_rnd' defined but not used [-Wunused-variable]
+  321 | static uint8_t sig_rnd[32];
+      |                ^~~~~~~
+[5/10] Linking C static library app\libapp.a
+[6/10] Linking C executable zephyr\zephyr_pre0.elf; Logical command for additional byproducts on target: zephyr_pre0
+[7/10] Generating linker.cmd
+[8/10] Generating isr_tables.c, isr_tables_vt.ld, isr_tables_swi.ld
+[9/10] Building C object zephyr/CMakeFiles/zephyr_final.dir/isr_tables.c.obj
+[10/10] Linking C executable zephyr\zephyr.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      162628 B         1 MB     15.51%
+             RAM:       63016 B       256 KB     24.04%
+        IDT_LIST:           0 B        32 KB      0.00%
+Generating files from C:/Users/mjhum/Downloads/Reserach/pqble/build/en_central_C_x_mono/central/zephyr/zephyr.elf for board: nrf52840dk/nrf52840
+[2/4] No install step for 'central'
+[3/4] Completed 'central'
+-- west flash: using runner nrfutil
+-- runners.nrfutil: reset after flashing requested
+-- runners.nrfutil: Flashing file: C:\Users\mjhum\Downloads\Reserach\pqble\build\en_central_C_x_mono\central\zephyr\zephyr.hex
+-- runners.nrfutil: Connecting to probe
+-- runners.nrfutil: Erasing address ranges touched by firmware
+-- runners.nrfutil: Programming image
+-- runners.nrfutil: Verifying image
+-- runners.nrfutil: Reset
+-- runners.nrfutil: Board(s) with serial number(s) 1050221870 flashed successfully.

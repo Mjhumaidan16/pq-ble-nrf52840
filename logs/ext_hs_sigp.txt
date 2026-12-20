@@ -1,0 +1,121 @@
+﻿P=COM6 (SN 1050207830)  C=COM8 (SN 1050221870)  115200 8N1  start 2026-12-20T04:40:17
+reset P: 
+reset C: 
+  1.121 P| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+  1.121 P| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+  1.121 P| X25519 backend: oberon
+  1.121 P| auth: mldsa44-responder
+  1.121 P| [P] pqble peripheral, X-Wing handshake (draft-11): frag_cfg=244 fault=0 phy=1M
+  1.121 P| CSV_P,run,ok,abort,att_mtu,frag,keygen_cyc,decaps_cyc,kdf_cyc,verify_cyc,rng_cyc,ct_rx_us,ct_frags,e2e_us,pk_frags
+  1.121 P| [00:00:00.057,739] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+  1.121 P|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+  1.121 P|                                             92 79 f5 35                                      |.y.5             [0m
+  1.122 P| [00:00:00.060,058] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+  1.122 P| [00:00:00.060,089] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+  1.122 P| [00:00:00.060,119] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+  1.122 P| [00:00:00.060,943] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+  1.122 P| [00:00:00.061,065] [0m<inf> bt_hci_core: Identity: E6:80:16:29:37:9A (random)[0m
+  1.122 P| [00:00:00.061,096] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+  1.122 P| [00:00:00.061,126] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+  1.122 P| [P] advertising (err 0)
+  1.122 P| [P] connected, pin PHY 1M err 0
+  1.122 C| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+  1.122 C| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+  1.122 C| X25519 backend: oberon
+  1.123 C| auth: mldsa44-responder
+  1.123 C| [C] pqble central, X-Wing handshake (draft-11): cfg=C mtu_exchange=1 dle=1 frag_cfg=244 interval=40 phy=1M runs=5 fault=0
+  1.123 C| CSV_C,cfg,run,ok,abort,att_mtu,frag,ll_tx,ll_rx,phy,interval_us,encaps_cyc,kdf_cyc,verify_cyc,rng_cyc,pk_wait_us,pk_rx_us,pk_frags,ct_frags,ct_queue_us,confirm_wait_us,e2e_us
+  1.123 C| [00:00:00.057,312] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+  1.123 C|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+  1.123 C|                                             92 79 f5 35                                      |.y.5             [0m
+  1.123 C| [00:00:00.059,478] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+  1.123 C| [00:00:00.059,509] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+  1.123 C| [00:00:00.059,539] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+  1.123 C| [00:00:00.060,363] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+  1.123 C| [00:00:00.060,455] [0m<inf> bt_hci_core: Identity: D6:26:86:BE:CF:7B (random)[0m
+  1.123 C| [00:00:00.060,485] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+  1.123 C| [00:00:00.060,516] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+  1.123 C| [C] scanning (err 0)
+  1.775 C| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+  1.775 C| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+  1.775 C| X25519 backend: oberon
+  1.775 C| auth: mldsa44-responder
+  1.775 C| [C] pqble central, X-Wing handshake (draft-11): cfg=C mtu_exchange=1 dle=1 frag_cfg=244 interval=40 phy=1M runs=5 fault=0
+  1.807 C| CSV_C,cfg,run,ok,abort,att_mtu,frag,ll_tx,ll_rx,phy,interval_us,encaps_cyc,kdf_cyc,verify_cyc,rng_cyc,pk_wait_us,pk_rx_us,pk_frags,ct_frags,ct_queue_us,confirm_wait_us,e2e_us
+  1.807 C| [00:00:00.057,342] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+  1.807 C|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+  1.838 C|                                             92 79 f5 35                                      |.y.5             [0m
+  1.838 C| [00:00:00.059,509] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+  1.838 C| [00:00:00.059,539] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+  1.838 C| [00:00:00.059,539] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+  1.868 C| [00:00:00.060,394] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+  1.868 C| [00:00:00.060,485] [0m<inf> bt_hci_core: Identity: D6:26:86:BE:CF:7B (random)[0m
+  1.868 C| [00:00:00.060,516] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+  1.868 C| [00:00:00.060,546] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+  1.898 C| [C] scanning (err 0)
+  5.870 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -32
+  5.870 C| [C] connected
+  5.871 C| [C] MTU exchange done, att_mtu=247
+  5.871 C| [C] DLE request err 0
+  5.871 C| [C] DLE updated tx=251 rx=251
+  5.871 C| [00:00:03.649,658] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+  5.871 C| [C] PHY updated tx=1 rx=1
+  5.871 C| [C] pin PHY 1M err 0
+  5.871 C| [C] PHY updated tx=1 rx=1
+  5.872 C| [C] discovered svc 0x000c-0x0011 tx 0x000e rx 0x0011
+  5.996 P| [P] disconnected reason 0x08
+  6.026 P| [P] advertising (err 0)
+  6.027 P| [P] connected, pin PHY 1M err 0
+  6.027 P| [P] PHY updated tx=1 rx=1
+  6.028 P| [P] DLE updated tx=251 rx=251
+  7.055 P| [P] CCC 0x0001
+  7.055 P| [P] HS run=0 OK fp=9599bf232af0bd3f
+  7.055 P| CSV_P,0,1,0,247,244,1525770,1597926,445113,358,13935,9246,5,350341,6,4233492,0
+  7.055 C| [C] subscribed err 0
+  7.055 C| [C] LINK cfg=C frag=244 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+  7.055 C| [C] HS run=0 OK fp=9599bf232af0bd3f
+  7.085 P| [P] LINK frag=244 att_mtu=247 ll_tx=251/2120us ll_rx=251/2120us phy_tx=1 phy_rx=1 interval_us=50000
+  7.085 P| [P] STACK,thread,size_bytes,max_used_bytes
+  7.085 P| [P] STACK,BT RX WQ,1024,576
+  7.085 P| [P] STACK,bt_tx_processor,768,356
+  7.085 P| [P] STACK,sysworkq,2048,456
+  7.086 P| [P] STACK,MPSL Work,1024,360
+  7.086 P| [P] STACK,logging,768,496
+  7.086 P| [P] STACK,idle,320,64
+  7.086 P| [P] STACK,main,20480,3248
+  7.086 C| CSV_C,C,0,1,0,247,244,251,251,1,50000,2378977,442047,358,15585,112304,10528,6,5,1251,211334,398529,0,1503794
+  7.086 C| [C] STACK,thread,size_bytes,max_used_bytes
+  7.086 C| [C] STACK,BT RX WQ,1024,616
+  7.086 C| [C] STACK,bt_tx_processor,768,500
+  7.086 C| [C] STACK,sysworkq,2048,304
+  7.086 C| [C] STACK,MPSL Work,1024,352
+  7.086 C| [C] STACK,logging,768,496
+  7.086 C| [C] STACK,idle,320,64
+  7.086 C| [C] STACK,main,20480,3280
+  7.767 P| [P] HS run=1 OK fp=5b59675438afd4bc
+  7.767 P| CSV_P,1,1,0,247,244,1526118,1598376,445113,358,13935,9246,5,350311,6,5093902,0
+  7.768 C| [C] HS run=1 OK fp=5b59675438afd4bc
+  7.768 C| CSV_C,C,1,1,0,247,244,251,251,1,50000,2379286,442047,358,15585,109313,10528,6,5,1251,211334,395568,0,1503576
+  9.539 P| [P] HS run=2 OK fp=3ce4681dc4b211bd
+  9.540 P| CSV_P,2,1,0,247,244,1525892,1598209,445113,358,13935,9246,5,300323,6,2989183,0
+  9.540 P| [P] HS run=3 OK fp=149af16c43857bca
+  9.540 P| CSV_P,3,1,0,247,244,1525979,1598277,445113,358,13935,9246,5,300292,6,2418051,0
+  9.540 C| [C] HS run=2 OK fp=3ce4681dc4b211bd
+  9.540 C| CSV_C,C,2,1,0,247,244,251,251,1,50000,2378772,442047,358,15585,113098,10528,6,5,1281,161346,349304,0,1503721
+  9.541 C| [C] HS run=3 OK fp=149af16c43857bca
+  9.541 C| CSV_C,C,3,1,0,247,244,251,251,1,50000,2379056,442047,358,15585,113098,10528,6,5,1281,161346,349304,0,1503801
+  9.756 P| [P] HS run=4 OK fp=b1c53a75e153a8a4
+  9.756 P| CSV_P,4,1,0,247,244,1525992,1598279,445113,358,13935,9246,5,350311,6,4392395,0
+  9.756 C| [C] HS run=4 OK fp=b1c53a75e153a8a4
+  9.756 C| CSV_C,C,4,1,0,247,244,251,251,1,50000,2378905,442047,358,15585,113098,10498,6,5,1281,211395,399291,0,1503635
+ 10.081 C| [C] LINK cfg=C frag=244 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+ 10.082 C| [C] STACK,thread,size_bytes,max_used_bytes
+ 10.082 C| [C] STACK,BT RX WQ,1024,616
+ 10.082 C| [C] STACK,bt_tx_processor,768,500
+ 10.082 C| [C] STACK,sysworkq,2048,304
+ 10.082 C| [C] STACK,MPSL Work,1024,352
+ 10.082 C| [C] STACK,logging,768,496
+ 10.082 C| [C] STACK,idle,320,64
+ 10.082 C| [C] STACK,main,20480,3280
+ 10.082 C| [C] SUMMARY cfg=C runs=5 ok=5
+ 10.082 C| [C] ALL DONE

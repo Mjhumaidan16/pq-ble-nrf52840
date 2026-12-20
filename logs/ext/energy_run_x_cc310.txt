@@ -1,0 +1,7 @@
+﻿built C
+flashed C
+PPK2 COM9: 231424 samples = 2.31 s (wall 3.24 s, expected rate check 71458 S/s), VDD 3.0 V
+overall mean 593.7 uA, max 16673 uA, min -0.5 uA
+logic D0 high 31.96% (0 windows), D1 high 31.96%
+idle (outside windows, last 40% of capture) mean 194.5 uA
+central console: 0 OK, 1 FAIL

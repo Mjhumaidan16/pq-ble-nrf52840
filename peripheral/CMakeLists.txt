@@ -9,3 +9,6 @@ target_sources(app PRIVATE src/main.c ${CMAKE_CURRENT_SOURCE_DIR}/../common/pqbl
 if(CONFIG_PQBLE_AUTH_SIG_P OR CONFIG_PQBLE_AUTH_SIG_MUTUAL)
   target_link_libraries(app PRIVATE nrfxlib_crypto)
 endif()
+if(CONFIG_PQBLE_CTRL)
+  target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../common/pqble_ctrl.c)
+endif()

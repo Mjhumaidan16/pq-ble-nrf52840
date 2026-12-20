@@ -1,0 +1,3 @@
+rsource "../common/Kconfig.pqble"
+rsource "../xwing/Kconfig.xwing"
+source "Kconfig.zephyr"

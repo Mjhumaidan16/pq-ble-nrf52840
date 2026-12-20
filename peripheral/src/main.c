@@ -30,6 +30,9 @@
 #include "xwing.h"
 #include "xwing_x25519.h"
 #include "pqble_auth.h"
+#if defined(CONFIG_PQBLE_CTRL)
+#include "pqble_ctrl.h"
+#endif
 
 static struct bt_uuid_128 svc_uuid = BT_UUID_INIT_128(PQBLE_UUID_SVC_VAL);
 static struct bt_uuid_128 tx_uuid = BT_UUID_INIT_128(PQBLE_UUID_TX_VAL);
@@ -242,6 +245,9 @@ static void handshake(void)
 	/* START is already in link_rx */
 	w0 = pqble_wall();
 	pqble_mark(PQBLE_PIN_HS, 1);
+#if defined(CONFIG_PQBLE_CTRL)
+	pqble_ctrl_hs_active = 1;
+#endif
 	if (link_rx.type != PQBLE_MSG_START || link_rx.total != PQBLE_START_LEN) {
 		abort = PQBLE_ABORT_UNEXPECTED;
 		pqble_link_release();
@@ -341,6 +347,9 @@ static void handshake(void)
 out:
 	s.e2e_us = pqble_wall_us(w0, pqble_wall());
 	pqble_mark(PQBLE_PIN_HS, 0);
+#if defined(CONFIG_PQBLE_CTRL)
+	pqble_ctrl_hs_active = 0;
+#endif
 	pqble_mark(PQBLE_PIN_CRYPTO, 0);
 	if (abort && abort < 0x80) {
 		send_abort((uint8_t)abort);
@@ -362,6 +371,9 @@ out:
 	pqble_hs_wipe(&hs);
 	xwing_wipe(&dk, sizeof(dk));
 	xw_x25519_flush();
+#if defined(CONFIG_PQBLE_CTRL)
+	pqble_ctrl_report(s.run);
+#endif
 	if (s.run == 0 && cur_conn) {
 		log_link(cur_conn);
 	}
@@ -385,6 +397,11 @@ int main(void)
 		return 0;
 	}
 	printk("auth: %s\n", pqble_auth_mode());
+#if defined(CONFIG_PQBLE_CTRL)
+	if (pqble_ctrl_start() != 0) {
+		printk("ctrl start failed\n");
+	}
+#endif
 	printk("[P] pqble peripheral, X-Wing handshake (draft-11): frag_cfg=%d fault=%d phy=%s\n",
 	       CONFIG_PQBLE_FRAG_SIZE, CONFIG_PQBLE_FAULT,
 	       IS_ENABLED(CONFIG_PQBLE_PHY_2M) ? "2M" : "1M");
