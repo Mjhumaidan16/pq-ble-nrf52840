@@ -35,7 +35,7 @@ try {
         $xc = ($Extra | ForEach-Object { ";$Q\configs\$_" }) -join ""
         if (-not $NoBuild) {
             cmd /c "west build -p always -b nrf52840dk/nrf52840 -s `"$Q\$app`" -d `"$b`" -- -DEXTRA_CONF_FILE=`"$Q\configs\cfg_$Cfg.conf$xc`" -DCONFIG_PQBLE_RUNS=$Runs -DCONFIG_PQBLE_FAULT=$Fault > `"$Q\logs\build_hs_${app}_$Cfg.txt`" 2>&1"
-            if ($LASTEXITCODE) { throw "build $app $Cfg failed, see logs\build_hs_${app}_$Cfg.txt" }
+            if ($LASTEXITCODE) { throw ("build $app $Cfg failed, last lines of logs\build_hs_${app}_$Cfg.txt:`n" + ((Get-Content "$Q\logs\build_hs_${app}_$Cfg.txt" -Tail 15) -join "`n")) }
             $mem = Select-String -Path "$Q\logs\build_hs_${app}_$Cfg.txt" -Pattern '^\s+(FLASH|RAM):' | ForEach-Object { $_.Line.Trim() }
             "build $app $Cfg OK  $($mem -join ' | ')"
         }

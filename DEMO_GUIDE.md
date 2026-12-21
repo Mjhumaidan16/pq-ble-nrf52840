@@ -225,6 +225,7 @@ Compare `C_demo_all_oberon` (1.22 mJ, idle about 75 µA) with `C_demo_ctrl_obr_h
 | "could not hold PPK2 power" / "PPK2 busy" | Power Profiler app open, or a previous script still holds COM9 | Close the app, wait 10 s, retry. If it persists, unplug and replug the PPK2 USB cable |
 | Central shows `HS run=0 FAIL internal`, `disconnected reason 0x08` | Peripheral lost power mid-run (loose P22 wire) | Reseat the red and brown wires on P22 |
 | `build ... failed` | See `logs\build_*.txt` (energy: `logs\energy\build_en_*`) | Usually a missing `ncs_env.ps1` step: redo section 0 |
+| `west` is not recognized (in `logs\energy\build_en_*.txt`) | PATH grew past cmd.exe's limit after many runs in one window (fixed in `tools\ncs_env.ps1` on 2026-12-22) | Pull the latest `extensions` branch, or open a new PowerShell window |
 | Script stopped with Ctrl+C, then the PPK2 is busy | `ppk_hold.py` left running | `Get-CimInstance Win32_Process -Filter "Name='python.exe'" \| Where-Object { $_.CommandLine -match 'ppk_hold' } \| ForEach-Object { Stop-Process -Id $_.ProcessId -Force }` |
 
 ## Timing for a full demo

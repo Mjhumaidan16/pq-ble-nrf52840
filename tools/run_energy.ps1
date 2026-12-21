@@ -21,9 +21,9 @@ foreach ($c in $Cfgs) {
     if (-not $NoBuild) {
         Push-Location C:\ncs\v3.4.3
         cmd /c "west build -p always -b nrf52840dk/nrf52840 -s `"$Q\peripheral`" -d `"$bp`" -- `"-DEXTRA_CONF_FILE=$Q\configs\cfg_$c.conf;$Q\configs\energy_noserial.conf$xc`" > `"$E\build_en_peripheral_$c$Tag.txt`" 2>&1"
-        if ($LASTEXITCODE) { Pop-Location; throw "build peripheral $c failed" }
+        if ($LASTEXITCODE) { Pop-Location; throw ("build peripheral $c failed, last lines of $E\build_en_peripheral_$c$Tag.txt:`n" + ((Get-Content "$E\build_en_peripheral_$c$Tag.txt" -Tail 15) -join "`n")) }
         cmd /c "west build -p always -b nrf52840dk/nrf52840 -s `"$Q\central`" -d `"$bc`" -- -DEXTRA_CONF_FILE=`"$Q\configs\cfg_$c.conf$xc`" -DCONFIG_PQBLE_RUNS=$Runs > `"$E\build_en_central_$c$Tag.txt`" 2>&1"
-        if ($LASTEXITCODE) { Pop-Location; throw "build central $c failed" }
+        if ($LASTEXITCODE) { Pop-Location; throw ("build central $c failed, last lines of $E\build_en_central_$c$Tag.txt:`n" + ((Get-Content "$E\build_en_central_$c$Tag.txt" -Tail 15) -join "`n")) }
         Pop-Location
         "built $c"
     }

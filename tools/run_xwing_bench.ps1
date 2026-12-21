@@ -17,7 +17,7 @@ if (-not $NoBuild) {
     Push-Location C:\ncs\v3.4.3
     cmd /c "west build -p always -b nrf52840dk/nrf52840 -s `"$Q\$App`" -d `"$bd`" -- $extra > `"$L\build_$Name.txt`" 2>&1"
     $rc = $LASTEXITCODE; Pop-Location
-    if ($rc) { throw "build $Name failed, see $L\build_$Name.txt" }
+    if ($rc) { throw ("build $Name failed, last lines of $L\build_$Name.txt:`n" + ((Get-Content "$L\build_$Name.txt" -Tail 15) -join "`n")) }
 }
 $stop = "$L\.stop_hold"; Remove-Item $stop -ErrorAction SilentlyContinue
 $h = $null
