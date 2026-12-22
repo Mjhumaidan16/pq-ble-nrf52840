@@ -23,16 +23,28 @@ own packet error counts.
   `CONFIG_BT_CTLR_TX_PWR_*`). RSSI is read after each handshake. Interference is real Wi-Fi traffic next to
   the boards, recorded in a note. This is "controlled RF interference or attenuation", reported separately.
 
-## Six conditions, 30 handshakes each
+## Six conditions, 30 handshakes each, plus a baseline repeat
 
-| # | Name | TX power | Boards | Wi-Fi |
-|---|---|---|---|---|
-| 1 | `base` | 0 dBm | about 30 cm apart | quiet: no heavy 2.4 GHz traffic nearby |
-| 2 | `wifi` | 0 dBm | about 30 cm apart | heavy 2.4 GHz traffic right next to the boards |
-| 3 | `weak20` | -20 dBm | as far apart as the cables allow | quiet |
-| 4 | `weak20_wifi` | -20 dBm | as far apart as the cables allow | heavy traffic |
-| 5 | `weak40` | -40 dBm | as far apart as the cables allow | quiet |
-| 6 | `weak40_wifi` | -40 dBm | as far apart as the cables allow | heavy traffic |
+All runs use **one fixed distance and board position** (about 1 m apart, same spot on the desk, antennas
+facing the same way, nothing moved between runs), so TX power and Wi-Fi are the only two factors.
+RSSI is logged after every handshake to show the real link margin.
+
+| Order | Name | TX power | Wi-Fi |
+|---|---|---|---|
+| 1 | `base` | 0 dBm | quiet: no heavy 2.4 GHz traffic nearby |
+| 2 | `weak20` | -20 dBm | quiet |
+| 3 | `weak40` | -40 dBm | quiet |
+| 4 | `wifi` | 0 dBm | continuous heavy 2.4 GHz traffic right next to the boards |
+| 5 | `weak20_wifi` | -20 dBm | continuous heavy traffic |
+| 6 | `weak40_wifi` | -40 dBm | continuous heavy traffic |
+| 7 | `base_end` | 0 dBm | quiet again: checks for drift over the session |
+
+Wi-Fi traffic: a **continuous** large download or a local file transfer on a laptop or phone connected over
+2.4 GHz, placed right next to the boards (video streaming is bursty and leaves quiet gaps). Record the
+Wi-Fi channel and the measured throughput in `-Note`.
+
+Limitation to state in the thesis: the quiet runs come before the Wi-Fi runs (one Wi-Fi switch only), so
+conditions are blocked, not randomised. Run 7 repeats the baseline to check that nothing drifted.
 
 Each condition takes about 4 to 6 minutes (build, flash, run). A weak link takes longer if it reconnects.
 
@@ -41,15 +53,17 @@ Each condition takes about 4 to 6 minutes (build, flash, run). A weak link takes
 ```powershell
 cd C:\Users\mjhum\Downloads\Reserach\pqble
 git checkout robustness
-.\tools\run_rob.ps1 -Cond base        -Tx 0   -Note "30 cm, Wi-Fi quiet"
-.\tools\run_rob.ps1 -Cond wifi        -Tx 0   -Note "30 cm, laptop streaming 4K over 2.4 GHz next to boards"
-.\tools\run_rob.ps1 -Cond weak20      -Tx -20 -Note "1.5 m, Wi-Fi quiet"
-.\tools\run_rob.ps1 -Cond weak20_wifi -Tx -20 -Note "1.5 m, streaming"
-.\tools\run_rob.ps1 -Cond weak40      -Tx -40 -Note "1.5 m, Wi-Fi quiet"
-.\tools\run_rob.ps1 -Cond weak40_wifi -Tx -40 -Note "1.5 m, streaming"
+.\tools\run_rob.ps1 -Cond base        -Tx 0   -Note "1 m, Wi-Fi quiet"
+.\tools\run_rob.ps1 -Cond weak20      -Tx -20 -Note "1 m, Wi-Fi quiet"
+.\tools\run_rob.ps1 -Cond weak40      -Tx -40 -Note "1 m, Wi-Fi quiet"
+.\tools\run_rob.ps1 -Cond wifi        -Tx 0   -Note "1 m, laptop 30 cm away downloading over 2.4 GHz, channel 6, ~40 Mbit/s"
+.\tools\run_rob.ps1 -Cond weak20_wifi -Tx -20 -Note "1 m, same download, channel 6, ~40 Mbit/s"
+.\tools\run_rob.ps1 -Cond weak40_wifi -Tx -40 -Note "1 m, same download, channel 6, ~40 Mbit/s"
+.\tools\run_rob.ps1 -Cond base_end    -Tx 0   -Note "1 m, Wi-Fi quiet, baseline repeat"
+git checkout extensions
 ```
 
-Write the real distance and what was streaming in `-Note`. After every run the table in
+Replace the example distance, channel and throughput with the real values. After every run the table in
 `logs\rob\rob_summary.md` is updated. Add `-Consoles` to also log the peripheral side (a second pass).
 
 ## Files
