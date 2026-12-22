@@ -28,6 +28,7 @@
 #include "pqble_link.h"
 #include "pqble_hs.h"
 #include "pqble_instr.h"
+#include "pqble_rf.h"
 #include "xwing.h"
 #include "xwing_x25519.h"
 #include "pqble_auth.h"
@@ -333,6 +334,7 @@ static int handshake(struct bt_conn *conn, uint32_t run)
 	sys_put_le32(run, start);
 
 	w0 = pqble_wall();
+	pqble_rf_begin();
 	pqble_mark(PQBLE_PIN_HS, 1);
 	pqble_hs_start(&hs);
 	pqble_hs_absorb(&hs, PQBLE_MSG_START, start, sizeof(start));
@@ -454,6 +456,7 @@ out:
 	       CONFIG_PQBLE_CFG_NAME, run, abort == 0, abort, li.mtu, li.frag, li.ll_tx, li.ll_rx, li.phy,
 	       li.interval_us, s.encaps, s.kdf, s.verify, s.rng, s.pk_wait_us, s.pk_rx_us,
 	       s.pk_frags, s.ct_frags, s.ct_queue_us, s.confirm_wait_us, s.e2e_us, s.sign, s.sigver);
+	pqble_rf_report("C", run, cur_conn);
 	pqble_hs_wipe(&hs);
 	xwing_wipe(ct, sizeof(ct));
 	return abort;
@@ -488,6 +491,11 @@ int main(void)
 		printk("[C] bt_enable failed %d\n", err);
 		return 0;
 	}
+	if (pqble_rf_init() != 0) {
+		printk("[C] RF stats init failed\n");
+	}
+	int ok = 0, run = 0, disconnects = 0;
+	int64_t lost_at = 0;
 
 	for (;;) {
 		k_sem_reset(&sem_connected);
@@ -564,10 +572,17 @@ int main(void)
 		}
 		k_sleep(K_MSEC(500)); /* let the PHY procedure settle before measuring */
 		log_link(conn);
+		if (lost_at) {
+			printk("[C] RECONNECTED before run=%d after %lld ms\n", run,
+			       k_uptime_get() - lost_at);
+			lost_at = 0;
+		}
+		if (!IS_ENABLED(CONFIG_PQBLE_RECONNECT)) {
+			ok = 0;
+			run = 0;
+		}
 
-		int ok = 0;
-
-		for (int run = 0; run < CONFIG_PQBLE_RUNS && cur_conn; run++) {
+		for (; run < CONFIG_PQBLE_RUNS && cur_conn; run++) {
 			if (handshake(conn, run) == 0) {
 				ok++;
 			}
@@ -576,10 +591,27 @@ int main(void)
 			}
 			k_sleep(K_MSEC(CONFIG_PQBLE_RUN_GAP_MS));
 		}
-		log_link(conn);
+		if (IS_ENABLED(CONFIG_PQBLE_RECONNECT) && run < CONFIG_PQBLE_RUNS && !cur_conn) {
+			disconnects++;
+			lost_at = k_uptime_get();
+			printk("[C] LINK LOST during/after run=%d (disconnect %d), reconnecting\n", run,
+			       disconnects);
+			/* the run in progress already printed its FAIL row and was counted */
+			if (run < CONFIG_PQBLE_RUNS) {
+				k_sleep(K_MSEC(500));
+				continue;
+			}
+		}
+		if (cur_conn) {
+			log_link(conn);
+		}
 		pqble_stack_report("[C]");
-		printk("[C] SUMMARY cfg=%s runs=%d ok=%d\n", CONFIG_PQBLE_CFG_NAME, CONFIG_PQBLE_RUNS, ok);
+		printk("[C] SUMMARY cfg=%s runs=%d ok=%d disconnects=%d\n", CONFIG_PQBLE_CFG_NAME,
+		       CONFIG_PQBLE_RUNS, ok, disconnects);
 		printk("[C] ALL DONE\n");
+		run = 0;
+		ok = 0;
+		disconnects = 0;
 
 		/* stay connected (demo); wait for a disconnect before scanning again */
 		while (cur_conn) {

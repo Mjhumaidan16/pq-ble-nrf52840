@@ -2,7 +2,9 @@ param(
     [string[]]$Cfgs = @("A","B","C","D","L"), [int]$Runs = 30, [double]$Vdd = 3.0,
     [switch]$BuildOnly, [switch]$NoBuild,
     # extension runs: extra conf files from configs/ for BOTH apps, and a tag added to build/output names
-    [string[]]$Extra = @(), [string]$Tag = ""
+    [string[]]$Extra = @(), [string]$Tag = "",
+    # loss/interference runs: longest capture in seconds (stops earlier at ALL DONE), and an output folder
+    [int]$Seconds = 0, [string]$OutDir = ""
 )
 # Energy runs with the PPK2 (ampere-meter mode) on the peripheral (SB40 cut).
 # Peripheral firmware: cfg + configs/energy_noserial.conf (no UART). Central: cfg, $Runs handshakes.
@@ -13,7 +15,7 @@ $Q = Split-Path $PSScriptRoot -Parent
 $env:ZEPHYR_BASE = "C:\ncs\v3.4.3\zephyr"
 $nu = (Get-Command nrfutil).Source
 $py = "C:\ncs\toolchains\5f5ef0cea0\opt\bin\python.exe"
-$E = "$Q\logs\energy"; New-Item -ItemType Directory -Force $E | Out-Null
+$E = $(if ($OutDir) { $OutDir } else { "$Q\logs\energy" }); New-Item -ItemType Directory -Force $E | Out-Null
 
 foreach ($c in $Cfgs) {
     $bp = "$Q\build\en_peripheral_$c$Tag"; $bc = "$Q\build\en_central_$c$Tag"
@@ -43,7 +45,7 @@ foreach ($c in $Cfgs) {
     if ($fp -or $fc) { throw "flash failed for $c (P=$fp C=$fc)" }
     "flashed $c"; Start-Sleep 3
 
-    $secs = 15 + [int]($Runs * 1.2)
+    $secs = $(if ($Seconds) { $Seconds } else { 15 + [int]($Runs * 1.2) })
     & $py -I "$Q\tools\ppk_capture.py" --out "$E\energy_cfg$c$Tag" --seconds $secs --tail 2 --reset --nrfutil $nu --vdd $Vdd --label "$c$Tag"
 }
 

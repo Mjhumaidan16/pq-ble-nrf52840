@@ -99,4 +99,19 @@ config PQBLE_CTRL_PRIO_EQUAL
 endchoice
 endif
 
+config PQBLE_RF_STATS
+	bool "Per-handshake link-layer radio statistics (SDC QoS connection event reports)"
+	select BT_CTLR_SDC_QOS_CONN_EVENT_REPORT
+	select BT_HCI_VS_EVT_USER
+	help
+	  Counts good/bad-CRC packets, NAKs and receive timeouts per handshake and prints
+	  CSV_R / CSV_RCH lines (see common/pqble_rf.h).
+
+config PQBLE_RECONNECT
+	bool "Central: reconnect after a disconnect and continue the remaining runs"
+	help
+	  For loss and interference tests: a dropped link counts the handshake in progress as
+	  failed, then the central scans, reconnects, sets the link up again and continues
+	  until CONFIG_PQBLE_RUNS handshakes were attempted.
+
 endmenu

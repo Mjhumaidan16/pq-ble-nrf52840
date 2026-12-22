@@ -30,6 +30,7 @@
 #include "xwing.h"
 #include "xwing_x25519.h"
 #include "pqble_auth.h"
+#include "pqble_rf.h"
 #if defined(CONFIG_PQBLE_CTRL)
 #include "pqble_ctrl.h"
 #endif
@@ -244,6 +245,7 @@ static void handshake(void)
 
 	/* START is already in link_rx */
 	w0 = pqble_wall();
+	pqble_rf_begin();
 	pqble_mark(PQBLE_PIN_HS, 1);
 #if defined(CONFIG_PQBLE_CTRL)
 	pqble_ctrl_hs_active = 1;
@@ -368,6 +370,7 @@ out:
 	printk("CSV_P,%u,%d,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n", s.run, abort == 0, abort, mtu,
 	       pqble_frag_size(mtu ? mtu : 23, CONFIG_PQBLE_FRAG_SIZE), s.keygen, s.decaps, s.kdf,
 	       s.verify, s.rng, s.ct_rx_us, s.ct_frags, s.e2e_us, s.pk_frags, s.sign, s.sigver);
+	pqble_rf_report("P", s.run, cur_conn);
 	pqble_hs_wipe(&hs);
 	xwing_wipe(&dk, sizeof(dk));
 	xw_x25519_flush();
@@ -412,6 +415,9 @@ int main(void)
 	if (err) {
 		printk("[P] bt_enable failed %d\n", err);
 		return 0;
+	}
+	if (pqble_rf_init() != 0) {
+		printk("[P] RF stats init failed\n");
 	}
 	k_work_submit(&adv_work);
 

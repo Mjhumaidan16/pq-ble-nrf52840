@@ -12,3 +12,7 @@ endif()
 if(CONFIG_PQBLE_CTRL)
   target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../common/pqble_ctrl.c)
 endif()
+
+if(CONFIG_PQBLE_RF_STATS)
+  target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../common/pqble_rf.c)
+endif()
