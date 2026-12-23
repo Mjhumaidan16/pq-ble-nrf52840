@@ -6,6 +6,9 @@ param(
     # free-text bench notes saved with the run: distance, Wi-Fi on/off, what is streaming, obstacles
     [string]$Note = "",
     [int]$Runs = 30,
+    # longest capture; the run stops earlier when the central prints ALL DONE. A very weak link needs
+    # ~20 s per attempt (timeouts, reconnects), so 30 attempts can take 10+ minutes.
+    [int]$Seconds = 900,
     # also run a second pass with both serial consoles (peripheral-side radio counts too)
     [switch]$Consoles,
     [switch]$BuildOnly
@@ -20,6 +23,11 @@ $Q = Split-Path $PSScriptRoot -Parent
 $R = "$Q\logs\rob"; New-Item -ItemType Directory -Force $R | Out-Null
 $extra = @("rf_stats.conf")
 if ($Tx -eq -20) { $extra += "tx_m20.conf" } elseif ($Tx -eq -40) { $extra += "tx_m40.conf" }
+# never overwrite an earlier run of the same condition: a repeat is saved as <cond>_r2, _r3, ...
+if (-not $BuildOnly -and (Test-Path "$R\energy_cfgC_rob_$Cond.csv")) {
+    $n = 2; while (Test-Path "$R\energy_cfgC_rob_${Cond}_r$n.csv") { $n++ }
+    $Cond = "${Cond}_r$n"; "earlier run kept; this repeat is saved as $Cond"
+}
 $tag = "_rob_$Cond"
 
 # record the condition before measuring (one line per run, kept even if the run fails)
@@ -30,13 +38,13 @@ if (-not $BuildOnly) {
 }
 
 # pass 1: energy + central console (stops at ALL DONE; at most 8 minutes)
-$args1 = @{ Cfgs = @("C"); Runs = $Runs; Extra = $extra; Tag = $tag; Seconds = 480; OutDir = $R }
+$args1 = @{ Cfgs = @("C"); Runs = $Runs; Extra = $extra; Tag = $tag; Seconds = $Seconds; OutDir = $R }
 if ($BuildOnly) { $args1.BuildOnly = $true }
 & "$Q\tools\run_energy.ps1" @args1
 
 # pass 2 (optional): both consoles, peripheral powered from the PPK2
 if ($Consoles -and -not $BuildOnly) {
-    & "$Q\tools\run_hs.ps1" -Cfg C -Runs $Runs -Extra $extra -Tag "rob_${Cond}_consoles" -Hold -Seconds 480
+    & "$Q\tools\run_hs.ps1" -Cfg C -Runs $Runs -Extra $extra -Tag "rob_${Cond}_consoles" -Hold -Seconds $Seconds
     Move-Item -Force "$Q\logs\rob_${Cond}_consoles.txt", "$Q\logs\rob_${Cond}_consoles.csv" $R
 }
 if (-not $BuildOnly) {

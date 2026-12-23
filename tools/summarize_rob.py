@@ -29,6 +29,7 @@ def q(v, p):
 def parse_console(path):
     runs, rf, rch, recon, lost, summary = {}, {}, {}, [], 0, None
     dropped = 0
+    scan_rssi = []
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         m = re.match(r"\s*([\d.]+) C\| (.*)$", line)
         if not m:
@@ -48,6 +49,8 @@ def parse_console(path):
         elif "RECONNECTED" in txt:
             mm = re.search(r"after (\d+) ms", txt)
             recon.append(int(mm.group(1)) if mm else 0)
+        elif "found pqble peripheral" in txt and "rssi" in txt:
+            scan_rssi.append(int(txt.rsplit("rssi", 1)[1]))
         elif "LINK LOST" in txt:
             lost += 1
         elif "SUMMARY" in txt:
@@ -55,7 +58,7 @@ def parse_console(path):
         mm = re.search(r"--- (\d+) messages dropped ---", txt)
         if mm:
             dropped += int(mm.group(1))
-    return runs, rf, rch, recon, lost, summary, dropped
+    return runs, rf, rch, recon, lost, summary, dropped, scan_rssi
 
 
 def match_energy(runs, ecsv, scale):
@@ -94,7 +97,10 @@ def main(d, vdd_meas):
     rows = []
     for con in sorted(d.glob("energy_cfgC_rob_*_console.txt")):
         cond = con.name[len("energy_cfgC_rob_"):-len("_console.txt")]
-        runs, rf, rch, recon, lost, summary, dropped = parse_console(con)
+        runs, rf, rch, recon, lost, summary, dropped, scan_rssi = parse_console(con)
+        planned = int(notes.get(cond, {}).get("runs", 30) or 30)
+        if len(runs) < planned:
+            print(f"WARNING {cond}: only {len(runs)} of {planned} attempts finished (capture time limit?)")
         sm = re.search(r"runs=(\d+) ok=(\d+)", summary or "")
         if dropped or (sm and int(sm.group(1)) != len(runs)):
             print(f"WARNING {cond}: {dropped} log lines dropped on the central, {len(runs)} result rows parsed, "
@@ -136,6 +142,7 @@ def main(d, vdd_meas):
             "rssi_median_dbm": round(q(rssi, 50), 0) if rssi else "",
             "rssi_min_dbm": min(rssi) if rssi else "",
             "worst_channels": top,
+            "scan_rssi_median_dbm": round(q(scan_rssi, 50), 0) if scan_rssi else "",
             "log_dropped": dropped, "fw_summary": summary or "",
         })
     if not rows:
@@ -145,11 +152,11 @@ def main(d, vdd_meas):
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    md = ["| Condition | TX dBm | RSSI median (min) | completion | e2e ms mean / p95 / max | energy mJ mean / p95 "
+    md = ["| Condition | TX dBm | RSSI median (min) / at connect | completion | e2e ms mean / p95 / max | energy mJ mean / p95 "
           "| packet error rate (CRC) | NAKs | RX timeouts | disconnects | worst channels |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        md.append(f"| {r['cond']} | {r['tx_dbm']} | {r['rssi_median_dbm']} ({r['rssi_min_dbm']}) | "
+        md.append(f"| {r['cond']} | {r['tx_dbm']} | {r['rssi_median_dbm']} ({r['rssi_min_dbm']}) / {r['scan_rssi_median_dbm']} | "
                   f"{r['ok']}/{r['attempted']} ({r['completion_pct']}%) | {r['e2e_ms_mean']} / {r['e2e_ms_p95']} / "
                   f"{r['e2e_ms_max']} | {r['energy_mJ_mean']} / {r['energy_mJ_p95']} | "
                   f"{r['per_pct']}% ({r['crc_err']}/{r['rx_packets']}) | {r['naks']} | {r['rx_timeouts']} | "
@@ -158,7 +165,9 @@ def main(d, vdd_meas):
     md.append(f"Setting C, thesis baseline crypto. Energy: peripheral nRF52840 per handshake (PPK2, rescaled to VDD "
               f"{vdd_meas} V), OK runs only. Radio counts: SoftDevice Controller QoS connection event reports on "
               f"the central, i.e. link-layer packets received from the peripheral; BLE retransmits every bad "
-              f"packet, so errors cost time and energy rather than data. Failed attempts stay in the completion rate.")
+              f"packet, so errors cost time and energy rather than data. Failed attempts stay in the completion rate. "
+              f"RSSI 'at connect' = advertising RSSI seen when the central (re)connected. Fail codes: 1 timeout, "
+              f"6 send failed because the link dropped, 129 peer timed out.")
     for r in rows:
         if r["note"] or r["fail_codes"]:
             md.append(f"- {r['cond']}: {r['note']}" + (f" (fail codes {r['fail_codes']})" if r["fail_codes"] else ""))
