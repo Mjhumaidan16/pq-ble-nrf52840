@@ -171,6 +171,9 @@ def main(d, vdd_meas):
     for r in rows:
         if r["note"] or r["fail_codes"]:
             md.append(f"- {r['cond']}: {r['note']}" + (f" (fail codes {r['fail_codes']})" if r["fail_codes"] else ""))
+    lay = d / "bench_layout.md"
+    if lay.exists():
+        md += ["", lay.read_text(encoding="utf-8").strip()]
     (d / "rob_summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 

@@ -48,6 +48,15 @@ conditions are blocked, not randomised. Run 7 repeats the baseline to check that
 
 Each condition takes about 4 to 6 minutes (build, flash, run). A weak link takes longer if it reconnects.
 
+## Bench layout actually used (2026-12-23)
+
+The runs were done with an **obstructed indoor path, not line of sight**: the peripheral (on the PPK2) on
+top of the desk, the central on a cardboard box on the floor under the desk, next to the metal PC case,
+about 1.5 m apart in a straight line, with the desk top (and possibly the PC case) in between. The
+"1.5 m" in the run notes means this layout. It stays unchanged for all runs so they remain comparable.
+Report it as such in the thesis; it is described with a photo in `logs/rob/bench_layout.md`. Keep phones
+and other devices in the same place for every run (note it if something moves).
+
 ## Commands (PowerShell, from the pqble folder)
 
 ```powershell
