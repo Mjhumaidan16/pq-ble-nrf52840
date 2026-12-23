@@ -28,6 +28,7 @@ def q(v, p):
 
 def parse_console(path):
     runs, rf, rch, recon, lost, summary = {}, {}, {}, [], 0, None
+    dropped = 0
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         m = re.match(r"\s*([\d.]+) C\| (.*)$", line)
         if not m:
@@ -51,7 +52,10 @@ def parse_console(path):
             lost += 1
         elif "SUMMARY" in txt:
             summary = txt
-    return runs, rf, rch, recon, lost, summary
+        mm = re.search(r"--- (\d+) messages dropped ---", txt)
+        if mm:
+            dropped += int(mm.group(1))
+    return runs, rf, rch, recon, lost, summary, dropped
 
 
 def match_energy(runs, ecsv, scale):
@@ -90,7 +94,11 @@ def main(d, vdd_meas):
     rows = []
     for con in sorted(d.glob("energy_cfgC_rob_*_console.txt")):
         cond = con.name[len("energy_cfgC_rob_"):-len("_console.txt")]
-        runs, rf, rch, recon, lost, summary = parse_console(con)
+        runs, rf, rch, recon, lost, summary, dropped = parse_console(con)
+        sm = re.search(r"runs=(\d+) ok=(\d+)", summary or "")
+        if dropped or (sm and int(sm.group(1)) != len(runs)):
+            print(f"WARNING {cond}: {dropped} log lines dropped on the central, {len(runs)} result rows parsed, "
+                  f"firmware summary: {summary}. Results for this condition are incomplete; rerun it.")
         en, allwin = match_energy(runs, d / f"energy_cfgC_rob_{cond}.csv", scale)
         ok = [r for r in runs.values() if r["ok"] == "1"]
         e2e = np.array([int(r["e2e_us"]) / 1000 for r in ok])
@@ -128,6 +136,7 @@ def main(d, vdd_meas):
             "rssi_median_dbm": round(q(rssi, 50), 0) if rssi else "",
             "rssi_min_dbm": min(rssi) if rssi else "",
             "worst_channels": top,
+            "log_dropped": dropped, "fw_summary": summary or "",
         })
     if not rows:
         print("no runs in", d)

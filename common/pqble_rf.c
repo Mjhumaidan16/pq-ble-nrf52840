@@ -113,9 +113,13 @@ void pqble_rf_report(const char *role, uint32_t run, struct bt_conn *conn)
 
 	printk("CSV_R,%s,%u,%u,%u,%u,%u,%u,%u,%d,%d\n", role, run, a.events, a.crc_ok, a.crc_err,
 	       a.nak, a.rx_timeouts, per_ppm, rssi, CONFIG_BT_CTLR_TX_PWR_DBM);
-	printk("CSV_RCH,%s,%u", role, run);
-	for (int i = 0; i < NCH; i++) {
-		printk(",%u", a.ch_err[i]);
+	/* one printk per line: with deferred logging every printk call is one log message, and 38 small
+	 * ones overflowed the log buffer and dropped the CSV_C / CSV_R lines (first base run, 2026-12-23) */
+	char line[16 + NCH * 6];
+	int n = snprintk(line, sizeof(line), "CSV_RCH,%s,%u", role, run);
+
+	for (int i = 0; i < NCH && n < (int)sizeof(line) - 7; i++) {
+		n += snprintk(&line[n], sizeof(line) - n, ",%u", a.ch_err[i]);
 	}
-	printk("\n");
+	printk("%s\n", line);
 }
