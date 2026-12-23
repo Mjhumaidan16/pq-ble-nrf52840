@@ -57,6 +57,10 @@ about 1.5 m apart in a straight line, with the desk top (and possibly the PC cas
 Report it as such in the thesis; it is described with a photo in `logs/rob/bench_layout.md`. Keep phones
 and other devices in the same place for every run (note it if something moves).
 
+**Phone next to the peripheral:** it stays in the same spot for every run. For the quiet runs it is in
+airplane mode (Wi-Fi and Bluetooth off), so it adds no traffic. Its state during the first four runs
+(weak20, weak20_wifi, weak40, weak40_wifi) is unknown; state that as a limitation.
+
 ## Commands (PowerShell, from the pqble folder)
 
 ```powershell
