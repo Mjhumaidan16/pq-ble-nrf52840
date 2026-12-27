@@ -78,7 +78,7 @@ build path gave 30/30 on the same day, and the radio logging worked.
 8 runs of 30 handshakes at 0 dBm, same layout, with Mohammed outside the room. There were four quiet/Wi-Fi pairs, and
 the order within each pair was drawn at random (seed 651609): Q W | W Q | Q W | Q W. All eight runs were to be
 kept. The main outcome is mean handshake time per run, quiet against Wi-Fi; energy and receive timeouts are
-secondary. Wi-Fi load: a phone running a 5 GB download over 2.4 GHz. Mohammed reports, from his own observation and
+secondary. Wi-Fi load: a phone running a 5 GB download over 2.4 GHz. Mohammed reports, from their own observation and
 not logged, that he restarted the download for each Wi-Fi run and that its speed was 20 to 45 Mbit/s.
 
 **What was run** (local time, +03:00):
