@@ -83,8 +83,8 @@ and a 50 ms connection interval.
   - the energy for each handshake (`.csv`)
   - its build and flash logs
 
-  This folder also has `conditions.csv`, my session notes (`bench_layout.md`), the plan I wrote before the
-  randomised Wi-Fi test, and `rob_summary.md`.
+  This folder also has `conditions.csv`, session notes (`bench_layout.md`), the plan recorded before the
+  repeated Wi-Fi test (its random order was not fully followed; see the report), and `rob_summary.md`.
 
 ### Data for the link tests
 
@@ -96,7 +96,7 @@ Two raw PPK2 captures from these tests are not in git, because each one is over 
 - `logs/rob/energy_cfgC_rob_weak40_r2.npz`
 - `logs/rob/energy_cfgC_rob_weak40_wifi_r2.npz`
 
-Their console logs and per-handshake energy CSV files are in git. I can share the two captures on request.
+They are kept outside git. Their console logs and per-handshake energy CSV files are in git.
 
 ## Folder layout
 
