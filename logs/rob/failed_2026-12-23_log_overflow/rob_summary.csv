@@ -1,0 +1,2 @@
+cond,tx_dbm,note,attempted,ok,completion_pct,fail_codes,disconnects,reconnect_ms_mean,e2e_ms_mean,e2e_ms_median,e2e_ms_p95,e2e_ms_max,energy_mJ_mean,energy_mJ_median,energy_mJ_p95,energy_matched,rx_packets,crc_err,per_pct,naks,rx_timeouts,conn_events,rssi_median_dbm,rssi_min_dbm,worst_channels
+base,0,"30 cm, Wi-Fi quiet",0,0,0,,0,,,,,,,,,0/0 (windows 30),0,0,,0,0,0,,,-

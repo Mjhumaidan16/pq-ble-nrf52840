@@ -1,0 +1,140 @@
+   2.500 C| *** Booting nRF Connect SDK v3.4.3-6df3695c42f7 ***
+   2.500 C| *** Using Zephyr OS v4.4.2-d3802faa1ae4 ***
+   2.500 C| X25519 backend: monocypher
+   2.500 C| auth: none
+   2.500 C| [C] pqble central, X-Wing handshake (draft-11): cfg=C mtu_exchange=1 dle=1 frag_cfg=244 interval=40 phy=1M runs=30 fault=0
+   2.500 C| CSV_C,cfg,run,ok,abort,att_mtu,frag,ll_tx,ll_rx,phy,interval_us,encaps_cyc,kdf_cyc,verify_cyc,rng_cyc,pk_wait_us,pk_rx_us,pk_frags,ct_frags,ct_queue_us,confirm_wait_us,e2e_us
+   2.500 C| [00:00:00.003,631] [0m<inf> bt_sdc_hci_driver: SoftDevice Controller build revision: 
+   2.500 C|                                             c1 6e e1 24 a7 b5 c8 a2  3a 33 0e a9 69 35 77 1d |.n.$.... :3..i5w.
+   2.500 C|                                             92 79 f5 35                                      |.y.5             [0m
+   2.500 C| [00:00:00.005,798] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+   2.578 C| [00:00:00.005,828] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+   2.578 C| [00:00:00.005,859] [0m<inf> bt_hci_core: Firmware: Standard Bluetooth controller (0x00) Version 193.57710 Build 3367348004[0m
+   2.578 C| [00:00:00.006,683] [0m<inf> bt_hci_core: HCI transport: SDC[0m
+   2.578 C| [00:00:00.006,805] [0m<inf> bt_hci_core: Identity: D6:26:86:BE:CF:7B (random)[0m
+   2.578 C| [00:00:00.006,835] [0m<inf> bt_hci_core: HCI: version 6.3 (0x11) revision 0x10cd, manufacturer 0x0059[0m
+   2.578 C| [00:00:00.006,866] [0m<inf> bt_hci_core: LMP: version 6.3 (0x11) subver 0x10cd[0m
+   2.578 C| RF stats: QoS connection event reports on, TX power -40 dBm
+   2.578 C| [C] scanning (err 0)
+ 663.156 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -88
+ 663.156 C| [C] connected
+ 663.156 C| [C] MTU exchange done, att_mtu=247
+ 663.156 C| [C] DLE request err 0
+ 663.156 C| [C] DLE updated tx=251 rx=251
+ 663.156 C| [00:11:00.456,115] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+ 663.156 C| [00:11:00.656,402] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+ 664.392 C| [00:11:00.856,719] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+ 664.392 C| [C] PHY updated tx=1 rx=1
+ 664.392 C| [C] pin PHY 1M err 0
+ 664.392 C| [C] PHY updated tx=1 rx=1
+ 665.420 C| [C] discovered svc 0x000c-0x0011 tx 0x000e rx 0x0011
+ 666.775 C| [C] subscribed err 0
+ 666.775 C| [C] LINK cfg=C frag=244 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+ 672.897 C| [C] disconnected reason 0x08
+ 672.897 C| [C] HS run=0 FAIL internal
+ 672.897 C| CSV_C,C,0,0,6,247,244,251,251,1,50000,0,0,0,0,0,0,0,0,0,0,6599853,0,0
+ 672.897 C| CSV_R,C,0,132,4,91,0,86,957894,127,-40
+ 672.897 C| CSV_RCH,C,0,5,3,2,1,3,6,2,0,0,1,1,2,12,0,1,3,2,4,5,9,9,3,5,2,1,3,0,0,1,0,3,1,0,0,0,1,0
+ 672.897 C| [C] STACK,thread,size_bytes,max_used_bytes
+ 672.897 C| [C] STACK,BT RX WQ,1024,616
+ 672.897 C| [C] STACK,bt_tx_processor,768,500
+ 672.897 C| [C] STACK,sysworkq,2048,344
+ 672.897 C| [C] STACK,MPSL Work,1024,352
+ 672.897 C| [C] STACK,logging,768,496
+ 672.897 C| [C] STACK,idle,320,64
+ 672.897 C| [C] STACK,main,20480,1032
+ 674.171 C| [C] LINK LOST during/after run=1 (disconnect 1), reconnecting
+ 674.171 C| [C] scanning (err 0)
+ 678.680 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -90
+ 678.680 C| [C] connected
+ 678.680 C| [00:11:16.018,524] [1;33m<wrn> bt_conn: conn 0x20002728 failed to establish. RF noise?[0m
+ 678.680 C| [00:11:16.018,737] [1;33m<wrn> bt_att: Not connected[0m
+ 678.680 C| [C] MTU exchange failed, att_mtu=0
+ 678.759 C| [C] disconnected reason 0x3e
+ 678.759 C| [00:11:16.019,104] [1;33m<wrn> bt_hci_core: opcode 0x2022 status 0x02 [0m
+ 678.759 C| [C] DLE request err -5
+ 678.759 C| [00:11:16.019,348] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 678.759 C| [00:11:16.219,665] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 679.912 C| [00:11:16.419,982] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 679.912 C| [00:11:16.620,300] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 679.912 C| [00:11:16.820,617] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 679.912 C| [C] pin PHY 1M err -5
+ 700.462 C| [C] discovered svc 0x0000-0x0000 tx 0x0000 rx 0x0000
+ 700.556 C| [C] RESULT FAIL: service not found
+ 702.476 C| [C] scanning (err 0)
+ 702.476 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -87
+ 703.709 C| [C] connected
+ 703.709 C| [00:11:40.815,124] [1;33m<wrn> bt_conn: conn 0x20002728 failed to establish. RF noise?[0m
+ 703.709 C| [00:11:40.815,338] [1;33m<wrn> bt_att: Not connected[0m
+ 703.709 C| [C] MTU exchange failed, att_mtu=0
+ 703.709 C| [C] disconnected reason 0x3e
+ 703.709 C| [00:11:40.815,704] [1;33m<wrn> bt_hci_core: opcode 0x2022 status 0x02 [0m
+ 703.709 C| [C] DLE request err -5
+ 703.709 C| [00:11:40.815,948] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 703.709 C| [00:11:41.016,265] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 703.710 C| [00:11:41.216,583] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 704.952 C| [00:11:41.416,900] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 704.952 C| [00:11:41.617,218] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 704.952 C| [C] pin PHY 1M err -5
+ 725.308 C| [C] discovered svc 0x0000-0x0000 tx 0x0000 rx 0x0000
+ 725.308 C| [C] RESULT FAIL: service not found
+ 727.339 C| [C] scanning (err 0)
+ 730.131 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -88
+ 730.131 C| [C] connected
+ 730.853 C| [00:12:07.783,905] [1;33m<wrn> bt_conn: conn 0x20002728 failed to establish. RF noise?[0m
+ 730.853 C| [00:12:07.784,149] [1;33m<wrn> bt_att: Not connected[0m
+ 730.853 C| [C] MTU exchange failed, att_mtu=0
+ 730.853 C| [C] disconnected reason 0x3e
+ 730.853 C| [00:12:07.784,515] [1;33m<wrn> bt_hci_core: opcode 0x2022 status 0x02 [0m
+ 730.853 C| [C] DLE request err -5
+ 730.944 C| [00:12:07.784,759] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 730.944 C| [00:12:07.985,076] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 730.944 C| [00:12:08.185,394] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 730.944 C| [00:12:08.385,711] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 732.088 C| [00:12:08.586,029] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x02 [0m
+ 732.088 C| [C] pin PHY 1M err -5
+ 752.271 C| [C] discovered svc 0x0000-0x0000 tx 0x0000 rx 0x0000
+ 752.271 C| [C] RESULT FAIL: service not found
+ 754.235 C| [C] scanning (err 0)
+ 755.310 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -88
+ 755.310 C| [C] connected
+ 755.310 C| [C] MTU exchange done, att_mtu=247
+ 755.310 C| [C] DLE request err 0
+ 755.310 C| [C] DLE updated tx=251 rx=251
+ 755.310 C| [00:12:32.803,375] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+ 756.422 C| [C] PHY updated tx=1 rx=1
+ 756.422 C| [C] pin PHY 1M err 0
+ 756.422 C| [C] PHY updated tx=1 rx=1
+ 758.273 C| [C] discovered svc 0x000c-0x0011 tx 0x000e rx 0x0011
+ 760.952 C| [C] subscribed err 0
+ 760.952 C| [C] LINK cfg=C frag=244 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+ 761.031 C| [C] RECONNECTED before run=1 after 87293 ms
+ 765.718 C| [C] disconnected reason 0x08
+ 765.718 C| [C] HS run=1 FAIL internal
+ 765.718 C| CSV_C,C,1,0,6,247,244,251,251,1,50000,0,0,0,0,0,0,0,0,0,0,4201080,0,0
+ 765.718 C| CSV_R,C,1,84,3,18,0,65,857142,127,-40
+ 765.718 C| CSV_RCH,C,1,0,1,1,0,0,0,0,0,0,0,0,0,1,2,1,1,0,2,1,1,1,1,0,2,2,0,0,1,0,0,0,0,0,0,0,0,0
+ 765.718 C| [C] LINK LOST during/after run=2 (disconnect 2), reconnecting
+ 765.718 C| [C] scanning (err 0)
+ 770.564 C| [C] found pqble peripheral E6:80:16:29:37:9A (random) rssi -88
+ 771.639 C| [C] connected
+ 772.950 C| [C] MTU exchange done, att_mtu=247
+ 772.950 C| [C] DLE request err 0
+ 774.595 C| [C] DLE updated tx=251 rx=251
+ 774.595 C| [00:12:51.131,988] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+ 774.595 C| [00:12:51.332,305] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+ 774.595 C| [00:12:51.532,623] [1;33m<wrn> bt_hci_core: opcode 0x2032 status 0x3a [0m
+ 774.677 C| [C] PHY updated tx=1 rx=1
+ 774.677 C| [C] pin PHY 1M err 0
+ 774.677 C| [C] PHY updated tx=1 rx=1
+ 777.701 C| [C] discovered svc 0x000c-0x0011 tx 0x000e rx 0x0011
+ 781.013 C| [C] subscribed err 0
+ 781.013 C| [C] LINK cfg=C frag=244 att_mtu=247 ll_tx=251 ll_rx=251 phy=1 interval_us=50000
+ 781.013 C| [C] RECONNECTED before run=2 after 15526 ms
+ 789.079 C| [C] disconnected reason 0x08
+ 789.079 C| [C] HS run=2 FAIL internal
+ 789.079 C| CSV_C,C,2,0,6,247,244,251,251,1,50000,0,0,0,0,0,0,0,0,0,0,7552307,0,0
+ 789.079 C| CSV_R,C,2,151,3,82,0,103,964705,127,-40
+ 789.079 C| CSV_RCH,C,2,8,8,3,3,4,1,0,0,0,0,1,0,0,1,4,3,2,1,3,3,2,5,4,1,5,2,6,1,2,1,0,1,1,1,1,2,2
+ 789.079 C| [C] LINK LOST during/after run=3 (disconnect 3), reconnecting
+ 789.079 C| [C] scanning (err 0)
