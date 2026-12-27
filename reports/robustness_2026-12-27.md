@@ -47,13 +47,14 @@ build path gave 30/30 on the same day, and the radio logging worked.
 
 ## What the data supports
 
-1. **Strong link, 0 dBm: Wi-Fi slows the handshake by about 13% at almost no energy cost.** base and base_end
+1. **Strong link, 0 dBm, exploratory runs (base, wifi, base_end): Wi-Fi slowed the handshake by about 13% at almost
+   no energy cost.** These three runs prompted the planned test in the next section and are reported separately from it. base and base_end
    bracket the wifi run on the same day. Both took exactly 398.7 ms in all 30 handshakes, with 0 receive timeouts,
    even though their RSSI differs by 11 dB (-57 vs -46). In the wifi run (RSSI -45), 16 of 30 handshakes needed one
    to five extra 50 ms connection events (mean 450.4 ms, max 648.7). There were 64 receive timeouts but no CRC
    errors: the Wi-Fi bursts made packets go missing rather than arrive corrupted. Energy rose only 0.6%
-   (2.102 vs 2.090 mJ), because the extra time is spent waiting at low current. This is one Wi-Fi run, so it is
-   evidence, not a general result.
+   (2.102 vs 2.090 mJ), because the extra time is spent waiting at low current. This is one Wi-Fi run; the planned
+   test below repeats it.
 2. **Weak link, -20 dBm (about -67 to -70 dBm):** both runs completed 30/30 with PER under 1% and a small time
    cost (+2.5% quiet, +5% streaming). The Wi-Fi difference is too small to separate from noise.
 3. **Very weak link, -40 dBm (about -83 to -92 dBm): signal strength decides the outcome, and Wi-Fi doesn't show.**
@@ -71,6 +72,52 @@ build path gave 30/30 on the same day, and the radio logging worked.
 4. **The handshake never failed for cryptographic or protocol reasons.** Every failure was a radio failure: a
    dropped link or a timeout. Every completed handshake agreed on the key.
 
+## Planned 0 dBm Wi-Fi test (2026-12-27, after the exploratory runs)
+
+**Plan, written down before the runs** (`logs/rob/plan_wifi0_randomised_2026-12-27.md`, 03:11 UTC). It called for
+8 runs of 30 handshakes at 0 dBm, same layout, with Mohammed outside the room. There were four quiet/Wi-Fi pairs, and
+the order within each pair was drawn at random (seed 651609): Q W | W Q | Q W | Q W. All eight runs were to be
+kept. The main outcome is mean handshake time per run, quiet against Wi-Fi; energy and receive timeouts are
+secondary. Wi-Fi load: a phone running a 5 GB download over 2.4 GHz, with the speed not shown.
+
+**What was run** (local time, +03:00):
+
+| Start | Run | Mean / max ms | Slower than 400 ms | RX timeouts | Packets received (CRC errors) | Energy mJ | RSSI |
+|---|---|---|---|---|---|---|---|
+| 06:12 | base_r2 | 398.7 / 400.4 | 0 of 30 | 0 | 510 (0) | 2.088 | -46.5 |
+| 06:18 | wifi_r2 | 457.1 | 18 of 30 | 57 | 501 (0) | 2.105 | -44 |
+| 06:20 | base_r3 | 398.7 | 0 | 0 | 510 (0) | 2.088 | -47 |
+| 06:25 | weak40_r5 (extra, -40 dBm quiet) | 1152.1 | 30 | 372 | 759 (257) | 2.530 | -84 |
+| 06:29 | wifi_r3 | 452.1 | 19 | 59 | 501 (0) | 2.110 | -46 |
+| 06:31 | wifi_r4 | 445.4 | 15 | 48 | 500 (0) | 2.102 | -47 |
+| 06:34 | base_r4 | 398.7 | 0 | 0 | 510 (0) | 2.089 | -48 |
+| 06:38 | wifi_r5 | 398.7 | 0 | 0 | 510 (0) | 2.089 | -46.5 |
+| 06:42 | base_r5 | 398.7 / 400.4 | 0 | 0 | 510 (0) | 2.089 | -48 |
+
+All runs were 30/30. Every figure was checked against the raw console logs and the PPK2 windows (30 per run).
+
+**Deviations from the plan:**
+- The order followed the draw only for the first pair. The actual sequence was Q W Q (extra -40 dBm run) W W Q W Q,
+  so the set is not randomised as planned.
+- weak40_r5, an extra -40 dBm quiet run, was added in the middle. It is not part of this comparison.
+- base_r5, the fourth quiet run, was run last, after the other results had been seen, and on request.
+- The run notes do not record the pair numbers.
+- wifi_r5 looks exactly like a quiet run: every handshake took 398.7 ms, with 0 timeouts and the same 510 packets as
+  every quiet run. Whether the download was still running is **unknown**. The run is kept and not relabelled.
+
+**Result (main, all four Wi-Fi runs):** every quiet run took 398.7 ms. The Wi-Fi runs averaged 438.3 ms, which is
+**+9.9%**. Energy stayed within 1% (quiet 2.088 to 2.089 mJ, Wi-Fi 2.089 to 2.110 mJ). As in the exploratory run,
+Wi-Fi showed up as receive timeouts (48 to 59 per run) and one to several extra 50 ms connection events. There were
+no CRC errors and no failures. An exact permutation test on the 8 run means gives one-sided p = 5/70 = 0.07. This
+test assumes random assignment, which the deviations above weaken.
+
+**Sensitivity check (labelled, not the main result), without wifi_r5:** the three Wi-Fi runs averaged 451.5 ms,
++13.3%, in line with the exploratory run (+13%). Permutation p = 1/35 = 0.03, with the same caveat.
+
+**Reading:** at 0 dBm on this bench, nearby Wi-Fi traffic makes the post-quantum handshake about 10 to 13% slower,
+with no failures and no measurable energy cost. The quiet runs were identical to within 2 ms across the whole day,
+so the effect is clear in every Wi-Fi run where the download was evidently active.
+
 ## Limitations (state these in the thesis)
 
 - One room, one blocked path, about 1.5 m. Signal strength varied by about 10 dB between sessions with nothing moved
@@ -85,6 +132,8 @@ build path gave 30/30 on the same day, and the radio logging worked.
   were repeated (r2 to r4), and an extra weak40_wifi retry (r3) followed the failed r2. Conditions were not
   randomised, though quiet and Wi-Fi alternated in the last -40 dBm pairs, and base and base_end bracket the 0 dBm
   Wi-Fi run.
+- The planned 0 dBm test deviates from its random order, base_r5 was added after seeing results, and the download
+  state during wifi_r5 is unknown (see the planned test section).
 - PER counts only what the central received (packets from the peripheral).
 
 ## Files
