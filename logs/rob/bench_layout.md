@@ -47,3 +47,6 @@ Session 2026-12-27 (base, weak40_r2, weak40_wifi_r2), same layout, nothing moved
   advance in plan_wifi0_randomised_2026-12-27.md. Earlier base/wifi/base_end = exploratory.
 - Randomised 0 dBm runs done 06:12-06:38 local with deviations (order, missing base_r5, extra weak40_r5, wifi_r5 looks
   quiet); see plan_wifi0_randomised_2026-12-27.md.
+- Added beside conditions.csv (whose notes are left as written: "phone 5 GB download 2.4 GHz, speed not shown"):
+  for wifi_r2..wifi_r5 Mohammed reports, from memory and not logged, that the download was restarted for each run
+  and ran at 20 to 45 Mbit/s. wifi_r5 is a normal Wi-Fi run with no slowdown, cause unknown.

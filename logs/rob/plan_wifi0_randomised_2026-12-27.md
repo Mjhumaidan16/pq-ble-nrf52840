@@ -53,3 +53,8 @@ Final: quiet 398.7 ms (all 4); Wi-Fi all 4 = 438.3 ms (+9.9%, permutation p 5/70
 451.5 ms (+13.3%, p 1/35 = 0.03, sensitivity check only). wifi_r5 download status unknown. Report updated.
 Correction 03:48Z: the plan named no test or direction; permutation test added afterwards. Main two-sided p = 10/70 = 0.14
 (one-sided 5/70 = 0.07); sensitivity (no wifi_r5) p = 1/35 = 0.03 both ways.
+
+Update 2026-12-27T03:56Z: Mohammed reports (own observation, not logged) that he restarted the download for every
+Wi-Fi run, including wifi_r5, and that the speed was 20 to 45 Mbit/s. wifi_r5 therefore counts as a normal Wi-Fi run
+that showed no slowdown, cause unknown. The sensitivity check without wifi_r5 is dropped. Main result unchanged:
+438.3 ms, +9.9%, two-sided p = 0.14 (one-sided 0.07).

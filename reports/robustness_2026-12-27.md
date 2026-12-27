@@ -78,7 +78,8 @@ build path gave 30/30 on the same day, and the radio logging worked.
 8 runs of 30 handshakes at 0 dBm, same layout, with Mohammed outside the room. There were four quiet/Wi-Fi pairs, and
 the order within each pair was drawn at random (seed 651609): Q W | W Q | Q W | Q W. All eight runs were to be
 kept. The main outcome is mean handshake time per run, quiet against Wi-Fi; energy and receive timeouts are
-secondary. Wi-Fi load: a phone running a 5 GB download over 2.4 GHz, with the speed not shown.
+secondary. Wi-Fi load: a phone running a 5 GB download over 2.4 GHz. Mohammed reports, from his own observation and
+not logged, that he restarted the download for each Wi-Fi run and that its speed was 20 to 45 Mbit/s.
 
 **What was run** (local time, +03:00):
 
@@ -103,7 +104,9 @@ All runs were 30/30. Every figure was checked against the raw console logs and t
 - base_r5, the fourth quiet run, was run last, after the other results had been seen, and on request.
 - The run notes do not record the pair numbers.
 - wifi_r5 looks exactly like a quiet run: every handshake took 398.7 ms, with 0 timeouts and the same 510 packets as
-  every quiet run. Whether the download was still running is **unknown**. The run is kept and not relabelled.
+  every quiet run. Mohammed reports that the download was restarted for this run too, so it counts as a normal
+  Wi-Fi run that showed no slowdown. The cause is unknown; possibilities include the Wi-Fi traffic moving to a
+  channel away from the BLE data channels, or a lull in traffic.
 
 **Result (main, all four Wi-Fi runs):** every quiet run took 398.7 ms. The Wi-Fi runs averaged 438.3 ms, which is
 **+9.9%**. Energy stayed within 1% (quiet 2.088 to 2.089 mJ, Wi-Fi 2.089 to 2.110 mJ). As in the exploratory run,
@@ -113,20 +116,22 @@ the runs. An exact permutation test on the 8 run means, using the absolute diffe
 p = 10/70 = 0.14 (one-sided, Wi-Fi slower: 5/70 = 0.07). The test assumes random assignment, which the deviations
 above weaken.
 
-**Sensitivity check (labelled, not the main result), without wifi_r5:** the three Wi-Fi runs averaged 451.5 ms,
-+13.3%, in line with the exploratory run (+13%). Exact permutation p = 1/35 = 0.03, both two-sided and one-sided,
-with the same caveats (test added after the runs; assignment not fully random).
+A sensitivity check leaving out wifi_r5 was considered while its download state was unclear, and dropped once
+Mohammed reported that the download had been restarted for it.
 
-**Reading:** at 0 dBm on this bench, nearby Wi-Fi traffic makes the post-quantum handshake about 10 to 13% slower,
-with no failures and no measurable energy cost. The quiet runs were identical to within 2 ms across the whole day,
-so the effect is clear in every Wi-Fi run where the download was evidently active.
+**Reading:** at 0 dBm on this bench, nearby Wi-Fi traffic made the post-quantum handshake slower in three of four
+Wi-Fi runs (+12 to +15%) and not at all in the fourth, about +10% on average, with no failures and no measurable
+energy cost. The quiet runs were identical to within 2 ms across the whole day. With 4 runs per group the
+difference is not statistically significant (two-sided p = 0.14), so this is consistent evidence of a modest
+slowdown, not a proven effect.
 
 ## Limitations (state these in the thesis)
 
 - One room, one blocked path, about 1.5 m. Signal strength varied by about 10 dB between sessions with nothing moved
   (people moving or sitting near the boards are a likely cause; Mohammed sat near the boards during weak40_r2).
-- The Wi-Fi load is not characterised. The download speed, Wi-Fi channel, and whether the download lasted the whole
-  run are unconfirmed for every Wi-Fi run. Per-channel error clusters in weak40_wifi_r3 (2416-2436 MHz) fit Wi-Fi
+- The Wi-Fi load is not characterised. The Wi-Fi channel was not recorded, and for the exploratory and -40 dBm runs
+  the download speed and whether it lasted the whole run are unconfirmed. For the planned 0 dBm test, the restarted
+  download and the 20 to 45 Mbit/s speed are Mohammed's own observations and were not logged. Per-channel error clusters in weak40_wifi_r3 (2416-2436 MHz) fit Wi-Fi
   channels 3 to 5, but quiet runs show clusters too, so this is weak evidence only.
 - The phone next to the peripheral was meant to be in airplane mode for quiet runs from 2026-12-23 05:15 UTC. This
   was never confirmed for any run (asked for weak40_r2, no answer), and its state in the first four runs is unknown. The 12-23 runs lack connection RSSI (logging fixed on 12-27), and the first base run
@@ -135,8 +140,8 @@ so the effect is clear in every Wi-Fi run where the download was evidently activ
   were repeated (r2 to r4), and an extra weak40_wifi retry (r3) followed the failed r2. Conditions were not
   randomised, though quiet and Wi-Fi alternated in the last -40 dBm pairs, and base and base_end bracket the 0 dBm
   Wi-Fi run.
-- The planned 0 dBm test deviates from its random order, base_r5 was added after seeing results, and the download
-  state during wifi_r5 is unknown (see the planned test section).
+- The planned 0 dBm test deviates from its random order, and base_r5 was added after seeing results (see the
+  planned test section). Why wifi_r5 showed no slowdown is unknown.
 - PER counts only what the central received (packets from the peripheral).
 
 ## Files
