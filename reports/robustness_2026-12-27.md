@@ -108,11 +108,14 @@ All runs were 30/30. Every figure was checked against the raw console logs and t
 **Result (main, all four Wi-Fi runs):** every quiet run took 398.7 ms. The Wi-Fi runs averaged 438.3 ms, which is
 **+9.9%**. Energy stayed within 1% (quiet 2.088 to 2.089 mJ, Wi-Fi 2.089 to 2.110 mJ). As in the exploratory run,
 Wi-Fi showed up as receive timeouts (48 to 59 per run) and one to several extra 50 ms connection events. There were
-no CRC errors and no failures. An exact permutation test on the 8 run means gives one-sided p = 5/70 = 0.07. This
-test assumes random assignment, which the deviations above weaken.
+no CRC errors and no failures. The plan named no statistical test and no direction, so the test was added after
+the runs. An exact permutation test on the 8 run means, using the absolute difference in means, gives two-sided
+p = 10/70 = 0.14 (one-sided, Wi-Fi slower: 5/70 = 0.07). The test assumes random assignment, which the deviations
+above weaken.
 
 **Sensitivity check (labelled, not the main result), without wifi_r5:** the three Wi-Fi runs averaged 451.5 ms,
-+13.3%, in line with the exploratory run (+13%). Permutation p = 1/35 = 0.03, with the same caveat.
++13.3%, in line with the exploratory run (+13%). Exact permutation p = 1/35 = 0.03, both two-sided and one-sided,
+with the same caveats (test added after the runs; assignment not fully random).
 
 **Reading:** at 0 dBm on this bench, nearby Wi-Fi traffic makes the post-quantum handshake about 10 to 13% slower,
 with no failures and no measurable energy cost. The quiet runs were identical to within 2 ms across the whole day,
