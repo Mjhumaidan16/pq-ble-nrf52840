@@ -7,9 +7,6 @@ Two nRF52840 boards agree on a shared key over BLE using X-Wing. X-Wing is a hyb
 classical X25519 with post-quantum ML-KEM-768. I measure how long the handshake takes, how much energy it uses, how
 much RAM it needs, and how it behaves when the radio link is weak or busy.
 
-AI assistance: Claude (Anthropic) helped with the code, test scripts and documentation. The author ran the link tests
-and is responsible for the results.
-
 ## What you need
 
 - Two nRF52840 DK boards (PCA10056):
