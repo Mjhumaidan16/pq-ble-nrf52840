@@ -59,7 +59,10 @@ build path gave 30/30 on the same day, and the radio logging worked.
 3. **Very weak link, -40 dBm (about -83 to -92 dBm): signal strength decides the outcome, and Wi-Fi doesn't show.**
    - Near -83 dBm, every run completed 30/30. Time was 1.7 to 3.3 times the baseline, energy 1.1 to 1.3 times,
      and PER 25 to 47%.
-   - At -85 to -92 dBm, the link failed: links dropped, attempts failed, or the boards never connected.
+   - At -85 dBm, runs still completed: weak40_wifi (12-23) was 30/30 but took about 7 times as long (2767 ms),
+     and weak40_r4 (-85 dBm at connect) was 30/30.
+   - The failures came at -87 to -91 dBm: links dropped and attempts failed (weak40 at -87, 14/21; weak40_r2 at -88,
+     0/3), or the boards never connected (weak40_wifi_r2 at -91).
    - Quiet and Wi-Fi runs overlap. Times were 694 and 1144 ms quiet against 894 and 1334 ms with Wi-Fi, and PER
      was 25% and 47% quiet against 36% and 42% with Wi-Fi. In each alternating pair the Wi-Fi run was about
      200 ms slower, but the drift between the pairs (about 450 ms) is larger, so no Wi-Fi claim is made at -40 dBm.
@@ -75,8 +78,8 @@ build path gave 30/30 on the same day, and the radio logging worked.
 - The Wi-Fi load is not characterised. The download speed, Wi-Fi channel, and whether the download lasted the whole
   run are unconfirmed for every Wi-Fi run. Per-channel error clusters in weak40_wifi_r3 (2416-2436 MHz) fit Wi-Fi
   channels 3 to 5, but quiet runs show clusters too, so this is weak evidence only.
-- The phone next to the peripheral was in airplane mode for quiet runs from 2026-12-23 05:15 UTC; its state in the
-  first four runs is unknown. The 12-23 runs lack connection RSSI (logging fixed on 12-27), and the first base run
+- The phone next to the peripheral was meant to be in airplane mode for quiet runs from 2026-12-23 05:15 UTC. This
+  was never confirmed for any run (asked for weak40_r2, no answer), and its state in the first four runs is unknown. The 12-23 runs lack connection RSSI (logging fixed on 12-27), and the first base run
   (12-23, 30 cm) lost its log lines and is not used.
 - The plan changed during testing after seeing results: the distance was fixed at the bench layout, -40 dBm runs
   were repeated (r2 to r4), and an extra weak40_wifi retry (r3) followed the failed r2. Conditions were not
